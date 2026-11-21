@@ -58,12 +58,17 @@ QString findProgram(const QString &program, const QString &workingDirectory, con
     QString path{environment.value(QStringLiteral("PATH"))};
 
     if (!environment.contains(QStringLiteral("PATH"))) {
+#ifdef _CS_PATH
         const size_t length{confstr(_CS_PATH, nullptr, 0)};
         QByteArray defaultPath(qsizetype(length), Qt::Uninitialized);
 
         if (length > 0 && confstr(_CS_PATH, defaultPath.data(), length) > 0) {
             path = QString::fromLocal8Bit(defaultPath.constData());
         }
+#else
+        // Bionic does not define _CS_PATH; fall back to the POSIX default.
+        path = QStringLiteral("/usr/local/bin:/usr/bin:/bin");
+#endif
     }
 
     auto directories = path.split(QLatin1Char(':'), Qt::KeepEmptyParts);
