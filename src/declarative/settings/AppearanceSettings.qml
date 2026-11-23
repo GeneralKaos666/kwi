@@ -368,6 +368,25 @@ SettingsPage {
                 }
             }
         }
+
+        Forms.FormGroup {
+            title: KI18n.i18nc("@title:group", "Scrollbar")
+
+            Forms.FormEntry {
+                contentItem: Controls.CheckBox {
+                    objectName: "showScrollBarSetting"
+                    Layout.fillWidth: true
+                    text: KI18n.i18nc("@option:check", "Show scrollbar")
+                    enabled: !root.appSettings.isShowScrollBarImmutable
+                    checked: root.appSettings.showScrollBar
+
+                    onToggled: {
+                        root.appSettings.showScrollBar = checked;
+                        root.appSettings.save();
+                    }
+                }
+            }
+        }
     }
 
     function editScheme(createCopy: bool): void {

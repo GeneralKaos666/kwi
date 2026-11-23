@@ -15,15 +15,18 @@
 #include <KLocalizedString>
 #include <KirigamiAppDefaults>
 #include <QApplication>
+#include <QByteArray>
 #include <QByteArrayView>
 #include <QDir>
 #include <QFile>
 #include <QGuiApplication>
+#include <QMetaObject>
 #include <QObject>
 #include <QPointer>
 #include <QQuickItem>
 #include <QQuickView>
 #include <QQuickWindow>
+#include <QSizeF>
 #include <QStandardPaths>
 #include <QStringList>
 #include <QStringLiteral>
@@ -98,6 +101,7 @@ public:
 private Q_SLOTS:
     void keyboardTabsAndSearch();
     void detachPreservesSession();
+    void scrollBarVisibility();
     void duplicatePaletteKeepsFaintColors();
 };
 
@@ -279,6 +283,45 @@ void ApplicationTest::detachPreservesSession()
     destination->closeAll(true);
     QTRY_COMPARE(fixture.windows.count(), 0);
     QTRY_VERIFY(original.isNull());
+}
+
+// Hiding the scrollbar gives its width to the terminal and leaves scrollback available.
+void ApplicationTest::scrollBarVisibility()
+{
+    ApplicationFixture fixture;
+    QVERIFY(fixture.prepareShell());
+    auto *window = fixture.windows.launch(fixture.shell());
+    QVERIFY(window);
+    QVERIFY(QTest::qWaitForWindowExposed(window));
+    auto *view = window->findChild<TerminalView *>();
+    auto *bar = window->findChild<QQuickItem *>(QStringLiteral("terminalScrollBar"));
+    QVERIFY(view && view->session() && bar);
+    QTRY_VERIFY(bar->isVisible() && bar->width() > 0);
+    const qreal barWidth = bar->width();
+    QSizeF shown;
+    QVERIFY(QMetaObject::invokeMethod(window, "initialWindowSize", Q_RETURN_ARG(QSizeF, shown)));
+
+    fixture.settings.setShowScrollBar(false);
+    QVERIFY(fixture.settings.save());
+    QVERIFY(!TerminalSettings{}.showScrollBar());
+    QTRY_VERIFY(!bar->isVisible());
+    QCOMPARE(view->width(), view->parentItem()->width());
+    QSizeF hidden;
+    QVERIFY(QMetaObject::invokeMethod(window, "initialWindowSize", Q_RETURN_ARG(QSizeF, hidden)));
+    QCOMPARE(shown, hidden + QSizeF(barWidth, 0));
+
+    view->session()->feed(QByteArray("line\r\n").repeated(200));
+    QTRY_VERIFY(view->scrollPosition() > 0);
+    view->scrollTo(0);
+    QTRY_COMPARE(view->scrollPosition(), 0);
+
+    fixture.settings.resetTerminalDefaults();
+    QVERIFY(!fixture.settings.showScrollBar());
+    QVERIFY(fixture.settings.canResetAppearance());
+    fixture.settings.resetAppearanceDefaults();
+    QTRY_VERIFY(bar->isVisible());
+    QCOMPARE(view->width(), view->parentItem()->width() - barWidth);
+    fixture.windows.sessions(window)->closeAll(true);
 }
 
 int main(int argc, char **argv)

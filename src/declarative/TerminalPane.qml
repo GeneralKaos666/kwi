@@ -14,6 +14,7 @@ TerminalComponents.Terminal {
     readonly property alias terminal: root.view
 
     session: applicationSession
+    showScrollBar: settings ? settings.showScrollBar : true
     view.Accessible.name: applicationSession ? KI18n.i18nc("@info:accessibility", "Terminal: %1", applicationSession.title) : KI18n.i18nc("@info:accessibility", "Terminal")
     view.fontFamily: settings && !settings.useSystemFont ? settings.fontFamily : ""
     view.fontPointSize: settings && !settings.useSystemFont ? settings.fontPointSize : 0
