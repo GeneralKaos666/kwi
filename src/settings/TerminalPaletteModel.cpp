@@ -139,17 +139,17 @@ void TerminalPaletteModel::refresh()
         }
     };
 
+    const auto konsoleDirectories = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, QStringLiteral("konsole"), QStandardPaths::LocateDirectory);
+
+    for (const auto &directory : konsoleDirectories) {
+        appendDirectory(directory, QStringLiteral("konsole:"));
+    }
+
     const auto stockDirectories =
         QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, QStringLiteral("kwi/color-schemes/stock"), QStandardPaths::LocateDirectory);
 
     for (const auto &directory : stockDirectories) {
         appendDirectory(directory, QStringLiteral("konsole:"), true);
-    }
-
-    const auto konsoleDirectories = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, QStringLiteral("konsole"), QStandardPaths::LocateDirectory);
-
-    for (const auto &directory : konsoleDirectories) {
-        appendDirectory(directory, QStringLiteral("konsole:"));
     }
 
     appendDirectory(schemeDirectory(), QStringLiteral("imported:"));
@@ -298,11 +298,13 @@ bool TerminalPaletteModel::saveScheme(const QString &id,
                                       const QColor &foreground,
                                       const QColor &background,
                                       const QVariantList &ansi,
-                                      const QColor &boldForeground)
+                                      const QColor &boldForeground,
+                                      bool createCopy)
 {
     const QString trimmedName{name.trimmed()};
+    QString savedId{createCopy ? QString{} : id};
 
-    if (!validateName(id, trimmedName)) {
+    if (!validateName(savedId, trimmedName)) {
         return false;
     }
 
@@ -325,9 +327,7 @@ bool TerminalPaletteModel::saveScheme(const QString &id,
     }
 
     QString destination{};
-    QString savedId{id};
-
-    if (id.isEmpty()) {
+    if (savedId.isEmpty()) {
         const QString filename{QUuid::createUuid().toString(QUuid::WithoutBraces) + QStringLiteral(".colorscheme")};
         savedId = QStringLiteral("user:") + filename;
         destination = userDirectory() + QLatin1Char('/') + filename;
@@ -348,6 +348,18 @@ bool TerminalPaletteModel::saveScheme(const QString &id,
     }
 
     KConfig config{destination, KConfig::SimpleConfig};
+    const auto source = createCopy ? loadTerminalPalette(id, QGuiApplication::palette()) : std::nullopt;
+    if (source && !source->path.isEmpty()) {
+        const KConfig original{source->path, KConfig::SimpleConfig};
+        const auto groups = original.groupList();
+        for (const auto &groupName : groups) {
+            if (groupName.endsWith(QLatin1String("Faint"))) {
+                auto target = config.group(groupName);
+                original.group(groupName).copyTo(&target);
+            }
+        }
+    }
+
     KConfigGroup(&config, QStringLiteral("General")).writeEntry("Description", trimmedName);
     KConfigGroup(&config, QStringLiteral("Foreground")).writeEntry("Color", foreground);
     KConfigGroup(&config, QStringLiteral("Background")).writeEntry("Color", background);

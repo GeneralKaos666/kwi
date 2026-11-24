@@ -19,7 +19,7 @@ Controls.Dialog {
 
     objectName: "colorSchemeEditor"
 
-    property string schemeId: ""
+    property var originalScheme
     property bool creatingCopy: false
     property color foregroundColor: "white"
     property var boldForegroundColor
@@ -101,7 +101,7 @@ Controls.Dialog {
         if (!scheme.id)
             return;
 
-        schemeId = !createCopy && scheme.editable ? scheme.id : "";
+        originalScheme = scheme;
         creatingCopy = createCopy;
         nameField.text = root.terminalPalettes.editingName(id, createCopy);
         foregroundColor = scheme.foreground;
@@ -126,7 +126,8 @@ Controls.Dialog {
     }
 
     function save(): void {
-        if (root.terminalPalettes.saveScheme(schemeId, nameField.text, foregroundColor, backgroundColor, ansi, boldForegroundColor))
+        const copy = creatingCopy || !originalScheme.editable;
+        if (root.terminalPalettes.saveScheme(originalScheme.id, nameField.text, foregroundColor, backgroundColor, ansi, boldForegroundColor, copy))
             accept();
     }
 

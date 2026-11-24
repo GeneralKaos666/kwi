@@ -579,8 +579,10 @@ public:
                 ghostty_render_state_row_cells_get(rowCells, GHOSTTY_RENDER_STATE_ROW_CELLS_DATA_FG_COLOR, &fg);
 
                 const bool boldAttribute{bool(style.flags & GHOSTTY_STYLE_FLAG_BOLD)};
+                const bool faintAttribute{bool(style.flags & GHOSTTY_STYLE_FLAG_FAINT)};
+                const bool useFaintColors{faintAttribute && faintColors.has_value()};
 
-                if (boldAttribute) {
+                if (boldAttribute && !useFaintColors) {
                     if (style.fg_color.tag == GHOSTTY_STYLE_COLOR_NONE && boldForeground.isValid()) {
                         fg = rgb(boldForeground);
                     } else if (useBrightColors && style.fg_color.tag == GHOSTTY_STYLE_COLOR_PALETTE && style.fg_color.value.palette < 8) {
@@ -591,7 +593,7 @@ public:
                 const bool explicitBackground =
                     ghostty_render_state_row_cells_get(rowCells, GHOSTTY_RENDER_STATE_ROW_CELLS_DATA_BG_COLOR, &bg) == GHOSTTY_SUCCESS;
                 cell.flags = ((boldAttribute && useBoldFont) ? BoldFont : 0) | ((style.flags & GHOSTTY_STYLE_FLAG_ITALIC) ? Italic : 0)
-                    | ((style.flags & GHOSTTY_STYLE_FLAG_FAINT) ? Faint : 0) | ((style.flags & GHOSTTY_STYLE_FLAG_BLINK) ? Blink : 0)
+                    | ((faintAttribute && !faintColors) ? Faint : 0) | ((style.flags & GHOSTTY_STYLE_FLAG_BLINK) ? Blink : 0)
                     | ((style.flags & GHOSTTY_STYLE_FLAG_INVERSE) ? Inverse : 0) | ((style.flags & GHOSTTY_STYLE_FLAG_INVISIBLE) ? Invisible : 0)
                     | ((style.flags & GHOSTTY_STYLE_FLAG_STRIKETHROUGH) ? Strike : 0) | ((style.flags & GHOSTTY_STYLE_FLAG_OVERLINE) ? Overline : 0)
                     | (GHOSTTY_STYLE_UNDERLINE(style) ? Underline : 0);
@@ -603,6 +605,23 @@ public:
 
                 if (isSelected)
                     cell.flags |= Selected;
+
+                if (useFaintColors && !boldAttribute) {
+                    const bool inverse = cell.flags & Inverse;
+                    const auto &source = inverse ? style.bg_color : style.fg_color;
+                    auto &visibleForeground = inverse ? bg : fg;
+
+                    if (source.tag == GHOSTTY_STYLE_COLOR_PALETTE && source.value.palette < 16) {
+                        const auto index = source.value.palette % 8;
+                        const auto &color = faintColors->ansi[index];
+                        visibleForeground = color.isValid() ? rgb(color) : colors.palette[index];
+                    } else if (source.tag == GHOSTTY_STYLE_COLOR_NONE) {
+                        const auto &color = inverse ? faintColors->background : faintColors->foreground;
+
+                        if (color.isValid())
+                            visibleForeground = rgb(color);
+                    }
+                }
 
                 if (cell.flags & Inverse)
                     std::swap(fg, bg);
@@ -762,6 +781,7 @@ public:
     QSize cellPixels{1, 1};
     Frame frame;
     QColor boldForeground;
+    std::optional<FaintColors> faintColors;
     QColor selectionForeground;
     QColor selectionBackground;
     bool useBoldFont{true};
@@ -1078,7 +1098,11 @@ void Terminal::setScrollbackLines(qint64 lines)
     d->invalidateFrame();
 }
 
-void Terminal::setColors(QColor foreground, QColor background, const QVector<QRgb> &palette, QColor boldForeground)
+void Terminal::setColors(QColor foreground,
+                         QColor background,
+                         const QVector<QRgb> &palette,
+                         QColor boldForeground,
+                         const std::optional<FaintColors> &faintColors)
 {
     d->assertThread();
     const auto fg = rgb(foreground), bg = rgb(background);
@@ -1086,7 +1110,8 @@ void Terminal::setColors(QColor foreground, QColor background, const QVector<QRg
     ghostty_terminal_get(d->terminal, GHOSTTY_TERMINAL_DATA_COLOR_FOREGROUND_DEFAULT, &previousForeground);
     ghostty_terminal_get(d->terminal, GHOSTTY_TERMINAL_DATA_COLOR_BACKGROUND_DEFAULT, &previousBackground);
     ghostty_terminal_get(d->terminal, GHOSTTY_TERMINAL_DATA_COLOR_PALETTE_DEFAULT, colors);
-    bool changed{rgb(previousForeground) != rgb(fg) || rgb(previousBackground) != rgb(bg) || d->boldForeground != boldForeground};
+    bool changed{rgb(previousForeground) != rgb(fg) || rgb(previousBackground) != rgb(bg) || d->boldForeground != boldForeground
+                 || d->faintColors != faintColors};
 
     for (qsizetype i{0}; i < std::min<qsizetype>(palette.size(), 256); ++i) {
         const auto color = rgb(QColor::fromRgb(palette[i]));
@@ -1101,6 +1126,7 @@ void Terminal::setColors(QColor foreground, QColor background, const QVector<QRg
     ghostty_terminal_set(d->terminal, GHOSTTY_TERMINAL_OPT_COLOR_BACKGROUND, &bg);
     ghostty_terminal_set(d->terminal, GHOSTTY_TERMINAL_OPT_COLOR_PALETTE, colors);
     d->boldForeground = boldForeground;
+    d->faintColors = faintColors;
 
     // Ghostty does not track boldForeground. Mark the frame dirty when it changes.
     const GhosttyRenderStateDirty dirty{GHOSTTY_RENDER_STATE_DIRTY_FULL};

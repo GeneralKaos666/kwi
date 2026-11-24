@@ -8,6 +8,7 @@
 #include <QString>
 #include <QStringView>
 #include <QVector>
+#include <Terminal.h>
 #include <optional>
 
 class QPalette;
@@ -22,6 +23,7 @@ struct TerminalColors {
     QColor selectionForeground{};
     QColor selectionBackground{};
     QVector<QRgb> ansi{};
+    std::optional<GhosttyQt::FaintColors> faint;
 };
 
 struct TerminalPalette {

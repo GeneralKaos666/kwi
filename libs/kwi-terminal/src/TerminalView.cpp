@@ -762,9 +762,10 @@ void TerminalView::applyColors(const TerminalColors &colors)
         return;
     }
 
-    m_session->setColors(colors.foreground, colors.background, colors.ansi, colors.boldForeground);
+    auto *terminal = m_session->terminal();
+    terminal->setColors(colors.foreground, colors.background, colors.ansi, colors.boldForeground, colors.faint);
     updateBoldRendering();
-    m_session->terminal()->setDecorations({}, colors.selectionForeground, colors.selectionBackground);
+    terminal->setDecorations({}, colors.selectionForeground, colors.selectionBackground);
     updateCursorDefaults();
     refresh();
 }

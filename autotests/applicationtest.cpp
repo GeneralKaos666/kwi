@@ -22,6 +22,7 @@
 #include <QPointer>
 #include <QQuickItem>
 #include <QQuickWindow>
+#include <QStandardPaths>
 #include <QStringList>
 #include <QStringLiteral>
 #include <QTemporaryDir>
@@ -76,7 +77,54 @@ public:
 private Q_SLOTS:
     void keyboardTabsAndSearch();
     void detachPreservesSession();
+    void duplicatePaletteKeepsFaintColors();
 };
+
+void ApplicationTest::duplicatePaletteKeepsFaintColors()
+{
+    const QString id{QStringLiteral("konsole:Linux.colorscheme")};
+    const QDir dir{QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/konsole")};
+    QVERIFY(dir.mkpath(QStringLiteral(".")));
+    QFile file{dir.filePath(QStringLiteral("Linux.colorscheme"))};
+    QVERIFY(file.open(QIODevice::WriteOnly));
+    const QByteArray scheme{
+        "[General]\nDescription=Local Linux\n[Foreground]\nColor=178,178,178\n[Background]\nColor=0,0,0\n"
+        "[Color1]\nColor=178,24,24\n[Color2Faint]\nColor=13,47,29\n"
+        "[ForegroundFaint]\nColor=101,101,101\n[BackgroundFaint]\nColor=5,6,7\n"};
+    QCOMPARE(file.write(scheme), scheme.size());
+    file.close();
+
+    TerminalSettings settings;
+    TerminalPaletteModel palettes{&settings};
+    const auto data = palettes.schemeData(id);
+    QCOMPARE(data.value(QStringLiteral("name")).toString(), QStringLiteral("Local Linux"));
+    const auto ansi = data.value(QStringLiteral("ansi")).toList();
+    QVERIFY(palettes.saveScheme(id, QStringLiteral("Copy of Local Linux"), Qt::white, Qt::black, ansi, Qt::yellow, true));
+
+    Session session;
+    TerminalView view;
+    view.setSession(&session);
+    view.setColorScheme(settings.colorScheme());
+    session.feed("\x1b[2m\x1b[31mR\x1b[32mG\x1b[92mH\x1b[39mD\x1b[7mI\x1b[27;38;2;1;2;3mT\x1b[1;39mB");
+    GhosttyQt::Frame frame;
+    QVERIFY(session.snapshot(frame));
+    const auto &row = frame.rows.at(0);
+    QCOMPARE(row.at(0).foreground, qRgb(178, 24, 24));
+    QVERIFY(!(row.at(0).flags & GhosttyQt::Faint));
+    QCOMPARE(row.at(1).foreground, qRgb(13, 47, 29));
+    QCOMPARE(row.at(2).foreground, row.at(1).foreground);
+    QCOMPARE(row.at(3).foreground, qRgb(101, 101, 101));
+    QCOMPARE(row.at(4).foreground, qRgb(5, 6, 7));
+    QCOMPARE(row.at(5).foreground, qRgb(1, 2, 3));
+    QCOMPARE(row.at(6).foreground, QColor(Qt::white).rgb());
+
+    session.feed("\x1b]4;1;#123456\x1b\\");
+    QVERIFY(session.snapshot(frame));
+    QCOMPARE(frame.rows.at(0).at(0).foreground, qRgb(0x12, 0x34, 0x56));
+    view.setColorScheme(QStringLiteral("system"));
+    QVERIFY(session.snapshot(frame));
+    QVERIFY(frame.rows.at(0).at(0).flags & GhosttyQt::Faint);
+}
 
 // Keyboard shortcuts open, switch and close tabs and return focus from search to the terminal.
 void ApplicationTest::keyboardTabsAndSearch()

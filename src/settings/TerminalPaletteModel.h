@@ -47,7 +47,8 @@ public:
                                 const QColor &foreground,
                                 const QColor &background,
                                 const QVariantList &ansi,
-                                const QColor &boldForeground = {});
+                                const QColor &boldForeground = {},
+                                bool createCopy = false);
 
     Q_INVOKABLE void clearError();
 
