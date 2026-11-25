@@ -24,7 +24,7 @@ set_tests_properties(sessionmodeltest PROPERTIES LABELS "integration;application
 
 if(BUILD_APP)
     add_executable(applicationtest applicationtest.cpp)
-    target_link_libraries(applicationtest PRIVATE Qt6::Test kwi-ui Qt6::Widgets KirigamiApp)
+    target_link_libraries(applicationtest PRIVATE Qt6::Test kwi-ui Qt6::Widgets KirigamiApp KF6::I18nQml)
     target_compile_definitions(applicationtest PRIVATE QT_FORCE_ASSERTS)
     ecm_mark_as_test(applicationtest)
     foreach(workflow IN ITEMS keyboardTabsAndSearch detachPreservesSession duplicatePaletteKeepsFaintColors)

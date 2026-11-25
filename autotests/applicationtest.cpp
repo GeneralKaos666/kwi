@@ -11,6 +11,7 @@
 #include "settings/TerminalPresets.h"
 #include "settings/TerminalSettings.h"
 
+#include <KLocalizedQmlContext>
 #include <KLocalizedString>
 #include <KirigamiAppDefaults>
 #include <QApplication>
@@ -21,6 +22,7 @@
 #include <QObject>
 #include <QPointer>
 #include <QQuickItem>
+#include <QQuickView>
 #include <QQuickWindow>
 #include <QStandardPaths>
 #include <QStringList>
@@ -28,6 +30,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 #include <QWindow>
+
+#include <algorithm>
 
 using namespace Kwi;
 
@@ -38,6 +42,23 @@ void typeText(QWindow *window, QByteArrayView text)
     for (const char character : text) {
         QTest::keyClick(window, character);
     }
+}
+
+QQuickItem *findItem(QQuickItem *item, QStringView name)
+{
+    if (item->objectName() == name) {
+        return item;
+    }
+    const auto children = item->childItems();
+    QQuickItem *match = nullptr;
+    const auto matches = [name, &match](QQuickItem *child) {
+        if (auto *found = findItem(child, name)) {
+            match = found;
+            return true;
+        }
+        return false;
+    };
+    return std::any_of(children.cbegin(), children.cend(), matches) ? match : nullptr;
 }
 
 class ApplicationFixture
@@ -89,34 +110,63 @@ void ApplicationTest::duplicatePaletteKeepsFaintColors()
     QVERIFY(file.open(QIODevice::WriteOnly));
     const QByteArray scheme{
         "[General]\nDescription=Local Linux\n[Foreground]\nColor=178,178,178\n[Background]\nColor=0,0,0\n"
-        "[Color1]\nColor=178,24,24\n[Color2Faint]\nColor=13,47,29\n"
+        "[ForegroundIntense]\nColor=255,255,0\n[Color1]\nColor=178,24,24\n[Color2Faint]\nColor=13,47,29\n[Color3Faint]\nColor=3,4,5\n"
         "[ForegroundFaint]\nColor=101,101,101\n[BackgroundFaint]\nColor=5,6,7\n"};
     QCOMPARE(file.write(scheme), scheme.size());
     file.close();
 
     TerminalSettings settings;
+    settings.setColorScheme(id);
     TerminalPaletteModel palettes{&settings};
-    const auto data = palettes.schemeData(id);
-    QCOMPARE(data.value(QStringLiteral("name")).toString(), QStringLiteral("Local Linux"));
-    const auto ansi = data.value(QStringLiteral("ansi")).toList();
-    QVERIFY(palettes.saveScheme(id, QStringLiteral("Copy of Local Linux"), Qt::white, Qt::black, ansi, Qt::yellow, true));
+    QCOMPARE(palettes.schemeData(id).value(QStringLiteral("name")).toString(), QStringLiteral("Local Linux"));
+    QQuickView preferences;
+    KLocalization::setupLocalizedContext(preferences.engine());
+    preferences.setInitialProperties({{QStringLiteral("appSettings"), QVariant::fromValue(&settings)},
+                                      {QStringLiteral("terminalPalettes"), QVariant::fromValue(&palettes)},
+                                      {QStringLiteral("showWindowSettings"), false}});
+    preferences.setResizeMode(QQuickView::SizeRootObjectToView);
+    preferences.resize(900, 650);
+    preferences.loadFromModule(QStringLiteral("org.kde.kwi"), QStringLiteral("AppearanceSettings"));
+    QVERIFY(preferences.rootObject());
+    preferences.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&preferences));
+    QVERIFY(QMetaObject::invokeMethod(preferences.rootObject(), "editScheme", true));
+    auto *editor = preferences.rootObject()->findChild<QObject *>(QStringLiteral("colorSchemeEditor"));
+    QVERIFY(editor);
+    auto *red = findItem(preferences.contentItem(), u"schemeFaintColor1Button");
+    auto *green = findItem(preferences.contentItem(), u"schemeFaintColor2Button");
+    auto *preview = findItem(preferences.contentItem(), u"schemePreviewSample18");
+    auto *reset = findItem(preferences.contentItem(), u"schemeResetFaintColor3Button");
+    QVERIFY(red);
+    QVERIFY(green);
+    QVERIFY(preview);
+    QVERIFY(reset);
+    QCOMPARE(red->property("color").value<QColor>(), QColor(178, 24, 24));
+    QCOMPARE(green->property("color").value<QColor>(), QColor(13, 47, 29));
+    const QColor newGreen{21, 63, 42};
+    QVERIFY(QMetaObject::invokeMethod(green, "accepted", newGreen));
+    QCOMPARE(preview->property("color").value<QColor>(), newGreen);
+    QVERIFY(QMetaObject::invokeMethod(reset, "click"));
+    QVERIFY(QMetaObject::invokeMethod(editor, "save"));
+    QVERIFY(settings.colorScheme().startsWith(u"user:"));
 
     Session session;
     TerminalView view;
     view.setSession(&session);
     view.setColorScheme(settings.colorScheme());
-    session.feed("\x1b[2m\x1b[31mR\x1b[32mG\x1b[92mH\x1b[39mD\x1b[7mI\x1b[27;38;2;1;2;3mT\x1b[1;39mB");
+    session.feed("\x1b[2m\x1b[31mR\x1b[32mG\x1b[92mH\x1b[39mD\x1b[7mI\x1b[27;38;2;1;2;3mT\x1b[1;39mB\x1b[0;2;33mY\x1b[22mY");
     GhosttyQt::Frame frame;
     QVERIFY(session.snapshot(frame));
     const auto &row = frame.rows.at(0);
     QCOMPARE(row.at(0).foreground, qRgb(178, 24, 24));
     QVERIFY(!(row.at(0).flags & GhosttyQt::Faint));
-    QCOMPARE(row.at(1).foreground, qRgb(13, 47, 29));
+    QCOMPARE(row.at(1).foreground, newGreen.rgb());
     QCOMPARE(row.at(2).foreground, row.at(1).foreground);
     QCOMPARE(row.at(3).foreground, qRgb(101, 101, 101));
     QCOMPARE(row.at(4).foreground, qRgb(5, 6, 7));
     QCOMPARE(row.at(5).foreground, qRgb(1, 2, 3));
-    QCOMPARE(row.at(6).foreground, QColor(Qt::white).rgb());
+    QCOMPARE(row.at(6).foreground, qRgb(178, 178, 178));
+    QCOMPARE(row.at(7).foreground, row.at(8).foreground);
 
     session.feed("\x1b]4;1;#123456\x1b\\");
     QVERIFY(session.snapshot(frame));
