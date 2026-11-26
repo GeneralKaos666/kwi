@@ -1690,7 +1690,10 @@ void TerminalView::sendMouse(GhosttyQt::MouseEvent event)
     event.position = terminalPosition(event.position);
     event.cellSize = m_frame.cellPixels;
     event.size = QSizeF(m_frame.columns * m_frame.cellPixels.width(), m_frame.rows.size() * m_frame.cellPixels.height());
-    m_session->send(m_session->terminal()->encodeMouse(event));
+    const QByteArray bytes{m_session->terminal()->encodeMouse(event)};
+
+    if (!bytes.isEmpty())
+        m_session->send(bytes);
 }
 
 bool TerminalView::reportMouse(QMouseEvent *event, bool release, bool motion)

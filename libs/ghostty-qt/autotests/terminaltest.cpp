@@ -416,6 +416,12 @@ private Q_SLOTS:
         mouse.cellSize = {10, 20};
         mouse.size = {800, 480};
         QCOMPARE(terminal.encodeMouse(mouse), QByteArray("\x1b[<50;3;2M"));
+        // Motion within the same cell is not reported again, but entering another cell is.
+        mouse.position = {28, 38};
+        QCOMPARE(terminal.encodeMouse(mouse), QByteArray());
+        mouse.position = {35, 35};
+        QCOMPARE(terminal.encodeMouse(mouse), QByteArray("\x1b[<50;4;2M"));
+        mouse.position = {25, 35};
         mouse.action = MouseEvent::Action::Press;
         mouse.button = Qt::NoButton;
         mouse.buttons = Qt::NoButton;

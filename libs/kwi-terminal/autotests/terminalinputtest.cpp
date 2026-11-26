@@ -403,8 +403,10 @@ void TerminalInputTest::reportsMouseAndHover()
     QCoreApplication::sendEvent(&fixture.view, &press);
     QMouseEvent release{QEvent::MouseButtonRelease, fixture.position(), fixture.position(), Qt::LeftButton, Qt::NoButton, Qt::ControlModifier};
     QCoreApplication::sendEvent(&fixture.view, &release);
-    QTest::mouseMove(&fixture.window, fixture.position().toPoint());
-    QTRY_COMPARE(fixture.captured(), QByteArray("\x1b[<16;1;1M\x1b[<16;1;1m\x1b[<35;1;1M"));
+    // Hovering within the clicked cell isn't reported again, but entering another cell is.
+    QTest::mouseMove(&fixture.window, fixture.position(0.8).toPoint());
+    QTest::mouseMove(&fixture.window, fixture.position(2.5).toPoint());
+    QTRY_COMPARE(fixture.captured(), QByteArray("\x1b[<16;1;1M\x1b[<16;1;1m\x1b[<35;3;1M"));
 }
 
 void TerminalInputTest::reportsMouseTrackingModes_data()

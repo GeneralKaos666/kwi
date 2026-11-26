@@ -990,6 +990,10 @@ Terminal::Terminal(int columns, int rows, qint64 scrollbackLines, QObject *paren
     // Enable Ghostty's Unicode width default, which the C library does not set.
     const GhosttyTerminalModeConfig graphemeDefault{GHOSTTY_MODE_GRAPHEME_CLUSTER, true};
     ghostty_terminal_set(d->terminal, GHOSTTY_TERMINAL_OPT_MODE_DEFAULT, &graphemeDefault);
+
+    // Only report mouse motion when the pointer enters a different cell, so hover events don't flood mouse-tracking applications.
+    const bool trackLastCell{true};
+    ghostty_mouse_encoder_set(d->mouseEncoder, GHOSTTY_MOUSE_ENCODER_OPT_TRACK_LAST_CELL, &trackLastCell);
     setColors(Qt::white, Qt::black, {});
     setScrollbackLines(scrollbackLines);
     resize(d->columns, d->rows, {1, 1});
