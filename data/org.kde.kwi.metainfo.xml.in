@@ -12,6 +12,7 @@
   <name xml:lang="ca">Terminal @KWI_DISPLAY_NAME@</name>
   <name xml:lang="ca-valencia">Terminal @KWI_DISPLAY_NAME@</name>
   <name xml:lang="cs">@KWI_DISPLAY_NAME@</name>
+  <name xml:lang="da">@KWI_DISPLAY_NAME@</name>
   <name xml:lang="es">@KWI_DISPLAY_NAME@</name>
   <name xml:lang="he">@KWI_DISPLAY_NAME@</name>
   <name xml:lang="it">@KWI_DISPLAY_NAME@</name>
@@ -36,6 +37,7 @@
   <summary xml:lang="ca">Un terminal modern i ràpid</summary>
   <summary xml:lang="ca-valencia">Un terminal modern i ràpid</summary>
   <summary xml:lang="cs">Moderní a rychlý terminál</summary>
+  <summary xml:lang="da">En moderne og hurtig terminal</summary>
   <summary xml:lang="es">Un terminal moderno y rápido</summary>
   <summary xml:lang="he">מסוף עדכני ומהיר</summary>
   <summary xml:lang="it">Un terminale moderno e veloce</summary>
@@ -58,6 +60,7 @@
     <p xml:lang="ca">El Kwi és un terminal modern i ràpid que s'integra bé amb el Plasma de KDE i altres escriptoris lliures.</p>
     <p xml:lang="ca-valencia">Kwi és un terminal modern i ràpid que s'integra bé amb Plasma de KDE i altres escriptoris lliures.</p>
     <p xml:lang="cs">Kwi je moderní a rychlý terminál, který se dobře integruje do prostředí KDE Plasma a dalších svobodných desktopových prostředí.</p>
+    <p xml:lang="da">Kwi er en moderne og  hurtig terminal der let kan integreres med KDE Plasma og andre frie skriveborde.</p>
     <p xml:lang="es">Kwi es un terminal moderno y rápido que se integra bien con KDE Plasma y otros escritorios libres.</p>
     <p xml:lang="he">Kwi הוא מסוף עדכני ומהיר שמשתלב היטב עם פלזמה מבית KDE ושולחנות עבודה חופשיים נוספים.</p>
     <p xml:lang="it">Kwi è un terminale moderno e veloce che si integra bene con KDE Plasma e altri desktop liberi.</p>
@@ -105,6 +108,7 @@
         <p xml:lang="ca">Versió inicial.</p>
         <p xml:lang="ca-valencia">Versió inicial.</p>
         <p xml:lang="cs">Úvodní vydání.</p>
+        <p xml:lang="da">Første udgave.</p>
         <p xml:lang="es">Lanzamiento inicial.</p>
         <p xml:lang="he">מהדורה ראשונית.</p>
         <p xml:lang="it">Rilascio iniziale.</p>
