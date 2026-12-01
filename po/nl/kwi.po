@@ -7,15 +7,15 @@ msgstr ""
 "Project-Id-Version: kwi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-23 01:09+0000\n"
-"PO-Revision-Date: 2026-11-25 13:45+0100\n"
-"Last-Translator: freek <freekdekruijf@kde.nl>\n"
+"PO-Revision-Date: 2026-11-30 18:36+0100\n"
+"Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.04.1\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: schemas.cpp:1
 #, kde-format
@@ -903,7 +903,7 @@ msgstr "Afsluiten bevestigen wanneer een opdracht actief is"
 #, kde-format
 msgctxt "@option:check"
 msgid "Confirm pasting multiple lines"
-msgstr ""
+msgstr "Meerdere lijnen plakken bevestigen"
 
 #: src/declarative/settings/BehaviorSettings.qml:137
 #, kde-format
@@ -915,13 +915,13 @@ msgstr "Klembord"
 #, kde-format
 msgctxt "@info"
 msgid "Middle-click paste also works with this option off."
-msgstr ""
+msgstr "Midden-klik-plakken werkt ook met deze optie uit."
 
 #: src/declarative/settings/BehaviorSettings.qml:145
 #, kde-format
 msgctxt "@option:check"
 msgid "Copy mouse-selected text to clipboard"
-msgstr ""
+msgstr "Met de muis geselecteerde tekst naar klembord kopiëren"
 
 #: src/declarative/settings/BehaviorSettings.qml:158
 #, kde-format
@@ -933,7 +933,7 @@ msgstr "Koppelingen"
 #, kde-format
 msgctxt "@option:check"
 msgid "Require Ctrl when clicking links"
-msgstr ""
+msgstr "Vereis Ctrl bij klikken op koppelingen"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:28
 #, kde-format
@@ -987,7 +987,7 @@ msgstr "Wit"
 #, kde-format
 msgctxt "@label:color"
 msgid "Bright Black"
-msgstr ""
+msgstr "Helder zwart"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:29
 #, kde-format
@@ -1029,19 +1029,19 @@ msgstr "Helder cyaan"
 #, kde-format
 msgctxt "@label:color"
 msgid "Bright White"
-msgstr ""
+msgstr "Helder wit"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:39
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Current color: %1. Opens a color chooser."
-msgstr ""
+msgstr "Huidige kleur: %1. Opent de kleurenkiezer."
 
 #: src/declarative/settings/ColorSchemeEditor.qml:73
 #, kde-format
 msgctxt "@label:color"
 msgid "%1:"
-msgstr ""
+msgstr "%1:"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:159
 #: src/declarative/settings/PresetsSettings.qml:101
@@ -1055,7 +1055,7 @@ msgstr "Opslaan"
 #, kde-format
 msgctxt "@title:window"
 msgid "Duplicate Color Scheme"
-msgstr ""
+msgstr "Kleurenschema dupliceren"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:167
 #, kde-format
@@ -1073,13 +1073,13 @@ msgstr "Voorbeeld"
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Color scheme preview"
-msgstr ""
+msgstr "Kleurenschemavoorbeeld"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:217
 #, kde-format
 msgctxt "@info color scheme preview. Keep the shell command syntax intact."
 msgid "user@host:~/Documents $ echo \"Hello, world\""
-msgstr ""
+msgstr "gebruiker@host:~/Documenten $ echo \"Hello, world\""
 
 #: src/declarative/settings/ColorSchemeEditor.qml:235
 #, kde-format
@@ -1134,7 +1134,7 @@ msgstr "Achtergrond"
 #, kde-format
 msgctxt "@title:group"
 msgid "Terminal Colors"
-msgstr ""
+msgstr "Terminalkleuren"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:304
 #, kde-format
@@ -1164,13 +1164,13 @@ msgstr "Reset"
 #, kde-format
 msgctxt "@title:group"
 msgid "New Sessions"
-msgstr ""
+msgstr "Nieuwe sessies"
 
 #: src/declarative/settings/PresetsSettings.qml:126
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Default preset:"
-msgstr ""
+msgstr "Standaard voorinstelling:"
 
 #: src/declarative/settings/PresetsSettings.qml:143
 #, kde-format
@@ -1194,7 +1194,7 @@ msgstr "Voorinstelling bewerken"
 #, kde-format
 msgctxt "@action:button"
 msgid "More Preset Actions"
-msgstr ""
+msgstr "Meer acties voor voorinstelling"
 
 #: src/declarative/settings/PresetsSettings.qml:245
 #, kde-format
@@ -1206,13 +1206,13 @@ msgstr "Commando:"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "System shell"
-msgstr ""
+msgstr "Systeem-shell"
 
 #: src/declarative/settings/PresetsSettings.qml:258
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Starting folder:"
-msgstr ""
+msgstr "Beginmap:"
 
 #: src/declarative/settings/PresetsSettings.qml:263
 #, kde-format
@@ -1248,7 +1248,7 @@ msgstr "Kiezen…"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Choose starting folder"
-msgstr ""
+msgstr "Beginmap kiezen"
 
 #: src/declarative/settings/PresetsSettings.qml:301
 #, kde-format
@@ -1260,7 +1260,7 @@ msgstr "Omgeving:"
 #, kde-format
 msgctxt "@info"
 msgid "No additional variables."
-msgstr ""
+msgstr "Geen extra variabelen."
 
 #: src/declarative/settings/PresetsSettings.qml:344
 #, kde-format
@@ -1290,7 +1290,7 @@ msgstr "Variabele toevoegen…"
 #, kde-format
 msgctxt "@title:window"
 msgid "Unsaved Preset Changes"
-msgstr ""
+msgstr "Niet opgeslagen wijzigingen in voorinstelling"
 
 #: src/declarative/settings/PresetsSettings.qml:401
 #, kde-format
