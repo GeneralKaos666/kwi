@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-21 02:38+0000\n"
-"PO-Revision-Date: 2026-11-17 16:17+0100\n"
+"PO-Revision-Date: 2026-12-01 07:24+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -167,7 +167,7 @@ msgstr "Terminal"
 #: libs/kwi-terminal/src/Session.cpp:388
 #, kde-format
 msgid "Program '%1' crashed."
-msgstr ""
+msgstr "Program '%1' se je sesul."
 
 #: libs/kwi-terminal/src/Session.cpp:671
 #, kde-format
@@ -206,8 +206,8 @@ msgstr "%1 od %2"
 msgid "%1 match"
 msgid_plural "%1 matches"
 msgstr[0] "%1 ujemanje"
-msgstr[1] "%1 ujemanj"
-msgstr[2] "%1 ujemanj"
+msgstr[1] "%1 ujemanja"
+msgstr[2] "%1 ujemanja"
 msgstr[3] "%1 ujemanj"
 
 #: libs/kwi-terminal/src/TerminalSearch.cpp:232
