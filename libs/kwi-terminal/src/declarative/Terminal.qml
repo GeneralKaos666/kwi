@@ -87,7 +87,6 @@ FocusScope {
         onLinkActivated: url => root.linkActivated(url)
 
         TapHandler {
-            acceptedDevices: PointerDevice.TouchScreen
             enabled: terminal.session && terminal.session.state === Session.Running && !terminal.session.readOnly
 
             onTapped: {
