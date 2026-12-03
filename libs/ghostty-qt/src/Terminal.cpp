@@ -578,13 +578,19 @@ public:
                 GhosttyColorRgb bg{colors.background};
                 ghostty_render_state_row_cells_get(rowCells, GHOSTTY_RENDER_STATE_ROW_CELLS_DATA_FG_COLOR, &fg);
 
-                if ((style.flags & GHOSTTY_STYLE_FLAG_BOLD) && style.fg_color.tag == GHOSTTY_STYLE_COLOR_NONE && boldForeground.isValid()) {
-                    fg = rgb(boldForeground);
+                const bool boldAttribute{bool(style.flags & GHOSTTY_STYLE_FLAG_BOLD)};
+
+                if (boldAttribute) {
+                    if (style.fg_color.tag == GHOSTTY_STYLE_COLOR_NONE && boldForeground.isValid()) {
+                        fg = rgb(boldForeground);
+                    } else if (useBrightColors && style.fg_color.tag == GHOSTTY_STYLE_COLOR_PALETTE && style.fg_color.value.palette < 8) {
+                        fg = colors.palette[style.fg_color.value.palette + 8];
+                    }
                 }
 
                 const bool explicitBackground =
                     ghostty_render_state_row_cells_get(rowCells, GHOSTTY_RENDER_STATE_ROW_CELLS_DATA_BG_COLOR, &bg) == GHOSTTY_SUCCESS;
-                cell.flags = ((style.flags & GHOSTTY_STYLE_FLAG_BOLD) ? Bold : 0) | ((style.flags & GHOSTTY_STYLE_FLAG_ITALIC) ? Italic : 0)
+                cell.flags = ((boldAttribute && useBoldFont) ? BoldFont : 0) | ((style.flags & GHOSTTY_STYLE_FLAG_ITALIC) ? Italic : 0)
                     | ((style.flags & GHOSTTY_STYLE_FLAG_FAINT) ? Faint : 0) | ((style.flags & GHOSTTY_STYLE_FLAG_BLINK) ? Blink : 0)
                     | ((style.flags & GHOSTTY_STYLE_FLAG_INVERSE) ? Inverse : 0) | ((style.flags & GHOSTTY_STYLE_FLAG_INVISIBLE) ? Invisible : 0)
                     | ((style.flags & GHOSTTY_STYLE_FLAG_STRIKETHROUGH) ? Strike : 0) | ((style.flags & GHOSTTY_STYLE_FLAG_OVERLINE) ? Overline : 0)
@@ -758,6 +764,8 @@ public:
     QColor boldForeground;
     QColor selectionForeground;
     QColor selectionBackground;
+    bool useBoldFont{true};
+    bool useBrightColors{false};
     bool held{false};
     bool feeding{false};
     bool contentInvalidated{true};
@@ -1106,6 +1114,21 @@ void Terminal::setColors(QColor foreground, QColor background, const QVector<QRg
         if (ghostty_color_scheme_report_encode(colorScheme(bg), reinterpret_cast<uint8_t *>(bytes), sizeof(bytes), &length) == GHOSTTY_SUCCESS)
             Q_EMIT writeRequested(QByteArray(bytes, qsizetype(length)));
     }
+}
+
+void Terminal::setBoldRendering(bool useBoldFont, bool useBrightColors)
+{
+    d->assertThread();
+
+    if (d->useBoldFont == useBoldFont && d->useBrightColors == useBrightColors) {
+        return;
+    }
+
+    d->useBoldFont = useBoldFont;
+    d->useBrightColors = useBrightColors;
+    const GhosttyRenderStateDirty dirty{GHOSTTY_RENDER_STATE_DIRTY_FULL};
+    ghostty_render_state_set(d->render, GHOSTTY_RENDER_STATE_OPT_DIRTY, &dirty);
+    d->invalidateFrame();
 }
 
 void Terminal::setDecorations(QColor cursor, QColor selectionForeground, QColor selectionBackground)

@@ -108,6 +108,21 @@ class KWI_TERMINAL_EXPORT TerminalView : public QQuickItem
      */
     Q_PROPERTY(QString colorScheme READ colorScheme WRITE setColorScheme NOTIFY appearanceChanged)
     /*!
+     * \qmlproperty bool TerminalView::boldFontEnabled
+     * Whether text marked bold uses a heavier font. The default is true.
+     * This does not change the text color. \l boldIsBright controls whether
+     * bold text uses the bright ANSI palette.
+     */
+    Q_PROPERTY(bool boldFontEnabled READ boldFontEnabled WRITE setBoldFontEnabled NOTIFY appearanceChanged)
+    /*!
+     * \qmlproperty bool TerminalView::boldIsBright
+     * Whether bold text using ANSI palette entries 0 through 7 uses entries
+     * 8 through 15 instead. The default is false. Other palette entries and
+     * explicit RGB colors are unchanged. The scheme's bold default foreground
+     * color applies independently of this property and \l boldFontEnabled.
+     */
+    Q_PROPERTY(bool boldIsBright READ boldIsBright WRITE setBoldIsBright NOTIFY appearanceChanged)
+    /*!
      * \qmlproperty color TerminalView::foregroundColor
      * \readonly
      * The displayed frame's default foreground color, including color overrides
@@ -286,6 +301,10 @@ public:
     [[nodiscard]] Q_INVOKABLE QSizeF sizeForGrid(int columns, int rows) const;
     [[nodiscard]] QString colorScheme() const;
     void setColorScheme(const QString &scheme);
+    [[nodiscard]] bool boldFontEnabled() const;
+    void setBoldFontEnabled(bool enabled);
+    [[nodiscard]] bool boldIsBright() const;
+    void setBoldIsBright(bool bright);
     [[nodiscard]] QColor foregroundColor() const;
     [[nodiscard]] QColor backgroundColor() const;
     [[nodiscard]] qreal backgroundOpacity() const;
@@ -525,6 +544,7 @@ private:
     void refresh();
     void reloadColors();
     void applyColors(const TerminalColors &colors);
+    void updateBoldRendering();
     void updateMetrics();
     void resizeTerminal();
     void updateCursorDefaults();
@@ -553,6 +573,8 @@ private:
     QFont m_font;
     QString m_fontFamily;
     QString m_colorScheme{QStringLiteral("system")};
+    bool m_boldFontEnabled{true};
+    bool m_boldIsBright{false};
     QString m_cursorStyle{QStringLiteral("block")};
 
     TerminalSearch *m_search;

@@ -63,7 +63,7 @@ Cell preeditCell(const Frame &frame, const QString &text, qsizetype start, qsize
             cell.background = format.background().color().rgb();
         }
 
-        cell.flags |= format.fontWeight() >= QFont::Bold ? Bold : 0;
+        cell.flags |= format.fontWeight() >= QFont::Bold ? BoldFont : 0;
         cell.flags |= format.fontItalic() ? Italic : 0;
         cell.flags |= format.fontStrikeOut() ? Strike : 0;
         cell.flags |= format.fontOverline() ? Overline : 0;

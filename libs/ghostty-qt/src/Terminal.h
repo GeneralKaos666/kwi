@@ -142,6 +142,7 @@ public:
 
     void setScrollbackLines(qint64 lines);
     void setColors(QColor foreground, QColor background, const QVector<QRgb> &palette, QColor boldForeground = {});
+    void setBoldRendering(bool useBoldFont, bool useBrightColors);
     void setDecorations(QColor cursor, QColor selectionForeground, QColor selectionBackground);
     void setDefaultCursor(CursorStyle style, bool blinking);
     void setTerminfoName(QByteArrayView name);

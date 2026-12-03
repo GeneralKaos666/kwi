@@ -482,6 +482,47 @@ void TerminalView::setColorScheme(const QString &scheme)
     Q_EMIT appearanceChanged();
 }
 
+bool TerminalView::boldFontEnabled() const
+{
+    return m_boldFontEnabled;
+}
+
+void TerminalView::setBoldFontEnabled(bool enabled)
+{
+    if (m_boldFontEnabled == enabled) {
+        return;
+    }
+
+    m_boldFontEnabled = enabled;
+    updateBoldRendering();
+
+    Q_EMIT appearanceChanged();
+}
+
+bool TerminalView::boldIsBright() const
+{
+    return m_boldIsBright;
+}
+
+void TerminalView::setBoldIsBright(bool bright)
+{
+    if (m_boldIsBright == bright) {
+        return;
+    }
+
+    m_boldIsBright = bright;
+    updateBoldRendering();
+
+    Q_EMIT appearanceChanged();
+}
+
+void TerminalView::updateBoldRendering()
+{
+    if (m_session && m_session->terminal()) {
+        m_session->terminal()->setBoldRendering(m_boldFontEnabled, m_boldIsBright);
+    }
+}
+
 QColor TerminalView::foregroundColor() const
 {
     return m_frame.foreground;
@@ -722,6 +763,7 @@ void TerminalView::applyColors(const TerminalColors &colors)
     }
 
     m_session->setColors(colors.foreground, colors.background, colors.ansi, colors.boldForeground);
+    updateBoldRendering();
     m_session->terminal()->setDecorations({}, colors.selectionForeground, colors.selectionBackground);
     updateCursorDefaults();
     refresh();
