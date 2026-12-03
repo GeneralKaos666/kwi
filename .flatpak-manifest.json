@@ -91,6 +91,24 @@
             ]
         },
         {
+            "name": "extra-cmake-modules",
+            "buildsystem": "cmake-ninja",
+            "builddir": true,
+            "config-opts": [
+                "-DBUILD_DOC=OFF",
+                "-DBUILD_TESTING=OFF"
+            ],
+            "sources": [
+                {
+                    "type": "git",
+                    "url": "https://invent.kde.org/frameworks/extra-cmake-modules.git"
+                }
+            ],
+            "cleanup": [
+                "*"
+            ]
+        },
+        {
             "name": "kdbusaddons",
             "buildsystem": "cmake-ninja",
             "builddir": true,
