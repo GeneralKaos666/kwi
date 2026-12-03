@@ -18,6 +18,14 @@
         <entry name="colorScheme" key="ColorScheme" type="String">
             <default>system</default>
         </entry>
+        <entry name="boldTextStyle" key="BoldTextStyle" type="Enum">
+            <choices name="BoldTextStyle">
+                <choice name="BoldFont"/>
+                <choice name="BrightColors"/>
+                <choice name="BoldFontAndBrightColors"/>
+            </choices>
+            <default>BoldFont</default>
+        </entry>
         <entry name="backgroundOpacity" key="BackgroundOpacity" type="Double">
             <default>1.0</default>
             <min>0.0</min>

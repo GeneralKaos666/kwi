@@ -32,6 +32,7 @@ TerminalSettings::TerminalSettings(QObject *parent)
                                 &TerminalPreferences::fontFamilyChanged,
                                 &TerminalPreferences::fontPointSizeChanged,
                                 &TerminalPreferences::colorSchemeChanged,
+                                &TerminalPreferences::boldTextStyleChanged,
                                 &TerminalPreferences::backgroundOpacityChanged,
                                 &TerminalPreferences::backgroundBlurChanged,
                                 &TerminalPreferences::tabBarPositionChanged,
