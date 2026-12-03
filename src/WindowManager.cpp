@@ -68,6 +68,7 @@ public:
         }
 
         KWindowEffects::enableBlurBehind(window, sharedSettings->backgroundBlur() && sharedSettings->backgroundOpacity() < 1);
+        window->update();
     }
 
     TerminalSettings *const sharedSettings;
