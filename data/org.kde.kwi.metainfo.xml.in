@@ -122,6 +122,7 @@
         <p xml:lang="tr">İlk yayım</p>
         <p xml:lang="uk">Початковий випуск.</p>
         <p xml:lang="zh-CN">初始版本。</p>
+        <p xml:lang="zh-TW">初始版本。</p>
       </description>
     </release>
   </releases>
