@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: kwi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-23 01:09+0000\n"
-"PO-Revision-Date: 2026-11-27 00:47+0100\n"
+"PO-Revision-Date: 2026-12-02 11:49+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -1078,7 +1078,7 @@ msgstr "Vista previa del esquema de color"
 #, kde-format
 msgctxt "@info color scheme preview. Keep the shell command syntax intact."
 msgid "user@host:~/Documents $ echo \"Hello, world\""
-msgstr ""
+msgstr "usuario@máquina:~/Documentos $ echo \"Hola, mundo\""
 
 #: src/declarative/settings/ColorSchemeEditor.qml:235
 #, kde-format
@@ -2035,28 +2035,30 @@ msgstr "La orden es demasiado larga o contiene un carácter nulo."
 #: src/settings/LaunchSettings.cpp:94
 #, kde-format
 msgid "Only a custom working directory can contain a path."
-msgstr ""
+msgstr "Solo un directorio de trabajo personalizado puede contener una ruta."
 
 #: src/settings/LaunchSettings.cpp:100
 #, kde-format
 msgid "Choose an absolute path for the working directory."
-msgstr ""
+msgstr "Seleccione una ruta absoluta para el directorio de trabajo."
 
 #: src/settings/LaunchSettings.cpp:105
 #, kde-format
 msgid "Choose how the working directory is determined."
-msgstr ""
+msgstr "Seleccione cómo se determina el directorio de trabajo."
 
 #: src/settings/PresetEditor.cpp:146
 #, kde-format
 msgid ""
 "Use letters, numbers and underscores. The name must not start with a number."
 msgstr ""
+"Use letras, números y símbolos de subrayado. El nombre no debe empezar con "
+"un número."
 
 #: src/settings/PresetEditor.cpp:150
 #, kde-format
 msgid "Enter the value on a single line."
-msgstr ""
+msgstr "Introduzca el valor en una única línea."
 
 #: src/settings/PresetEditor.cpp:156
 #, kde-format
@@ -2072,6 +2074,7 @@ msgstr "Ya existe una variable con este nombre."
 #, kde-format
 msgid "Save or discard the current preset changes first."
 msgstr ""
+"Primero, guarde o descarte los cambios realizados en el preajuste actual."
 
 #: src/settings/PresetEditor.cpp:247 src/settings/TerminalPresets.cpp:143
 #, kde-format
@@ -2102,21 +2105,27 @@ msgid ""
 "Enter a program and its arguments. Quote spaces; shell operators and "
 "expansions are not supported."
 msgstr ""
+"Introduzca un programa y sus argumentos. Encierre los espacios entre "
+"comillas; no se admiten operadores ni expansiones del intérprete."
 
 #: src/settings/PresetEditor.cpp:321 src/settings/TerminalPresets.cpp:352
 #, kde-format
 msgid "A terminal preset named %1 already exists."
-msgstr ""
+msgstr "Ya existe un preajuste de terminal con el nombre %1."
 
 #: src/settings/PresetEditor.cpp:338
 #, kde-format
 msgid "The preset was saved, but could not be made the default: %1"
 msgstr ""
+"Se ha guardado el preajuste, aunque no se puede convertir en predeterminado: "
+"%1"
 
 #: src/settings/PresetEditor.cpp:349 src/settings/TerminalPresets.cpp:321
 #, kde-format
 msgid "Only user-owned terminal presets can be removed."
 msgstr ""
+"Solo se puede eliminar los preajustes de terminal que sean propiedad del "
+"usuario."
 
 #: src/settings/TerminalPaletteModel.cpp:108
 #, kde-format
@@ -2128,38 +2137,39 @@ msgstr "Sistema"
 #, kde-format
 msgctxt "@info"
 msgid "Choose a local Konsole color scheme file."
-msgstr ""
+msgstr "Escoja un archivo local de esquema de color de Konsole."
 
 #: src/settings/TerminalPaletteModel.cpp:176
 #, kde-format
 msgctxt "@info"
 msgid "The color scheme could not be read or is too large."
-msgstr ""
+msgstr "No se ha podido leer el esquema de color o es demasiado grande."
 
 #: src/settings/TerminalPaletteModel.cpp:184
 #, kde-format
 msgctxt "@info"
 msgid "This file does not contain a valid terminal color scheme."
-msgstr ""
+msgstr "Este archivo no contiene un esquema de color de terminal válido."
 
 #: src/settings/TerminalPaletteModel.cpp:196
 #: src/settings/TerminalPaletteModel.cpp:345
 #, kde-format
 msgctxt "@info"
 msgid "The color scheme directory could not be created."
-msgstr ""
+msgstr "No se ha podido crear el directorio del esquema de color."
 
 #: src/settings/TerminalPaletteModel.cpp:206
 #, kde-format
 msgctxt "@info"
 msgid "The imported color scheme could not be saved."
-msgstr ""
+msgstr "No se ha podido guardar el esquema de color importado."
 
 #: src/settings/TerminalPaletteModel.cpp:224
 #, kde-format
 msgctxt "@info"
 msgid "Only color schemes imported or created in Kwi can be removed."
 msgstr ""
+"Solo se pueden eliminar esquemas de color importados o creados con Kwi."
 
 #: src/settings/TerminalPaletteModel.cpp:279
 #, kde-format
@@ -2178,18 +2188,20 @@ msgstr "%1 (modificado)"
 msgctxt "@info"
 msgid "Choose an opaque foreground, background, and all 16 terminal colors."
 msgstr ""
+"Elija un color opaco para el primer plano, el fondo y los 16 colores del "
+"terminal."
 
 #: src/settings/TerminalPaletteModel.cpp:339
 #, kde-format
 msgctxt "@info"
 msgid "This color scheme cannot be overwritten. Create a new copy instead."
-msgstr ""
+msgstr "No se puede sobrescribir este esquema de color. Cree una nueva copia."
 
 #: src/settings/TerminalPaletteModel.cpp:368
 #, kde-format
 msgctxt "@info"
 msgid "The color scheme could not be saved."
-msgstr ""
+msgstr "No se ha podido guardar el esquema de color."
 
 #: src/settings/TerminalPaletteModel.cpp:386
 #, kde-format
@@ -2197,22 +2209,24 @@ msgctxt "@info"
 msgid ""
 "Enter a color scheme name of 1 to 80 characters without control characters."
 msgstr ""
+"Introduzca un nombre de esquema de color que tenga de 1 a 80 caracteres sin "
+"caracteres de control."
 
 #: src/settings/TerminalPaletteModel.cpp:397
 #, kde-format
 msgctxt "@info"
 msgid "A color scheme with this name already exists. Choose another name."
-msgstr ""
+msgstr "Ya existe un esquema de color con este nombre. Escoja otro nombre."
 
 #: src/settings/TerminalPresets.cpp:147
 #, kde-format
 msgid "The default terminal preset is managed by the system."
-msgstr ""
+msgstr "El sistema gestiona el preajuste predeterminado del terminal."
 
 #: src/settings/TerminalPresets.cpp:153
 #, kde-format
 msgid "The default terminal preset could not be saved."
-msgstr ""
+msgstr "No se ha podido guardar el preajuste predeterminado del terminal."
 
 #: src/settings/TerminalPresets.cpp:182
 #, kde-format
@@ -2225,31 +2239,35 @@ msgstr "Intérprete del sistema"
 #, kde-format
 msgid "Choose a preset name of 1–80 characters other than System Shell."
 msgstr ""
+"Escoja un nombre de preajuste que tenga de 1 a 80 caracteres y que no sea "
+"«Intérprete del sistema»."
 
 #: src/settings/TerminalPresets.cpp:266
 #, kde-format
 msgid "Make a copy to customize an installed terminal preset."
-msgstr ""
+msgstr "Haga una copia para personalizar un preajuste de terminal instalado."
 
 #: src/settings/TerminalPresets.cpp:276
 #, kde-format
 msgid "The terminal preset directory could not be created."
-msgstr ""
+msgstr "No se ha podido crear el directorio del preajuste del terminal."
 
 #: src/settings/TerminalPresets.cpp:283 src/settings/TerminalPresets.cpp:307
 #, kde-format
 msgid "The terminal preset could not be saved."
-msgstr ""
+msgstr "No se ha podido guardar el preajuste del terminal."
 
 #: src/settings/TerminalPresets.cpp:297
 #, kde-format
 msgid "Choose a unique name for a user-owned terminal preset."
 msgstr ""
+"Escoja un nombre único para un preajuste del terminal que sea propiedad del "
+"usuario."
 
 #: src/settings/TerminalPresets.cpp:342
 #, kde-format
 msgid "Choose a local Kwi terminal preset."
-msgstr ""
+msgstr "Seleccione un preajuste de terminal local para Kwi."
 
 #: src/settings/TerminalPresets.cpp:348
 #, kde-format
