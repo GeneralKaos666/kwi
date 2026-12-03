@@ -180,7 +180,7 @@ QVector<PositionedGlyph> GridShaper::shape(const QVector<Cell> &cells, int begin
             const auto positions = run.positions();
             const auto sources = run.stringIndexes();
             const QRawFont raw{run.rawFont()};
-            const bool fallback{raw.familyName() != primary.familyName()};
+            const bool fallback{raw != primary};
 
             for (qsizetype i{0}; i < indexes.size(); ++i) {
                 const int source{int(sources[i])};
@@ -214,7 +214,7 @@ QVector<PositionedGlyph> GridShaper::shape(const QVector<Cell> &cells, int begin
                 const auto indexes = run.glyphIndexes();
                 const auto positions = run.positions();
                 const QRawFont raw{run.rawFont()};
-                const bool fallback{raw.familyName() != primary.familyName()};
+                const bool fallback{raw != primary};
                 const bool split{run.flags().testFlag(QGlyphRun::SplitLigature)};
 
                 for (qsizetype i{0}; i < indexes.size(); ++i) {
