@@ -17,6 +17,7 @@
 #include <QApplication>
 #include <QByteArray>
 #include <QByteArrayView>
+#include <QColor>
 #include <QDir>
 #include <QFile>
 #include <QGuiApplication>
@@ -30,8 +31,10 @@
 #include <QStandardPaths>
 #include <QStringList>
 #include <QStringLiteral>
+#include <QStringView>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QVariant>
 #include <QWindow>
 
 #include <algorithm>
@@ -52,15 +55,19 @@ QQuickItem *findItem(QQuickItem *item, QStringView name)
     if (item->objectName() == name) {
         return item;
     }
+
     const auto children = item->childItems();
     QQuickItem *match = nullptr;
     const auto matches = [name, &match](QQuickItem *child) {
         if (auto *found = findItem(child, name)) {
             match = found;
+
             return true;
         }
+
         return false;
     };
+
     return std::any_of(children.cbegin(), children.cend(), matches) ? match : nullptr;
 }
 
@@ -105,15 +112,16 @@ private Q_SLOTS:
     void duplicatePaletteKeepsFaintColors();
 };
 
+// Duplicating a color scheme preserves faint colors and their edits.
 void ApplicationTest::duplicatePaletteKeepsFaintColors()
 {
-    const QString id{QStringLiteral("konsole:Linux.colorscheme")};
+    const QString id{QStringLiteral("konsole:TestFaint.colorscheme")};
     const QDir dir{QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/konsole")};
     QVERIFY(dir.mkpath(QStringLiteral(".")));
-    QFile file{dir.filePath(QStringLiteral("Linux.colorscheme"))};
+    QFile file{dir.filePath(QStringLiteral("TestFaint.colorscheme"))};
     QVERIFY(file.open(QIODevice::WriteOnly));
     const QByteArray scheme{
-        "[General]\nDescription=Local Linux\n[Foreground]\nColor=178,178,178\n[Background]\nColor=0,0,0\n"
+        "[General]\nDescription=Test Faint\n[Foreground]\nColor=178,178,178\n[Background]\nColor=0,0,0\n"
         "[ForegroundIntense]\nColor=255,255,0\n[Color1]\nColor=178,24,24\n[Color2Faint]\nColor=13,47,29\n[Color3Faint]\nColor=3,4,5\n"
         "[ForegroundFaint]\nColor=101,101,101\n[BackgroundFaint]\nColor=5,6,7\n"};
     QCOMPARE(file.write(scheme), scheme.size());
@@ -122,7 +130,7 @@ void ApplicationTest::duplicatePaletteKeepsFaintColors()
     TerminalSettings settings;
     settings.setColorScheme(id);
     TerminalPaletteModel palettes{&settings};
-    QCOMPARE(palettes.schemeData(id).value(QStringLiteral("name")).toString(), QStringLiteral("Local Linux"));
+    QCOMPARE(palettes.schemeData(id).value(QStringLiteral("name")).toString(), QStringLiteral("Test Faint"));
     QQuickView preferences;
     KLocalization::setupLocalizedContext(preferences.engine());
     preferences.setInitialProperties({{QStringLiteral("appSettings"), QVariant::fromValue(&settings)},

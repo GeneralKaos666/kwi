@@ -41,8 +41,8 @@ QStringList terminalPalettePaths(QStringView id)
         return file.isFile() ? QStringList{path} : QStringList{};
     }
 
-    auto paths = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, QStringLiteral("konsole/") + filename);
-    paths.append(QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, QStringLiteral("kwi/color-schemes/stock/") + filename));
+    auto paths = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, QStringLiteral("kwi/color-schemes/stock/") + filename);
+    paths.append(QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, QStringLiteral("konsole/") + filename));
 
     return paths;
 }
@@ -181,20 +181,26 @@ std::optional<TerminalPalette> loadTerminalPaletteFile(const QString &path, cons
     result.background = background;
     result.foreground.setAlpha(255);
     result.background.setAlpha(255);
+
     const auto readOptionalColor = [&config](const QString &name, QColor &color) {
         const auto group = config.group(name);
         color = group.readEntry("Color", QColor{});
+
         if (!color.isValid()) {
             return !group.hasKey("Color");
         }
+
         color.setAlpha(255);
+
         return true;
     };
     auto &faint = result.faint.emplace();
+
     if (!readOptionalColor(QStringLiteral("ForegroundIntense"), result.boldForeground)
         || !readOptionalColor(QStringLiteral("ForegroundFaint"), faint.foreground) || !readOptionalColor(QStringLiteral("BackgroundFaint"), faint.background)) {
         return std::nullopt;
     }
+
     for (int index{0}; index < 8; ++index) {
         if (!readOptionalColor(QStringLiteral("Color%1Faint").arg(index), faint.ansi[index])) {
             return std::nullopt;
