@@ -307,6 +307,25 @@ SettingsPage {
         }
 
         Forms.FormGroup {
+            title: KI18n.i18nc("@title:group", "Scrollbar")
+
+            Forms.FormEntry {
+                contentItem: Controls.CheckBox {
+                    objectName: "showScrollBarSetting"
+                    Layout.fillWidth: true
+                    text: KI18n.i18nc("@option:check", "Show scrollbar")
+                    enabled: !root.appSettings.isShowScrollBarImmutable
+                    checked: root.appSettings.showScrollBar
+
+                    onToggled: {
+                        root.appSettings.showScrollBar = checked;
+                        root.appSettings.save();
+                    }
+                }
+            }
+        }
+
+        Forms.FormGroup {
             title: KI18n.i18nc("@title:group", "Tab Bar")
 
             Forms.FormEntry {
@@ -363,25 +382,6 @@ SettingsPage {
 
                     onToggled: {
                         root.appSettings.showTabStatusIcons = checked;
-                        root.appSettings.save();
-                    }
-                }
-            }
-        }
-
-        Forms.FormGroup {
-            title: KI18n.i18nc("@title:group", "Scrollbar")
-
-            Forms.FormEntry {
-                contentItem: Controls.CheckBox {
-                    objectName: "showScrollBarSetting"
-                    Layout.fillWidth: true
-                    text: KI18n.i18nc("@option:check", "Show scrollbar")
-                    enabled: !root.appSettings.isShowScrollBarImmutable
-                    checked: root.appSettings.showScrollBar
-
-                    onToggled: {
-                        root.appSettings.showScrollBar = checked;
                         root.appSettings.save();
                     }
                 }
