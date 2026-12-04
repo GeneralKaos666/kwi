@@ -1584,6 +1584,9 @@ Kirigami.ApplicationWindow {
         parent: Controls.Overlay.overlay
         anchors.centerIn: parent
         preferredWidth: Kirigami.Units.gridUnit * 34
+        // PromptDialog drops the bottom content padding when the footer has padding,
+        // which lets the clipped content area cut off the preview frame's bottom edge.
+        contentBottomPadding: Kirigami.Units.smallSpacing
         closePolicy: Controls.Popup.CloseOnEscape
         dialogType: Kirigami.PromptDialog.Warning
         title: KI18n.i18nc("@title:window", "Paste Multiple Lines?")
