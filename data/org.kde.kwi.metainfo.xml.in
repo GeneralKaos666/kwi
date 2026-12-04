@@ -20,6 +20,7 @@
   <name xml:lang="nl">@KWI_DISPLAY_NAME@</name>
   <name xml:lang="nn">@KWI_DISPLAY_NAME@</name>
   <name xml:lang="pt-BR">@KWI_DISPLAY_NAME@</name>
+  <name xml:lang="ru">@KWI_DISPLAY_NAME@</name>
   <name xml:lang="sk">@KWI_DISPLAY_NAME@</name>
   <name xml:lang="sl">@KWI_DISPLAY_NAME@</name>
   <name xml:lang="sr">@KWI_DISPLAY_NAME@</name>
@@ -46,6 +47,7 @@
   <summary xml:lang="nl">Een moderne en snelle terminal</summary>
   <summary xml:lang="nn">Ein moderne og rask terminal</summary>
   <summary xml:lang="pt-BR">Um terminal moderno e rápido</summary>
+  <summary xml:lang="ru">Современный и быстрый терминал</summary>
   <summary xml:lang="sk">Moderný a rýchly terminál</summary>
   <summary xml:lang="sl">Sodoben in hiter terminal</summary>
   <summary xml:lang="sr">Модеран и брз терминал</summary>
@@ -69,6 +71,7 @@
     <p xml:lang="ka">Kwi თანამედროვე და სწრაფი ტერმინალია, რომელიც კარგად ინტეგრირდება KDE Plasma-ში და სხვა თავისუფალ სამუშაო მაგიდებში.</p>
     <p xml:lang="nl">Kwi is een moderne en snelle terminal die goed integreert met KDE Plasma en andere vrije bureaubladen.</p>
     <p xml:lang="pt-BR">Kwi é um terminal moderno e rápido que se integra bem ao KDE Plasma e a outros ambientes de desktop livres.</p>
+    <p xml:lang="ru">Kwi — современный и быстрый терминал, хорошо интегрированный с KDE Plasma и другими свободными средами рабочего стола.</p>
     <p xml:lang="sk">Kwi je moderný a rýchly terminál, ktorý sa dobre začleňuje do KDE Plasma a ďalších slobodných prostredí.</p>
     <p xml:lang="sl">Kwi je sodoben in hiter terminal, ki se dobro vključuje v KDE Plasma in druga prosta namizja.</p>
     <p xml:lang="sr">Kwi је модеран и брз терминал који се добро уклапа у КДЕ Плазму и друге слободне површи.</p>
@@ -108,6 +111,7 @@
     <release version="0.1.0" date="2026-11-20" type="stable">
       <description>
         <p>Initial release.</p>
+        <p xml:lang="ar">الإصدار الأولي.</p>
         <p xml:lang="ca">Versió inicial.</p>
         <p xml:lang="ca-valencia">Versió inicial.</p>
         <p xml:lang="cs">Úvodní vydání.</p>
@@ -118,6 +122,7 @@
         <p xml:lang="ka">საწყისი რელიზი.</p>
         <p xml:lang="nl">Initiële uitgave.</p>
         <p xml:lang="pt-BR">Versão inicial.</p>
+        <p xml:lang="ru">Первый выпуск.</p>
         <p xml:lang="sl">Začetna izdaja-</p>
         <p xml:lang="tr">İlk yayım</p>
         <p xml:lang="uk">Початковий випуск.</p>
