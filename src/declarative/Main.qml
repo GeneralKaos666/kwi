@@ -1582,10 +1582,10 @@ Kirigami.ApplicationWindow {
         property bool doNotAskAgain: false
 
         parent: Controls.Overlay.overlay
-        anchors.centerIn: parent
+        // Relies on Kirigami.Dialog's own x/y bindings for centering: they round to a whole
+        // pixel, unlike anchors.centerIn, which must not be added here. A half-pixel position
+        // made the preview's 1px native-style border vanish on one edge.
         preferredWidth: Kirigami.Units.gridUnit * 34
-        // PromptDialog drops the bottom content padding when the footer has padding,
-        // which lets the clipped content area cut off the preview frame's bottom edge.
         contentBottomPadding: Kirigami.Units.smallSpacing
         closePolicy: Controls.Popup.CloseOnEscape
         dialogType: Kirigami.PromptDialog.Warning
