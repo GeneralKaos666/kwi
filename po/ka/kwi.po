@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 01:06+0000\n"
+"POT-Creation-Date: 2026-12-05 01:09+0000\n"
 "PO-Revision-Date: 2026-11-26 07:37+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -799,36 +799,52 @@ msgid "Blur"
 msgstr "ბუნდოვნება"
 
 #: src/declarative/settings/AppearanceSettings.qml:310
+#, fuzzy, kde-format
+#| msgctxt "@title:group"
+#| msgid "Scrollback"
+msgctxt "@title:group"
+msgid "Scrollbar"
+msgstr "ახვევის ზომა"
+
+#: src/declarative/settings/AppearanceSettings.qml:316
+#, fuzzy, kde-format
+#| msgctxt "@title:group"
+#| msgid "Scrollback"
+msgctxt "@option:check"
+msgid "Show scrollbar"
+msgstr "ახვევის ზომა"
+
+#: src/declarative/settings/AppearanceSettings.qml:329
 #, kde-format
 msgctxt "@title:group"
 msgid "Tab Bar"
 msgstr "ჩანართების ზოლი"
 
-#: src/declarative/settings/AppearanceSettings.qml:313
+#: src/declarative/settings/AppearanceSettings.qml:332
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Position:"
 msgstr "მდებარეობა:"
 
-#: src/declarative/settings/AppearanceSettings.qml:318
+#: src/declarative/settings/AppearanceSettings.qml:337
 #, kde-format
 msgctxt "@item:inlistbox tab bar position"
 msgid "Top"
 msgstr "ზედა"
 
-#: src/declarative/settings/AppearanceSettings.qml:318
+#: src/declarative/settings/AppearanceSettings.qml:337
 #, kde-format
 msgctxt "@item:inlistbox tab bar position"
 msgid "Bottom"
 msgstr "ქვემო"
 
-#: src/declarative/settings/AppearanceSettings.qml:332
+#: src/declarative/settings/AppearanceSettings.qml:351
 #, kde-format
 msgctxt "@option:check"
 msgid "Hide for single tabs"
 msgstr "დამალვა ერთი ჩანართისთვის"
 
-#: src/declarative/settings/AppearanceSettings.qml:352
+#: src/declarative/settings/AppearanceSettings.qml:371
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -838,25 +854,25 @@ msgstr ""
 "დამალული ჩანართის ზოლის გამოჩენა %1-ით შეგიძლიათ. აპლიკაციის მორგების "
 "დიალოგთან წვდომა კონტექსტური მენიუდან შეგიძლიათ."
 
-#: src/declarative/settings/AppearanceSettings.qml:352
+#: src/declarative/settings/AppearanceSettings.qml:371
 #, kde-format
 msgctxt "@info"
 msgid "You can access application settings from the context menu."
 msgstr "აპლიკაციის მორგების დიალოგთან წვდომა კონტექსტური მენიუდან შეგიძლიათ."
 
-#: src/declarative/settings/AppearanceSettings.qml:360
+#: src/declarative/settings/AppearanceSettings.qml:379
 #, kde-format
 msgctxt "@option:check"
 msgid "Show status icons"
 msgstr "სტატუსის ხატულების ჩვენება"
 
-#: src/declarative/settings/AppearanceSettings.qml:395
+#: src/declarative/settings/AppearanceSettings.qml:414
 #, kde-format
 msgctxt "@title:window"
 msgid "Import Color Scheme"
 msgstr "ფერების სქემის შემოტანა"
 
-#: src/declarative/settings/AppearanceSettings.qml:396
+#: src/declarative/settings/AppearanceSettings.qml:415
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Konsole Color Schemes (*.colorscheme)"
@@ -1708,13 +1724,13 @@ msgctxt "@option:check"
 msgid "Blink cursor"
 msgstr "კურსორის გაციმციმება"
 
-#: src/declarative/TerminalPane.qml:17
+#: src/declarative/TerminalPane.qml:18
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal: %1"
 msgstr "ტერმინალი: %1"
 
-#: src/declarative/TerminalPane.qml:17
+#: src/declarative/TerminalPane.qml:18
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal"
@@ -2287,7 +2303,7 @@ msgid "This file does not contain a valid terminal color scheme."
 msgstr "ეს ფაილი სწორი ტერმინალის ფერთა სქემას არ შეიცავს."
 
 #: src/settings/TerminalPaletteModel.cpp:196
-#: src/settings/TerminalPaletteModel.cpp:367
+#: src/settings/TerminalPaletteModel.cpp:370
 #, kde-format
 msgctxt "@info"
 msgid "The color scheme directory could not be created."
@@ -2306,19 +2322,19 @@ msgid "Only color schemes imported or created in Kwi can be removed."
 msgstr ""
 "შესაძლებელია, მხოლოდ, Kwi-ში შექმნილი, ან შემოტანილი ფერთა სქემების წაშლა."
 
-#: src/settings/TerminalPaletteModel.cpp:294
+#: src/settings/TerminalPaletteModel.cpp:296
 #, kde-format
 msgctxt "@item color scheme"
 msgid "Copy of %1"
 msgstr "%1-ის კოპირება"
 
-#: src/settings/TerminalPaletteModel.cpp:294
+#: src/settings/TerminalPaletteModel.cpp:296
 #, kde-format
 msgctxt "@item color scheme"
 msgid "%1 (Modified)"
 msgstr "%1 (შეიცვალა)"
 
-#: src/settings/TerminalPaletteModel.cpp:346
+#: src/settings/TerminalPaletteModel.cpp:348
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Choose an opaque foreground, background, and all 16 terminal colors."
@@ -2326,20 +2342,20 @@ msgctxt "@info"
 msgid "Choose opaque text, background, and terminal colors."
 msgstr "აირჩიეთ გაუმჭვირვალე წინა პლანი, ფონი და ყველა 16 ტერმინალის ფერი."
 
-#: src/settings/TerminalPaletteModel.cpp:361
+#: src/settings/TerminalPaletteModel.cpp:364
 #, kde-format
 msgctxt "@info"
 msgid "This color scheme cannot be overwritten. Create a new copy instead."
 msgstr ""
 "ამ ფერის სქემის თავზე გადაწერა შეუძლებელია. ამის ნაცვლად შექმენით მისი ასლი."
 
-#: src/settings/TerminalPaletteModel.cpp:407
+#: src/settings/TerminalPaletteModel.cpp:415
 #, kde-format
 msgctxt "@info"
 msgid "The color scheme could not be saved."
 msgstr "ფერთა სქემის შენახვა შეუძლებელია."
 
-#: src/settings/TerminalPaletteModel.cpp:425
+#: src/settings/TerminalPaletteModel.cpp:433
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2348,7 +2364,7 @@ msgstr ""
 "შეიყვანეთ ფერთა სქემის სახელი. უნდა შედგებოდეს 1-80 სიმბოლოსგან საკონტროლო "
 "სიმბოლოების გარეშე."
 
-#: src/settings/TerminalPaletteModel.cpp:436
+#: src/settings/TerminalPaletteModel.cpp:444
 #, kde-format
 msgctxt "@info"
 msgid "A color scheme with this name already exists. Choose another name."
@@ -2408,7 +2424,7 @@ msgstr "ლოკალური Kwi-ის ტერმინალის პ�
 msgid "This file is not a valid Kwi launch preset."
 msgstr "ეს ფაილი სწორი Kwi-ის გაშვების პრესეტი არაა."
 
-#: src/settings/TerminalSettings.cpp:164
+#: src/settings/TerminalSettings.cpp:165
 #, kde-format
 msgctxt "@info title format preview"
 msgid "Shell"
@@ -2447,12 +2463,12 @@ msgctxt "@title:menu"
 msgid "Search for '%1' with"
 msgstr "'%1'-ის მოძებნა მოხდება"
 
-#: src/WindowManager.cpp:331
+#: src/WindowManager.cpp:332
 #, kde-format
 msgid "Could not initialize terminal graphics: %1"
 msgstr "ტერმინალის გრაფიკის ინიციალიზაცია შეუძლებელია: %1"
 
-#: src/WindowManager.cpp:554
+#: src/WindowManager.cpp:555
 #, kde-format
 msgid "The terminal preset %1 is not available."
 msgstr "ტერმინალის პრესეტი %1 ხელმისაწვდომი არაა."

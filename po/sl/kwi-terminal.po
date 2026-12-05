@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 19:34+0000\n"
+"POT-Creation-Date: 2026-12-04 15:09+0000\n"
 "PO-Revision-Date: 2026-12-01 07:24+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -15,25 +15,25 @@ msgstr ""
 "%100==4 ? 3 : 0);\n"
 "X-Generator: Poedit 3.10\n"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:82
+#: libs/kwi-terminal/src/declarative/Terminal.qml:88
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal: %1"
 msgstr "Terminal: %1"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:82
+#: libs/kwi-terminal/src/declarative/Terminal.qml:88
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal"
 msgstr "Terminal"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:83
+#: libs/kwi-terminal/src/declarative/Terminal.qml:89
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal output and command input."
 msgstr "Izpis terminala in vnos ukazov."
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:131
+#: libs/kwi-terminal/src/declarative/Terminal.qml:137
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal bell"
@@ -107,12 +107,12 @@ msgstr "Izvedljive datoteke ni bilo mogoče najti: %1"
 msgid "Could not run the terminal command: %1"
 msgstr "Izvedba ukaza terminala ni mogoča: %1"
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:67
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:68
 #, kde-format
 msgid "A terminal process is already running."
 msgstr "Proces terminala že teče."
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:159
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:169
 #, kde-format
 msgid ""
 "The terminal input queue is full. Wait for the running program before "
@@ -121,12 +121,12 @@ msgstr ""
 "Vhodna čakalna vrsta terminala je polna. Preden prilepite dodatno besedilo, "
 "počakajte, da se trenutni program zaključi."
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:190
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:200
 #, kde-format
 msgid "Could not write to the terminal: %1"
 msgstr "Zapisovanje v terminal ni mogoče: %1"
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:271
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:281
 #, kde-format
 msgid "Could not resize the terminal: %1"
 msgstr "Sprememba velikosti terminala ni mogoča: %1"

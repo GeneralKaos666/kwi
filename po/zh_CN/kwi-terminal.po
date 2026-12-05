@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 19:34+0000\n"
+"POT-Creation-Date: 2026-12-04 15:09+0000\n"
 "PO-Revision-Date: 2026-11-22 08:57\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -17,25 +17,25 @@ msgstr ""
 "X-Crowdin-File: /kf6-trunk/messages/kwi/kwi-terminal.pot\n"
 "X-Crowdin-File-ID: 60693\n"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:82
+#: libs/kwi-terminal/src/declarative/Terminal.qml:88
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal: %1"
 msgstr "终端：%1"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:82
+#: libs/kwi-terminal/src/declarative/Terminal.qml:88
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal"
 msgstr "终端"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:83
+#: libs/kwi-terminal/src/declarative/Terminal.qml:89
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal output and command input."
 msgstr "终端输出和命令输入。"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:131
+#: libs/kwi-terminal/src/declarative/Terminal.qml:137
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal bell"
@@ -109,24 +109,24 @@ msgstr "无法找到可执行文件：%1"
 msgid "Could not run the terminal command: %1"
 msgstr "无法运行终端命令：%1"
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:67
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:68
 #, kde-format
 msgid "A terminal process is already running."
 msgstr "已经有一个终端进程正在运行。"
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:159
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:169
 #, kde-format
 msgid ""
 "The terminal input queue is full. Wait for the running program before "
 "pasting more text."
 msgstr "终端输入队列已满。请等待正在运行的程序结束后再粘贴更多文本。"
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:190
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:200
 #, kde-format
 msgid "Could not write to the terminal: %1"
 msgstr "无法写入到终端：%1"
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:271
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:281
 #, kde-format
 msgid "Could not resize the terminal: %1"
 msgstr "无法调整终端大小：%1"

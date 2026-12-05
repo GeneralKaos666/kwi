@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 01:06+0000\n"
-"PO-Revision-Date: 2026-11-23 05:25-0300\n"
+"POT-Creation-Date: 2026-12-05 01:09+0000\n"
+"PO-Revision-Date: 2026-12-04 09:11-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: schemas.cpp:1
 #, kde-format
@@ -756,27 +756,25 @@ msgstr "Remover"
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Bold text:"
-msgstr ""
+msgstr "Texto em negrito:"
 
 #: src/declarative/settings/AppearanceSettings.qml:240
 #, kde-format
 msgctxt "@item:inlistbox bold text style"
 msgid "Bold font"
-msgstr ""
+msgstr "Fonte em negrito"
 
 #: src/declarative/settings/AppearanceSettings.qml:241
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Yellow"
+#, kde-format
 msgctxt "@item:inlistbox bold text style"
 msgid "Bright colors"
-msgstr "Amarelo brilhante"
+msgstr "Cores brilhantes"
 
 #: src/declarative/settings/AppearanceSettings.qml:242
 #, kde-format
 msgctxt "@item:inlistbox bold text style"
 msgid "Bold font and bright colors"
-msgstr ""
+msgstr "Fonte em negrito e cores brilhantes"
 
 #: src/declarative/settings/AppearanceSettings.qml:253
 #, kde-format
@@ -798,36 +796,52 @@ msgid "Blur"
 msgstr "Desfocar"
 
 #: src/declarative/settings/AppearanceSettings.qml:310
+#, fuzzy, kde-format
+#| msgctxt "@title:group"
+#| msgid "Scrollback"
+msgctxt "@title:group"
+msgid "Scrollbar"
+msgstr "Histórico"
+
+#: src/declarative/settings/AppearanceSettings.qml:316
+#, fuzzy, kde-format
+#| msgctxt "@title:group"
+#| msgid "Scrollback"
+msgctxt "@option:check"
+msgid "Show scrollbar"
+msgstr "Histórico"
+
+#: src/declarative/settings/AppearanceSettings.qml:329
 #, kde-format
 msgctxt "@title:group"
 msgid "Tab Bar"
 msgstr "Barra de abas"
 
-#: src/declarative/settings/AppearanceSettings.qml:313
+#: src/declarative/settings/AppearanceSettings.qml:332
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Position:"
 msgstr "Posição:"
 
-#: src/declarative/settings/AppearanceSettings.qml:318
+#: src/declarative/settings/AppearanceSettings.qml:337
 #, kde-format
 msgctxt "@item:inlistbox tab bar position"
 msgid "Top"
 msgstr "Superior"
 
-#: src/declarative/settings/AppearanceSettings.qml:318
+#: src/declarative/settings/AppearanceSettings.qml:337
 #, kde-format
 msgctxt "@item:inlistbox tab bar position"
 msgid "Bottom"
 msgstr "Inferior"
 
-#: src/declarative/settings/AppearanceSettings.qml:332
+#: src/declarative/settings/AppearanceSettings.qml:351
 #, kde-format
 msgctxt "@option:check"
 msgid "Hide for single tabs"
 msgstr "Ocultar para aba única"
 
-#: src/declarative/settings/AppearanceSettings.qml:352
+#: src/declarative/settings/AppearanceSettings.qml:371
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -837,7 +851,7 @@ msgstr ""
 "Uma barra de abas oculta pode ser exibida novamente usando %1, ou você pode "
 "acessar as configurações do aplicativo a partir do menu de contexto."
 
-#: src/declarative/settings/AppearanceSettings.qml:352
+#: src/declarative/settings/AppearanceSettings.qml:371
 #, kde-format
 msgctxt "@info"
 msgid "You can access application settings from the context menu."
@@ -845,19 +859,19 @@ msgstr ""
 "Você pode acessar as configurações do aplicativo a partir do menu de "
 "contexto."
 
-#: src/declarative/settings/AppearanceSettings.qml:360
+#: src/declarative/settings/AppearanceSettings.qml:379
 #, kde-format
 msgctxt "@option:check"
 msgid "Show status icons"
 msgstr "Mostrar ícones de status"
 
-#: src/declarative/settings/AppearanceSettings.qml:395
+#: src/declarative/settings/AppearanceSettings.qml:414
 #, kde-format
 msgctxt "@title:window"
 msgid "Import Color Scheme"
 msgstr "Importar esquema de cores"
 
-#: src/declarative/settings/AppearanceSettings.qml:396
+#: src/declarative/settings/AppearanceSettings.qml:415
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Konsole Color Schemes (*.colorscheme)"
@@ -1056,76 +1070,58 @@ msgid "Bright White"
 msgstr "Branco brilhante"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Black"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Black"
-msgstr "Preto brilhante"
+msgstr "Preto suave"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Red"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Red"
-msgstr "Vermelho brilhante"
+msgstr "Vermelho suave"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Green"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Green"
-msgstr "Verde brilhante"
+msgstr "Verde suave"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Yellow"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Yellow"
-msgstr "Amarelo brilhante"
+msgstr "Amarelo suave"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Blue"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Blue"
-msgstr "Azul brilhante"
+msgstr "Azul suave"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Magenta"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Magenta"
-msgstr "Magenta brilhante"
+msgstr "Magenta suave"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Cyan"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Cyan"
-msgstr "Ciano brilhante"
+msgstr "Ciano suave"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright White"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint White"
-msgstr "Branco brilhante"
+msgstr "Branco suave"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:42
-#, fuzzy, kde-format
-#| msgctxt "@info:accessibility"
-#| msgid "Current color: %1. Opens a color chooser."
+#, kde-format
 msgctxt "@info:accessibility"
 msgid "Uses the normal color, %1. Opens a color chooser."
-msgstr "Cor atual: %1. Abre um seletor de core."
+msgstr "Usa a cor normal, %1. Abre um seletor de cores."
 
 #: src/declarative/settings/ColorSchemeEditor.qml:43
 #, kde-format
@@ -1137,13 +1133,13 @@ msgstr "Cor atual: %1. Abre um seletor de core."
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Uses the normal color"
-msgstr ""
+msgstr "Usa a cor normal"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:98
 #, kde-format
 msgctxt "@action:button %1 is a color name"
 msgid "Use normal color for %1"
-msgstr ""
+msgstr "Use a cor normal para %1"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:117
 #, kde-format
@@ -1224,13 +1220,13 @@ msgstr "Texto"
 #, kde-format
 msgctxt "@label:color"
 msgid "Faint text:"
-msgstr ""
+msgstr "Texto suave:"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:344
 #, kde-format
 msgctxt "@label:color"
 msgid "Faint Text"
-msgstr ""
+msgstr "Texto suave"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:350
 #, kde-format
@@ -1251,20 +1247,16 @@ msgid "Background"
 msgstr "Plano de fundo"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:360
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Background:"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint background:"
-msgstr "Plano de fundo:"
+msgstr "Plano de fundo suave:"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:362
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Background"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Background"
-msgstr "Plano de fundo"
+msgstr "Plano de fundo suave"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:367
 #, kde-format
@@ -1288,7 +1280,7 @@ msgstr "Brilhante"
 #, kde-format
 msgctxt "@label:column"
 msgid "Faint"
-msgstr ""
+msgstr "Suave"
 
 #: src/declarative/settings/PresetsSettings.qml:23
 #, kde-format
@@ -1709,13 +1701,13 @@ msgctxt "@option:check"
 msgid "Blink cursor"
 msgstr "Cursor piscante"
 
-#: src/declarative/TerminalPane.qml:17
+#: src/declarative/TerminalPane.qml:18
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal: %1"
 msgstr "Terminal: %1"
 
-#: src/declarative/TerminalPane.qml:17
+#: src/declarative/TerminalPane.qml:18
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal"
@@ -2289,7 +2281,7 @@ msgid "This file does not contain a valid terminal color scheme."
 msgstr "Este arquivo não contém um esquema de cores de terminal válido."
 
 #: src/settings/TerminalPaletteModel.cpp:196
-#: src/settings/TerminalPaletteModel.cpp:367
+#: src/settings/TerminalPaletteModel.cpp:370
 #, kde-format
 msgctxt "@info"
 msgid "The color scheme directory could not be created."
@@ -2308,29 +2300,25 @@ msgid "Only color schemes imported or created in Kwi can be removed."
 msgstr ""
 "Apenas esquemas de cores importados ou criados no Kwi podem ser removidos."
 
-#: src/settings/TerminalPaletteModel.cpp:294
+#: src/settings/TerminalPaletteModel.cpp:296
 #, kde-format
 msgctxt "@item color scheme"
 msgid "Copy of %1"
 msgstr "Cópia de %1"
 
-#: src/settings/TerminalPaletteModel.cpp:294
+#: src/settings/TerminalPaletteModel.cpp:296
 #, kde-format
 msgctxt "@item color scheme"
 msgid "%1 (Modified)"
 msgstr "%1 (Modificado)"
 
-#: src/settings/TerminalPaletteModel.cpp:346
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Choose an opaque foreground, background, and all 16 terminal colors."
+#: src/settings/TerminalPaletteModel.cpp:348
+#, kde-format
 msgctxt "@info"
 msgid "Choose opaque text, background, and terminal colors."
-msgstr ""
-"Escolha um primeiro plano opaco, um plano de fundo e todas as 16 cores de "
-"terminal."
+msgstr "Escolha cores opacas para o texto, o plano de fundo e o terminal."
 
-#: src/settings/TerminalPaletteModel.cpp:361
+#: src/settings/TerminalPaletteModel.cpp:364
 #, kde-format
 msgctxt "@info"
 msgid "This color scheme cannot be overwritten. Create a new copy instead."
@@ -2338,13 +2326,13 @@ msgstr ""
 "Este esquema de cores não pode ser sobrescrito. Em vez disso, crie uma nova "
 "cópia."
 
-#: src/settings/TerminalPaletteModel.cpp:407
+#: src/settings/TerminalPaletteModel.cpp:415
 #, kde-format
 msgctxt "@info"
 msgid "The color scheme could not be saved."
 msgstr "O esquema de cores não pôde ser salvo."
 
-#: src/settings/TerminalPaletteModel.cpp:425
+#: src/settings/TerminalPaletteModel.cpp:433
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2353,7 +2341,7 @@ msgstr ""
 "Insira um nome para o esquema de cores, com 1 a 80 caracteres e sem "
 "caracteres de controle."
 
-#: src/settings/TerminalPaletteModel.cpp:436
+#: src/settings/TerminalPaletteModel.cpp:444
 #, kde-format
 msgctxt "@info"
 msgid "A color scheme with this name already exists. Choose another name."
@@ -2416,7 +2404,7 @@ msgstr "Escolha uma predefinição de terminal do Kwi local."
 msgid "This file is not a valid Kwi launch preset."
 msgstr "Este arquivo não é uma predefinição de inicialização do Kwi válida."
 
-#: src/settings/TerminalSettings.cpp:164
+#: src/settings/TerminalSettings.cpp:165
 #, kde-format
 msgctxt "@info title format preview"
 msgid "Shell"
@@ -2455,12 +2443,12 @@ msgctxt "@title:menu"
 msgid "Search for '%1' with"
 msgstr "Pesquisar por '%1' com"
 
-#: src/WindowManager.cpp:331
+#: src/WindowManager.cpp:332
 #, kde-format
 msgid "Could not initialize terminal graphics: %1"
 msgstr "Não foi possível inicializar os gráficos do terminal: %1"
 
-#: src/WindowManager.cpp:554
+#: src/WindowManager.cpp:555
 #, kde-format
 msgid "The terminal preset %1 is not available."
 msgstr "A predefinição %1 do terminal não está disponível."

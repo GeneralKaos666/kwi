@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 01:06+0000\n"
-"PO-Revision-Date: 2026-11-23 18:16+0300\n"
+"POT-Creation-Date: 2026-12-05 01:09+0000\n"
+"PO-Revision-Date: 2026-12-04 17:20+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -756,27 +756,25 @@ msgstr "Kaldır"
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Bold text:"
-msgstr ""
+msgstr "Kalın metin:"
 
 #: src/declarative/settings/AppearanceSettings.qml:240
 #, kde-format
 msgctxt "@item:inlistbox bold text style"
 msgid "Bold font"
-msgstr ""
+msgstr "Kalın yazı tipi"
 
 #: src/declarative/settings/AppearanceSettings.qml:241
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Yellow"
+#, kde-format
 msgctxt "@item:inlistbox bold text style"
 msgid "Bright colors"
-msgstr "Parlak Sarı"
+msgstr "Parlak renkler"
 
 #: src/declarative/settings/AppearanceSettings.qml:242
 #, kde-format
 msgctxt "@item:inlistbox bold text style"
 msgid "Bold font and bright colors"
-msgstr ""
+msgstr "Kalın yazı tipi ve parlak renkler"
 
 #: src/declarative/settings/AppearanceSettings.qml:253
 #, kde-format
@@ -798,36 +796,52 @@ msgid "Blur"
 msgstr "Bulanık"
 
 #: src/declarative/settings/AppearanceSettings.qml:310
+#, fuzzy, kde-format
+#| msgctxt "@title:group"
+#| msgid "Scrollback"
+msgctxt "@title:group"
+msgid "Scrollbar"
+msgstr "Sarma Geçmişi"
+
+#: src/declarative/settings/AppearanceSettings.qml:316
+#, fuzzy, kde-format
+#| msgctxt "@title:group"
+#| msgid "Scrollback"
+msgctxt "@option:check"
+msgid "Show scrollbar"
+msgstr "Sarma Geçmişi"
+
+#: src/declarative/settings/AppearanceSettings.qml:329
 #, kde-format
 msgctxt "@title:group"
 msgid "Tab Bar"
 msgstr "Sekme Çubuğu"
 
-#: src/declarative/settings/AppearanceSettings.qml:313
+#: src/declarative/settings/AppearanceSettings.qml:332
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Position:"
 msgstr "Konum:"
 
-#: src/declarative/settings/AppearanceSettings.qml:318
+#: src/declarative/settings/AppearanceSettings.qml:337
 #, kde-format
 msgctxt "@item:inlistbox tab bar position"
 msgid "Top"
 msgstr "Üst"
 
-#: src/declarative/settings/AppearanceSettings.qml:318
+#: src/declarative/settings/AppearanceSettings.qml:337
 #, kde-format
 msgctxt "@item:inlistbox tab bar position"
 msgid "Bottom"
 msgstr "Alt"
 
-#: src/declarative/settings/AppearanceSettings.qml:332
+#: src/declarative/settings/AppearanceSettings.qml:351
 #, kde-format
 msgctxt "@option:check"
 msgid "Hide for single tabs"
 msgstr "Tek sekme varsa gizle"
 
-#: src/declarative/settings/AppearanceSettings.qml:352
+#: src/declarative/settings/AppearanceSettings.qml:371
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -837,25 +851,25 @@ msgstr ""
 "Gizlenmiş bir sekme, %1 ile geri getirilebilir veya uygulama ayarlarına "
 "bağlam menüsünden erişebilirsiniz."
 
-#: src/declarative/settings/AppearanceSettings.qml:352
+#: src/declarative/settings/AppearanceSettings.qml:371
 #, kde-format
 msgctxt "@info"
 msgid "You can access application settings from the context menu."
 msgstr "Uygulama ayarlarına bağlam menüsünden erişebilirsiniz."
 
-#: src/declarative/settings/AppearanceSettings.qml:360
+#: src/declarative/settings/AppearanceSettings.qml:379
 #, kde-format
 msgctxt "@option:check"
 msgid "Show status icons"
 msgstr "Durum simgelerini göster"
 
-#: src/declarative/settings/AppearanceSettings.qml:395
+#: src/declarative/settings/AppearanceSettings.qml:414
 #, kde-format
 msgctxt "@title:window"
 msgid "Import Color Scheme"
 msgstr "Renk Şeması İçe Aktar"
 
-#: src/declarative/settings/AppearanceSettings.qml:396
+#: src/declarative/settings/AppearanceSettings.qml:415
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Konsole Color Schemes (*.colorscheme)"
@@ -1054,76 +1068,58 @@ msgid "Bright White"
 msgstr "Parlak Beyaz"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Black"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Black"
-msgstr "Parlak Siyah"
+msgstr "Soluk Siyah"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Red"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Red"
-msgstr "Parlak Kırmızı"
+msgstr "Soluk Kırmızı"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Green"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Green"
-msgstr "Parlak Yeşil"
+msgstr "Soluk Yeşil"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Yellow"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Yellow"
-msgstr "Parlak Sarı"
+msgstr "Soluk Sarı"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Blue"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Blue"
-msgstr "Parlak Mavi"
+msgstr "Soluk Mavi"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Magenta"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Magenta"
-msgstr "Parlak Eflatun"
+msgstr "Soluk Eflatun"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Cyan"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Cyan"
-msgstr "Parlak Camgöbeği"
+msgstr "Soluk Camgöbeği"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright White"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint White"
-msgstr "Parlak Beyaz"
+msgstr "Soluk Beyaz"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:42
-#, fuzzy, kde-format
-#| msgctxt "@info:accessibility"
-#| msgid "Current color: %1. Opens a color chooser."
+#, kde-format
 msgctxt "@info:accessibility"
 msgid "Uses the normal color, %1. Opens a color chooser."
-msgstr "Şu anki renk: %1. Bir renk seçicisi açar."
+msgstr "Normal rengi kullanır; %1. Bir renk seçicisi açar."
 
 #: src/declarative/settings/ColorSchemeEditor.qml:43
 #, kde-format
@@ -1135,13 +1131,13 @@ msgstr "Şu anki renk: %1. Bir renk seçicisi açar."
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Uses the normal color"
-msgstr ""
+msgstr "Normal rengi kullanır."
 
 #: src/declarative/settings/ColorSchemeEditor.qml:98
 #, kde-format
 msgctxt "@action:button %1 is a color name"
 msgid "Use normal color for %1"
-msgstr ""
+msgstr "%1 için Normal Rengi Kullan"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:117
 #, kde-format
@@ -1222,13 +1218,13 @@ msgstr "Metin"
 #, kde-format
 msgctxt "@label:color"
 msgid "Faint text:"
-msgstr ""
+msgstr "Soluk metin:"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:344
 #, kde-format
 msgctxt "@label:color"
 msgid "Faint Text"
-msgstr ""
+msgstr "Soluk metin"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:350
 #, kde-format
@@ -1249,20 +1245,16 @@ msgid "Background"
 msgstr "Arka plan"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:360
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Background:"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint background:"
-msgstr "Arka plan:"
+msgstr "Soluk arka plan:"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:362
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Background"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Background"
-msgstr "Arka plan"
+msgstr "Soluk arka plan"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:367
 #, kde-format
@@ -1286,7 +1278,7 @@ msgstr "Parlak"
 #, kde-format
 msgctxt "@label:column"
 msgid "Faint"
-msgstr ""
+msgstr "Soluk"
 
 #: src/declarative/settings/PresetsSettings.qml:23
 #, kde-format
@@ -1708,13 +1700,13 @@ msgctxt "@option:check"
 msgid "Blink cursor"
 msgstr "İmleç, yanıp söner"
 
-#: src/declarative/TerminalPane.qml:17
+#: src/declarative/TerminalPane.qml:18
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal: %1"
 msgstr "Uçbirim: %1"
 
-#: src/declarative/TerminalPane.qml:17
+#: src/declarative/TerminalPane.qml:18
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal"
@@ -2286,7 +2278,7 @@ msgid "This file does not contain a valid terminal color scheme."
 msgstr "Bu dosyada geçerli bir uçbirim renk şeması bulunmuyor."
 
 #: src/settings/TerminalPaletteModel.cpp:196
-#: src/settings/TerminalPaletteModel.cpp:367
+#: src/settings/TerminalPaletteModel.cpp:370
 #, kde-format
 msgctxt "@info"
 msgid "The color scheme directory could not be created."
@@ -2306,40 +2298,38 @@ msgstr ""
 "Yalnızca içe aktarılmış veya Kwi içinde oluşturulmuş renk şemaları "
 "kaldırılabilir."
 
-#: src/settings/TerminalPaletteModel.cpp:294
+#: src/settings/TerminalPaletteModel.cpp:296
 #, kde-format
 msgctxt "@item color scheme"
 msgid "Copy of %1"
 msgstr "%1 kopyası"
 
-#: src/settings/TerminalPaletteModel.cpp:294
+#: src/settings/TerminalPaletteModel.cpp:296
 #, kde-format
 msgctxt "@item color scheme"
 msgid "%1 (Modified)"
 msgstr "%1 (değiştirilmiş)"
 
-#: src/settings/TerminalPaletteModel.cpp:346
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Choose an opaque foreground, background, and all 16 terminal colors."
+#: src/settings/TerminalPaletteModel.cpp:348
+#, kde-format
 msgctxt "@info"
 msgid "Choose opaque text, background, and terminal colors."
-msgstr "Mat bir ön plan, arka plan ve 16 uçbirim renginin tamamını seçin."
+msgstr "Mat metin, arka plan ve uçbirim renkleri seçin."
 
-#: src/settings/TerminalPaletteModel.cpp:361
+#: src/settings/TerminalPaletteModel.cpp:364
 #, kde-format
 msgctxt "@info"
 msgid "This color scheme cannot be overwritten. Create a new copy instead."
 msgstr ""
 "Bu renk şemasının üzerine yazılamadı. Bunun yerine yeni bir kopya oluşturun."
 
-#: src/settings/TerminalPaletteModel.cpp:407
+#: src/settings/TerminalPaletteModel.cpp:415
 #, kde-format
 msgctxt "@info"
 msgid "The color scheme could not be saved."
 msgstr "Renk şeması kaydedilemedi."
 
-#: src/settings/TerminalPaletteModel.cpp:425
+#: src/settings/TerminalPaletteModel.cpp:433
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2348,7 +2338,7 @@ msgstr ""
 "Denetim karakterleri olmadan, 1–80 karakterden oluşan bir renk şeması adı "
 "girin."
 
-#: src/settings/TerminalPaletteModel.cpp:436
+#: src/settings/TerminalPaletteModel.cpp:444
 #, kde-format
 msgctxt "@info"
 msgid "A color scheme with this name already exists. Choose another name."
@@ -2409,7 +2399,7 @@ msgstr "Yerel bir Kwi uçbirim hazır ayarı seçin."
 msgid "This file is not a valid Kwi launch preset."
 msgstr "Bu dosya, geçerli bir Kwi başlangıç hazır ayarı değil."
 
-#: src/settings/TerminalSettings.cpp:164
+#: src/settings/TerminalSettings.cpp:165
 #, kde-format
 msgctxt "@info title format preview"
 msgid "Shell"
@@ -2448,12 +2438,12 @@ msgctxt "@title:menu"
 msgid "Search for '%1' with"
 msgstr "Ara: “%1”"
 
-#: src/WindowManager.cpp:331
+#: src/WindowManager.cpp:332
 #, kde-format
 msgid "Could not initialize terminal graphics: %1"
 msgstr "Uçbirim grafikleri ilklendirilemedi: %1"
 
-#: src/WindowManager.cpp:554
+#: src/WindowManager.cpp:555
 #, kde-format
 msgid "The terminal preset %1 is not available."
 msgstr "Uçbirim hazır ayarı %1, kullanılabilir değil."

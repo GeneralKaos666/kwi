@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 19:34+0000\n"
+"POT-Creation-Date: 2026-12-04 15:09+0000\n"
 "PO-Revision-Date: 2026-11-21 11:47+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -18,25 +18,25 @@ msgstr ""
 "%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Lokalize 25.12.1\n"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:82
+#: libs/kwi-terminal/src/declarative/Terminal.qml:88
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal: %1"
 msgstr "Термінал: %1"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:82
+#: libs/kwi-terminal/src/declarative/Terminal.qml:88
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal"
 msgstr "Термінал"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:83
+#: libs/kwi-terminal/src/declarative/Terminal.qml:89
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal output and command input."
 msgstr "Виведення до термінала і введення команд."
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:131
+#: libs/kwi-terminal/src/declarative/Terminal.qml:137
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal bell"
@@ -110,12 +110,12 @@ msgstr "Не вдалося знайти виконуваний файл: %1"
 msgid "Could not run the terminal command: %1"
 msgstr "Не вдалося запустити команду термінала: %1"
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:67
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:68
 #, kde-format
 msgid "A terminal process is already running."
 msgstr "Процес термінала вже запущено."
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:159
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:169
 #, kde-format
 msgid ""
 "The terminal input queue is full. Wait for the running program before "
@@ -124,12 +124,12 @@ msgstr ""
 "Вхідна черга команд термінала переповнена. Зачекайте на завершення запущеної "
 "програми до вставляння додаткового тексту."
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:190
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:200
 #, kde-format
 msgid "Could not write to the terminal: %1"
 msgstr "Не вдалося записати дані до термінала: %1"
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:271
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:281
 #, kde-format
 msgid "Could not resize the terminal: %1"
 msgstr "Не вдалося змінити розміни термінала: %1"
