@@ -78,6 +78,24 @@ SettingsPage {
             }
 
             Forms.FormEntry {
+                title: KI18n.i18nc("@label:listbox", "Bold text:")
+
+                contentItem: Controls.ComboBox {
+                    objectName: "boldTextStyleSetting"
+                    enabled: !root.appSettings.isBoldTextStyleImmutable
+                    model: [KI18n.i18nc("@item:inlistbox bold text style", "Bold font"),
+                            KI18n.i18nc("@item:inlistbox bold text style", "Bright colors"),
+                            KI18n.i18nc("@item:inlistbox bold text style", "Bold font and bright colors")]
+                    currentIndex: root.appSettings.boldTextStyle
+
+                    onActivated: index => {
+                        root.appSettings.boldTextStyle = index;
+                        root.appSettings.save();
+                    }
+                }
+            }
+
+            Forms.FormEntry {
                 title: KI18n.i18nc("@label:spinbox", "Size (pt):")
                 enabled: !root.appSettings.useSystemFont && !root.appSettings.isFontPointSizeImmutable
 
@@ -227,24 +245,6 @@ SettingsPage {
                                 onTriggered: root.terminalPalettes.removeScheme(root.appSettings.colorScheme)
                             }
                         }
-                    }
-                }
-            }
-
-            Forms.FormEntry {
-                title: KI18n.i18nc("@label:listbox", "Bold text:")
-
-                contentItem: Controls.ComboBox {
-                    objectName: "boldTextStyleSetting"
-                    enabled: !root.appSettings.isBoldTextStyleImmutable
-                    model: [KI18n.i18nc("@item:inlistbox bold text style", "Bold font"),
-                            KI18n.i18nc("@item:inlistbox bold text style", "Bright colors"),
-                            KI18n.i18nc("@item:inlistbox bold text style", "Bold font and bright colors")]
-                    currentIndex: root.appSettings.boldTextStyle
-
-                    onActivated: index => {
-                        root.appSettings.boldTextStyle = index;
-                        root.appSettings.save();
                     }
                 }
             }
