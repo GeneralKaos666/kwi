@@ -17,6 +17,7 @@
   <name xml:lang="he">@KWI_DISPLAY_NAME@</name>
   <name xml:lang="it">@KWI_DISPLAY_NAME@</name>
   <name xml:lang="ka">@KWI_DISPLAY_NAME@</name>
+  <name xml:lang="lv">@KWI_DISPLAY_NAME@</name>
   <name xml:lang="nl">@KWI_DISPLAY_NAME@</name>
   <name xml:lang="nn">@KWI_DISPLAY_NAME@</name>
   <name xml:lang="pt-BR">@KWI_DISPLAY_NAME@</name>
@@ -44,6 +45,7 @@
   <summary xml:lang="he">מסוף עדכני ומהיר</summary>
   <summary xml:lang="it">Un terminale moderno e veloce</summary>
   <summary xml:lang="ka">თანამედროვე და სწრაფი ტერმინალი</summary>
+  <summary xml:lang="lv">Moderns un ātrs terminālis</summary>
   <summary xml:lang="nl">Een moderne en snelle terminal</summary>
   <summary xml:lang="nn">Ein moderne og rask terminal</summary>
   <summary xml:lang="pt-BR">Um terminal moderno e rápido</summary>
@@ -69,6 +71,7 @@
     <p xml:lang="he">Kwi הוא מסוף עדכני ומהיר שמשתלב היטב עם פלזמה מבית KDE ושולחנות עבודה חופשיים נוספים.</p>
     <p xml:lang="it">Kwi è un terminale moderno e veloce che si integra bene con KDE Plasma e altri desktop liberi.</p>
     <p xml:lang="ka">Kwi თანამედროვე და სწრაფი ტერმინალია, რომელიც კარგად ინტეგრირდება KDE Plasma-ში და სხვა თავისუფალ სამუშაო მაგიდებში.</p>
+    <p xml:lang="lv">Kwi ir moderns un ātrs terminālis, kas labi iekļaujas KDE Plasma un citās brīvajās darbvirsmās.</p>
     <p xml:lang="nl">Kwi is een moderne en snelle terminal die goed integreert met KDE Plasma en andere vrije bureaubladen.</p>
     <p xml:lang="pt-BR">Kwi é um terminal moderno e rápido que se integra bem ao KDE Plasma e a outros ambientes de desktop livres.</p>
     <p xml:lang="ru">Kwi — современный и быстрый терминал, хорошо интегрированный с KDE Plasma и другими свободными средами рабочего стола.</p>
@@ -120,6 +123,7 @@
         <p xml:lang="he">מהדורה ראשונית.</p>
         <p xml:lang="it">Rilascio iniziale.</p>
         <p xml:lang="ka">საწყისი რელიზი.</p>
+        <p xml:lang="lv">Pirmais laidiens.</p>
         <p xml:lang="nl">Initiële uitgave.</p>
         <p xml:lang="pt-BR">Versão inicial.</p>
         <p xml:lang="ru">Первый выпуск.</p>
