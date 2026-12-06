@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 01:09+0000\n"
-"PO-Revision-Date: 2026-11-26 07:37+0100\n"
+"POT-Creation-Date: 2026-12-06 01:13+0000\n"
+"PO-Revision-Date: 2026-12-05 06:21+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -519,7 +519,7 @@ msgctxt "@action:button"
 msgid "Close Terminal"
 msgstr "ტერმინალის დახურვა"
 
-#: src/declarative/Main.qml:1527 src/declarative/Main.qml:1604
+#: src/declarative/Main.qml:1527 src/declarative/Main.qml:1607
 #: src/kpart/Part.cpp:340 src/kpart/Part.cpp:1127
 #, kde-format
 msgctxt "@option:check"
@@ -544,31 +544,31 @@ msgctxt "@info"
 msgid "Closing “%1” will stop its running command."
 msgstr "\"%1\"-ის დახურვა მასში გაშვებულ ბრძანებას გააჩერებს."
 
-#: src/declarative/Main.qml:1589
+#: src/declarative/Main.qml:1592
 #, kde-format
 msgctxt "@title:window"
 msgid "Paste Multiple Lines?"
 msgstr "გნებავთ ერთზე მეტი ხაზის ჩასმა?"
 
-#: src/declarative/Main.qml:1596
+#: src/declarative/Main.qml:1599
 #, kde-format
 msgctxt "@action:button"
 msgid "Paste"
 msgstr "ჩასმა"
 
-#: src/declarative/Main.qml:1618
+#: src/declarative/Main.qml:1621
 #, kde-format
 msgctxt "@info"
 msgid "Pasting this text may run commands."
 msgstr "ამ ტექსტის ჩასმას ბრძანებების გაშვება შეუძლია."
 
-#: src/declarative/Main.qml:1635
+#: src/declarative/Main.qml:1638
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Paste preview"
 msgstr "ჩასმის გადახედვა"
 
-#: src/declarative/Main.qml:1642
+#: src/declarative/Main.qml:1645
 #, kde-format
 msgctxt "@info"
 msgid "Showing the first character."
@@ -576,85 +576,85 @@ msgid_plural "Showing the first %1 characters."
 msgstr[0] "ნაჩვენებია პირველი სიმბოლო."
 msgstr[1] "ნაჩვენებია პირველი %1 სიმბოლო."
 
-#: src/declarative/Main.qml:1748
+#: src/declarative/Main.qml:1751
 #, kde-format
 msgctxt "@title:window"
 msgid "Rename Tab"
 msgstr "ჩანართის სახელის გადარქმევა"
 
-#: src/declarative/Main.qml:1753
+#: src/declarative/Main.qml:1756
 #, kde-format
 msgctxt "@action:button"
 msgid "Rename"
 msgstr "სახელის გადარქმევა"
 
-#: src/declarative/Main.qml:1769
+#: src/declarative/Main.qml:1772
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Automatic title"
 msgstr "ავტომატური სათაური"
 
-#: src/declarative/Main.qml:1770
+#: src/declarative/Main.qml:1773
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Tab title"
 msgstr "ჩანართის სათაური"
 
-#: src/declarative/Main.qml:1777
+#: src/declarative/Main.qml:1780
 #, kde-format
 msgctxt "@info"
 msgid "Leave empty to use the automatic title."
 msgstr "დატოვეთ ცარიელი ავტომატური სათაურის გამოსაყენებლად."
 
-#: src/declarative/Main.qml:1809
+#: src/declarative/Main.qml:1812
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Filter links…"
 msgstr "ბმულების გაფილტვრა…"
 
-#: src/declarative/Main.qml:1809
+#: src/declarative/Main.qml:1812
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Filter tabs…"
 msgstr "ჩანართების გაფილტვრა…"
 
-#: src/declarative/Main.qml:1810
+#: src/declarative/Main.qml:1813
 #, kde-format
 msgctxt "@info"
 msgid "No links in the visible terminal output."
 msgstr "ხილულ ტერმინალის გამონატანში ბმულები არაა."
 
-#: src/declarative/Main.qml:1810
+#: src/declarative/Main.qml:1813
 #, kde-format
 msgctxt "@info"
 msgid "No matching links."
 msgstr "შესაბამისი ბმულების გარეშე."
 
-#: src/declarative/Main.qml:1810
+#: src/declarative/Main.qml:1813
 #, kde-format
 msgctxt "@info"
 msgid "No matching tabs."
 msgstr "შესაბამისი ჩანართების გარეშე."
 
-#: src/declarative/Main.qml:1819
+#: src/declarative/Main.qml:1822
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy Link"
 msgstr "ბმულის კოპირება"
 
-#: src/declarative/Main.qml:1868
+#: src/declarative/Main.qml:1871
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Terminal Output"
 msgstr "ტერმინალის გამოტანის შენახვა"
 
-#: src/declarative/Main.qml:1871
+#: src/declarative/Main.qml:1874
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Text files (*.txt)"
 msgstr "ტექსტური ფაილები (*.txt)"
 
-#: src/declarative/Main.qml:1871
+#: src/declarative/Main.qml:1874
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "All files (*)"
@@ -686,98 +686,96 @@ msgstr "ფონტი:"
 
 #: src/declarative/settings/AppearanceSettings.qml:81
 #, kde-format
+msgctxt "@label:listbox"
+msgid "Bold text:"
+msgstr "სქელი ტექსტი:"
+
+#: src/declarative/settings/AppearanceSettings.qml:86
+#, kde-format
+msgctxt "@item:inlistbox bold text style"
+msgid "Bold font"
+msgstr "სქელი ფონტი"
+
+#: src/declarative/settings/AppearanceSettings.qml:87
+#, kde-format
+msgctxt "@item:inlistbox bold text style"
+msgid "Bright colors"
+msgstr "კაშკაშა ფერები"
+
+#: src/declarative/settings/AppearanceSettings.qml:88
+#, kde-format
+msgctxt "@item:inlistbox bold text style"
+msgid "Bold font and bright colors"
+msgstr "სქელი ფონტი და კაშკაშა ფერები"
+
+#: src/declarative/settings/AppearanceSettings.qml:99
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Size (pt):"
 msgstr "ზომა (წრტ):"
 
-#: src/declarative/settings/AppearanceSettings.qml:118
+#: src/declarative/settings/AppearanceSettings.qml:136
 #, kde-format
 msgctxt "@info font preview. Include letters, digits and shell punctuation."
 msgid "Aa Bb 0123456789 — ~/Documents $"
 msgstr "Aa Bb 0123456789 — ~/Documents $"
 
-#: src/declarative/settings/AppearanceSettings.qml:123
+#: src/declarative/settings/AppearanceSettings.qml:141
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal font preview"
 msgstr "ტერმინალის ფონტის მინიატურა"
 
-#: src/declarative/settings/AppearanceSettings.qml:129
+#: src/declarative/settings/AppearanceSettings.qml:147
 #, kde-format
 msgctxt "@title:group"
 msgid "Colors"
 msgstr "ფერები"
 
-#: src/declarative/settings/AppearanceSettings.qml:132
+#: src/declarative/settings/AppearanceSettings.qml:150
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Window:"
 msgstr "ფანჯარა:"
 
-#: src/declarative/settings/AppearanceSettings.qml:148
+#: src/declarative/settings/AppearanceSettings.qml:166
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Terminal:"
 msgstr "ტერმინალი:"
 
-#: src/declarative/settings/AppearanceSettings.qml:175
+#: src/declarative/settings/AppearanceSettings.qml:193
 #, kde-format
 msgctxt "@action:button"
 msgid "Edit Color Scheme…"
 msgstr "ფერთა სქემის ჩასწორება…"
 
-#: src/declarative/settings/AppearanceSettings.qml:190
+#: src/declarative/settings/AppearanceSettings.qml:208
 #, kde-format
 msgctxt "@action:button"
 msgid "More Color Scheme Actions"
 msgstr "მეტი ფერთა სქემის ქმედება"
 
-#: src/declarative/settings/AppearanceSettings.qml:207
+#: src/declarative/settings/AppearanceSettings.qml:225
 #: src/declarative/settings/PresetsSettings.qml:202
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Duplicate…"
 msgstr "დუბლირება…"
 
-#: src/declarative/settings/AppearanceSettings.qml:214
+#: src/declarative/settings/AppearanceSettings.qml:232
 #: src/declarative/settings/PresetsSettings.qml:209
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Import…"
 msgstr "შემოტანა…"
 
-#: src/declarative/settings/AppearanceSettings.qml:223
+#: src/declarative/settings/AppearanceSettings.qml:241
 #: src/declarative/settings/PresetsSettings.qml:218
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Remove"
 msgstr "წაშლა"
-
-#: src/declarative/settings/AppearanceSettings.qml:235
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Bold text:"
-msgstr ""
-
-#: src/declarative/settings/AppearanceSettings.qml:240
-#, kde-format
-msgctxt "@item:inlistbox bold text style"
-msgid "Bold font"
-msgstr ""
-
-#: src/declarative/settings/AppearanceSettings.qml:241
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Yellow"
-msgctxt "@item:inlistbox bold text style"
-msgid "Bright colors"
-msgstr "კაშკაშა ყვითელი"
-
-#: src/declarative/settings/AppearanceSettings.qml:242
-#, kde-format
-msgctxt "@item:inlistbox bold text style"
-msgid "Bold font and bright colors"
-msgstr ""
 
 #: src/declarative/settings/AppearanceSettings.qml:253
 #, kde-format
@@ -799,20 +797,16 @@ msgid "Blur"
 msgstr "ბუნდოვნება"
 
 #: src/declarative/settings/AppearanceSettings.qml:310
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Scrollback"
+#, kde-format
 msgctxt "@title:group"
 msgid "Scrollbar"
-msgstr "ახვევის ზომა"
+msgstr "ჩოჩია"
 
 #: src/declarative/settings/AppearanceSettings.qml:316
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Scrollback"
+#, kde-format
 msgctxt "@option:check"
 msgid "Show scrollbar"
-msgstr "ახვევის ზომა"
+msgstr "ჩოჩიის ჩვენება"
 
 #: src/declarative/settings/AppearanceSettings.qml:329
 #, kde-format
@@ -1071,76 +1065,58 @@ msgid "Bright White"
 msgstr "კაშკაშა თეთრი"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Black"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Black"
-msgstr "კაშკაშა შავი"
+msgstr "მქრქალი შავი"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Red"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Red"
-msgstr "კაშკაშა წითელი"
+msgstr "მქრქალი წითელი"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Green"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Green"
-msgstr "კაშკაშა მწვანე"
+msgstr "მქრქალი მწვანე"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Yellow"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Yellow"
-msgstr "კაშკაშა ყვითელი"
+msgstr "მქრქალი ყვითელი"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Blue"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Blue"
-msgstr "კაშკაშკა ლურჯი"
+msgstr "მქრქალი ლურჯი"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Magenta"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Magenta"
-msgstr "კაშკაშა იასამნისფერი"
+msgstr "მქრქალი ფუქსიისფერი"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright Cyan"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Cyan"
-msgstr "კაშკაშა ცისფერი"
+msgstr "მქრქალი ცისფერი"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:31
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Bright White"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint White"
-msgstr "კაშკაშა თეთრი"
+msgstr "მქრქალი თეთრი"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:42
-#, fuzzy, kde-format
-#| msgctxt "@info:accessibility"
-#| msgid "Current color: %1. Opens a color chooser."
+#, kde-format
 msgctxt "@info:accessibility"
 msgid "Uses the normal color, %1. Opens a color chooser."
-msgstr "მიმდინარე ფერი: %1. გახსნის ფერის ამრჩევს."
+msgstr "იყენებს ნორმალურ ფერს %1. ხსნის ფერის ამრჩევს."
 
 #: src/declarative/settings/ColorSchemeEditor.qml:43
 #, kde-format
@@ -1152,13 +1128,13 @@ msgstr "მიმდინარე ფერი: %1. გახსნის ფ�
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Uses the normal color"
-msgstr ""
+msgstr "იყენებს ნორმალურ ფერს"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:98
 #, kde-format
 msgctxt "@action:button %1 is a color name"
 msgid "Use normal color for %1"
-msgstr ""
+msgstr "ნორმალური ფერის გამოყენება %1-სთვის"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:117
 #, kde-format
@@ -1239,13 +1215,13 @@ msgstr "ტექსტი"
 #, kde-format
 msgctxt "@label:color"
 msgid "Faint text:"
-msgstr ""
+msgstr "მქრქალი ტექსტი:"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:344
 #, kde-format
 msgctxt "@label:color"
 msgid "Faint Text"
-msgstr ""
+msgstr "მქრქალი ტექსტი"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:350
 #, kde-format
@@ -1266,20 +1242,16 @@ msgid "Background"
 msgstr "ფონი"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:360
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Background:"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint background:"
-msgstr "ფონი:"
+msgstr "მქრქალი ფონი:"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:362
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Background"
+#, kde-format
 msgctxt "@label:color"
 msgid "Faint Background"
-msgstr "ფონი"
+msgstr "მქრქალი ფონი"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:367
 #, kde-format
@@ -1303,7 +1275,7 @@ msgstr "კაშკაშა"
 #, kde-format
 msgctxt "@label:column"
 msgid "Faint"
-msgstr ""
+msgstr "მქრქალი"
 
 #: src/declarative/settings/PresetsSettings.qml:23
 #, kde-format
@@ -2335,12 +2307,10 @@ msgid "%1 (Modified)"
 msgstr "%1 (შეიცვალა)"
 
 #: src/settings/TerminalPaletteModel.cpp:348
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Choose an opaque foreground, background, and all 16 terminal colors."
+#, kde-format
 msgctxt "@info"
 msgid "Choose opaque text, background, and terminal colors."
-msgstr "აირჩიეთ გაუმჭვირვალე წინა პლანი, ფონი და ყველა 16 ტერმინალის ფერი."
+msgstr "აირჩიეთ გაუმჭვირვალე ტექსტი, ფონი და ტერმინალის ფერები."
 
 #: src/settings/TerminalPaletteModel.cpp:364
 #, kde-format

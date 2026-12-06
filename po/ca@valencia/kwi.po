@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 01:09+0000\n"
+"POT-Creation-Date: 2026-12-06 01:13+0000\n"
 "PO-Revision-Date: 2026-11-23 10:59+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -522,7 +522,7 @@ msgctxt "@action:button"
 msgid "Close Terminal"
 msgstr "Tanca el terminal"
 
-#: src/declarative/Main.qml:1527 src/declarative/Main.qml:1604
+#: src/declarative/Main.qml:1527 src/declarative/Main.qml:1607
 #: src/kpart/Part.cpp:340 src/kpart/Part.cpp:1127
 #, kde-format
 msgctxt "@option:check"
@@ -547,31 +547,31 @@ msgctxt "@info"
 msgid "Closing “%1” will stop its running command."
 msgstr "En tancar «%1» es pararà l'ordre en execució."
 
-#: src/declarative/Main.qml:1589
+#: src/declarative/Main.qml:1592
 #, kde-format
 msgctxt "@title:window"
 msgid "Paste Multiple Lines?"
 msgstr "Apegue diverses línies?"
 
-#: src/declarative/Main.qml:1596
+#: src/declarative/Main.qml:1599
 #, kde-format
 msgctxt "@action:button"
 msgid "Paste"
 msgstr "Apega"
 
-#: src/declarative/Main.qml:1618
+#: src/declarative/Main.qml:1621
 #, kde-format
 msgctxt "@info"
 msgid "Pasting this text may run commands."
 msgstr "L'apegades d'este text pot executar ordres."
 
-#: src/declarative/Main.qml:1635
+#: src/declarative/Main.qml:1638
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Paste preview"
 msgstr "Apega la vista prèvia"
 
-#: src/declarative/Main.qml:1642
+#: src/declarative/Main.qml:1645
 #, kde-format
 msgctxt "@info"
 msgid "Showing the first character."
@@ -579,85 +579,85 @@ msgid_plural "Showing the first %1 characters."
 msgstr[0] "Es mostra el primer caràcter."
 msgstr[1] "Es mostren %1 primers caràcters."
 
-#: src/declarative/Main.qml:1748
+#: src/declarative/Main.qml:1751
 #, kde-format
 msgctxt "@title:window"
 msgid "Rename Tab"
 msgstr "Canvia el nom de la pestanya"
 
-#: src/declarative/Main.qml:1753
+#: src/declarative/Main.qml:1756
 #, kde-format
 msgctxt "@action:button"
 msgid "Rename"
 msgstr "Canvia el nom"
 
-#: src/declarative/Main.qml:1769
+#: src/declarative/Main.qml:1772
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Automatic title"
 msgstr "Títol automàtic"
 
-#: src/declarative/Main.qml:1770
+#: src/declarative/Main.qml:1773
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Tab title"
 msgstr "Títol de pestanya"
 
-#: src/declarative/Main.qml:1777
+#: src/declarative/Main.qml:1780
 #, kde-format
 msgctxt "@info"
 msgid "Leave empty to use the automatic title."
 msgstr "Deixeu-ho buit per a utilitzar el títol automàtic."
 
-#: src/declarative/Main.qml:1809
+#: src/declarative/Main.qml:1812
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Filter links…"
 msgstr "Filtra els enllaços…"
 
-#: src/declarative/Main.qml:1809
+#: src/declarative/Main.qml:1812
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Filter tabs…"
 msgstr "Filtra les pestanyes…"
 
-#: src/declarative/Main.qml:1810
+#: src/declarative/Main.qml:1813
 #, kde-format
 msgctxt "@info"
 msgid "No links in the visible terminal output."
 msgstr "No hi ha enllaços cap a l'eixida visible del terminal."
 
-#: src/declarative/Main.qml:1810
+#: src/declarative/Main.qml:1813
 #, kde-format
 msgctxt "@info"
 msgid "No matching links."
 msgstr "No hi ha enllaços coincidents."
 
-#: src/declarative/Main.qml:1810
+#: src/declarative/Main.qml:1813
 #, kde-format
 msgctxt "@info"
 msgid "No matching tabs."
 msgstr "No hi ha pestanyes coincidents."
 
-#: src/declarative/Main.qml:1819
+#: src/declarative/Main.qml:1822
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy Link"
 msgstr "Copia l'enllaç"
 
-#: src/declarative/Main.qml:1868
+#: src/declarative/Main.qml:1871
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Terminal Output"
 msgstr "Guarda l'eixida del terminal"
 
-#: src/declarative/Main.qml:1871
+#: src/declarative/Main.qml:1874
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Text files (*.txt)"
 msgstr "Fitxers de text (*.txt)"
 
-#: src/declarative/Main.qml:1871
+#: src/declarative/Main.qml:1874
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "All files (*)"
@@ -689,86 +689,17 @@ msgstr "Lletra:"
 
 #: src/declarative/settings/AppearanceSettings.qml:81
 #, kde-format
-msgctxt "@label:spinbox"
-msgid "Size (pt):"
-msgstr "Mida (pt):"
-
-#: src/declarative/settings/AppearanceSettings.qml:118
-#, kde-format
-msgctxt "@info font preview. Include letters, digits and shell punctuation."
-msgid "Aa Bb 0123456789 — ~/Documents $"
-msgstr "Aa Bb 0123456789 — ~/Documents $"
-
-#: src/declarative/settings/AppearanceSettings.qml:123
-#, kde-format
-msgctxt "@info:accessibility"
-msgid "Terminal font preview"
-msgstr "Vista prèvia de la lletra del terminal"
-
-#: src/declarative/settings/AppearanceSettings.qml:129
-#, kde-format
-msgctxt "@title:group"
-msgid "Colors"
-msgstr "Colors"
-
-#: src/declarative/settings/AppearanceSettings.qml:132
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Window:"
-msgstr "Finestra:"
-
-#: src/declarative/settings/AppearanceSettings.qml:148
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Terminal:"
-msgstr "Terminal:"
-
-#: src/declarative/settings/AppearanceSettings.qml:175
-#, kde-format
-msgctxt "@action:button"
-msgid "Edit Color Scheme…"
-msgstr "Edita l'esquema de colors…"
-
-#: src/declarative/settings/AppearanceSettings.qml:190
-#, kde-format
-msgctxt "@action:button"
-msgid "More Color Scheme Actions"
-msgstr "Més accions de l'esquema de colors"
-
-#: src/declarative/settings/AppearanceSettings.qml:207
-#: src/declarative/settings/PresetsSettings.qml:202
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Duplicate…"
-msgstr "Duplica…"
-
-#: src/declarative/settings/AppearanceSettings.qml:214
-#: src/declarative/settings/PresetsSettings.qml:209
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Import…"
-msgstr "Importa…"
-
-#: src/declarative/settings/AppearanceSettings.qml:223
-#: src/declarative/settings/PresetsSettings.qml:218
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Remove"
-msgstr "Elimina"
-
-#: src/declarative/settings/AppearanceSettings.qml:235
-#, kde-format
 msgctxt "@label:listbox"
 msgid "Bold text:"
 msgstr ""
 
-#: src/declarative/settings/AppearanceSettings.qml:240
+#: src/declarative/settings/AppearanceSettings.qml:86
 #, kde-format
 msgctxt "@item:inlistbox bold text style"
 msgid "Bold font"
 msgstr ""
 
-#: src/declarative/settings/AppearanceSettings.qml:241
+#: src/declarative/settings/AppearanceSettings.qml:87
 #, fuzzy, kde-format
 #| msgctxt "@label:color"
 #| msgid "Bright Yellow"
@@ -776,11 +707,80 @@ msgctxt "@item:inlistbox bold text style"
 msgid "Bright colors"
 msgstr "Groc brillant"
 
-#: src/declarative/settings/AppearanceSettings.qml:242
+#: src/declarative/settings/AppearanceSettings.qml:88
 #, kde-format
 msgctxt "@item:inlistbox bold text style"
 msgid "Bold font and bright colors"
 msgstr ""
+
+#: src/declarative/settings/AppearanceSettings.qml:99
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Size (pt):"
+msgstr "Mida (pt):"
+
+#: src/declarative/settings/AppearanceSettings.qml:136
+#, kde-format
+msgctxt "@info font preview. Include letters, digits and shell punctuation."
+msgid "Aa Bb 0123456789 — ~/Documents $"
+msgstr "Aa Bb 0123456789 — ~/Documents $"
+
+#: src/declarative/settings/AppearanceSettings.qml:141
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Terminal font preview"
+msgstr "Vista prèvia de la lletra del terminal"
+
+#: src/declarative/settings/AppearanceSettings.qml:147
+#, kde-format
+msgctxt "@title:group"
+msgid "Colors"
+msgstr "Colors"
+
+#: src/declarative/settings/AppearanceSettings.qml:150
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Window:"
+msgstr "Finestra:"
+
+#: src/declarative/settings/AppearanceSettings.qml:166
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Terminal:"
+msgstr "Terminal:"
+
+#: src/declarative/settings/AppearanceSettings.qml:193
+#, kde-format
+msgctxt "@action:button"
+msgid "Edit Color Scheme…"
+msgstr "Edita l'esquema de colors…"
+
+#: src/declarative/settings/AppearanceSettings.qml:208
+#, kde-format
+msgctxt "@action:button"
+msgid "More Color Scheme Actions"
+msgstr "Més accions de l'esquema de colors"
+
+#: src/declarative/settings/AppearanceSettings.qml:225
+#: src/declarative/settings/PresetsSettings.qml:202
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Duplicate…"
+msgstr "Duplica…"
+
+#: src/declarative/settings/AppearanceSettings.qml:232
+#: src/declarative/settings/PresetsSettings.qml:209
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Import…"
+msgstr "Importa…"
+
+#: src/declarative/settings/AppearanceSettings.qml:241
+#: src/declarative/settings/PresetsSettings.qml:218
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Remove"
+msgstr "Elimina"
 
 #: src/declarative/settings/AppearanceSettings.qml:253
 #, kde-format
