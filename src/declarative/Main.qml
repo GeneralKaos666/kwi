@@ -1630,7 +1630,7 @@ Kirigami.ApplicationWindow {
 
                 Controls.TextArea {
                     objectName: "pastePreview"
-                    text: pasteDialog.pasteContent.slice(0, 2000)
+                    text: TextFormatting.escapeBidiControls(pasteDialog.pasteContent.slice(0, 2000))
                     textFormat: TextEdit.PlainText
                     readOnly: true
                     font.family: root.appSettings.fontFamily

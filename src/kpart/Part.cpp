@@ -13,6 +13,7 @@
 #include "settings/TerminalSettings.h"
 #include "ui/SettingsDialog.h"
 #include "ui/TerminalWidget.h"
+#include "ui/TextFormatting.h"
 #include "ui/WebShortcuts_p.h"
 
 #include <KActionCollection>
@@ -334,7 +335,7 @@ void Part::addSessionWidget(TerminalSession *session)
 
         connect(this, &QObject::destroyed, dialog, &QObject::deleteLater);
         dialog->setTextFormat(Qt::PlainText);
-        dialog->setDetailedText(text.left(2000));
+        dialog->setDetailedText(TextFormatting::escapeBidiControls(text.left(2000)));
         dialog->setDefaultButton(QMessageBox::Cancel);
         dialog->button(QMessageBox::Ok)->setText(i18nd("kwi", "Paste"));
         auto *doNotAskAgain = new QCheckBox(i18ndc("kwi", "@option:check", "Do not ask again"), dialog);

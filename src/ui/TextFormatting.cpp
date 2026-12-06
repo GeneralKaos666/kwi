@@ -4,6 +4,8 @@
 #include "TextFormatting.h"
 
 #include <KTextToHTML>
+#include <QChar>
+#include <QLatin1Char>
 
 namespace Kwi
 {
@@ -18,5 +20,26 @@ QString TextFormatting::plainTextToHtml(const QString &text) const
 
     // Preserve literal spacing and force AutoText to decode escaped entities.
     return QStringLiteral("<span>") + KTextToHTML::convertToHtml(text, KTextToHTML::PreserveSpaces | KTextToHTML::IgnoreUrls) + QStringLiteral("</span>");
+}
+
+QString TextFormatting::escapeBidiControls(const QString &text)
+{
+    QString result;
+    result.reserve(text.size());
+
+    // Escape bidi control characters, which can otherwise obscure the
+    // character order delivered to the terminal, and thereby hide e.g.
+    // shell commands.
+    for (const QChar character : text) {
+        const uint code{character.unicode()};
+
+        if (code == 0x061c || code == 0x200e || code == 0x200f || (code >= 0x202a && code <= 0x202e) || (code >= 0x2066 && code <= 0x2069)) {
+            result += QStringLiteral("\\u%1").arg(code, 4, 16, QLatin1Char('0'));
+        } else {
+            result += character;
+        }
+    }
+
+    return result;
 }
 }

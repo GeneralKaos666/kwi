@@ -381,7 +381,7 @@ void TerminalInputTest::confirmsAndSanitizesPaste()
     InputFixture fixture;
     QVERIFY(fixture.start());
     fixture.session.feed("\x1b[?2004h");
-    const QString paste = QStringLiteral("one\r\ntwo\x1b[201~\x03\x7f\t") + QChar(0x85);
+    const QString paste = QStringLiteral("one\r\ntwo\x1b[201~\x03\x7f\t\u202eשלום👩‍💻") + QChar(0x85);
     QGuiApplication::clipboard()->setText(paste);
     QSignalSpy requested{&fixture.view, &TerminalView::multilinePasteRequested};
     fixture.view.paste();
@@ -389,7 +389,7 @@ void TerminalInputTest::confirmsAndSanitizesPaste()
     QVERIFY(fixture.captured().isEmpty());
     QCOMPARE(requested.first().at(0).value<Kwi::Session *>(), &fixture.session);
     fixture.session.pasteApprovedText(requested.first().at(1).toString());
-    QTRY_COMPARE(fixture.captured(), QByteArray("\x1b[200~one\rtwo[201~\t\x1b[201~"));
+    QTRY_COMPARE(fixture.captured(), QByteArray("\x1b[200~one\rtwo[201~\t") + QStringLiteral("\u202eשלום👩‍💻").toUtf8() + QByteArray("\x1b[201~"));
 }
 
 // Mouse presses, releases and hover movement include cell coordinates and modifiers in terminal reports.

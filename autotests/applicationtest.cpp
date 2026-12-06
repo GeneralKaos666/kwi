@@ -10,6 +10,7 @@
 #include "settings/TerminalPaletteModel.h"
 #include "settings/TerminalPresets.h"
 #include "settings/TerminalSettings.h"
+#include "ui/TextFormatting.h"
 
 #include <KLocalizedQmlContext>
 #include <KLocalizedString>
@@ -110,7 +111,42 @@ private Q_SLOTS:
     void detachPreservesSession();
     void scrollBarVisibility();
     void duplicatePaletteKeepsFaintColors();
+    void pastePreview_data();
+    void pastePreview();
 };
+
+void ApplicationTest::pastePreview_data()
+{
+    QTest::addColumn<QString>("text");
+    QTest::addColumn<QString>("preview");
+    QTest::newRow("empty") << QString{} << QString{};
+    QTest::newRow("plain") << QStringLiteral("<b>printf</b> '\\u202e'\n") << QStringLiteral("<b>printf</b> '\\u202e'\n");
+    QTest::newRow("rtl") << QStringLiteral("echo 'مرحبا שלום'\n") << QStringLiteral("echo 'مرحبا שלום'\n");
+    QTest::newRow("unicode") << QStringLiteral("e\u0301 辻󠄀 👩‍💻 🇯🇵 \u200c\u200d\ufe0f\n")
+                             << QStringLiteral("e\u0301 辻󠄀 👩‍💻 🇯🇵 \u200c\u200d\ufe0f\n");
+    QTest::newRow("arabic-letter-mark") << QStringLiteral("\u061c") << QStringLiteral("\\u061c");
+    QTest::newRow("left-to-right-mark") << QStringLiteral("\u200e") << QStringLiteral("\\u200e");
+    QTest::newRow("right-to-left-mark") << QStringLiteral("\u200f") << QStringLiteral("\\u200f");
+    QTest::newRow("left-to-right-embedding") << QStringLiteral("\u202a") << QStringLiteral("\\u202a");
+    QTest::newRow("right-to-left-embedding") << QStringLiteral("\u202b") << QStringLiteral("\\u202b");
+    QTest::newRow("pop-directional-formatting") << QStringLiteral("\u202c") << QStringLiteral("\\u202c");
+    QTest::newRow("left-to-right-override") << QStringLiteral("\u202d") << QStringLiteral("\\u202d");
+    QTest::newRow("right-to-left-override") << QStringLiteral("\u202e") << QStringLiteral("\\u202e");
+    QTest::newRow("left-to-right-isolate") << QStringLiteral("\u2066") << QStringLiteral("\\u2066");
+    QTest::newRow("right-to-left-isolate") << QStringLiteral("\u2067") << QStringLiteral("\\u2067");
+    QTest::newRow("first-strong-isolate") << QStringLiteral("\u2068") << QStringLiteral("\\u2068");
+    QTest::newRow("pop-directional-isolate") << QStringLiteral("\u2069") << QStringLiteral("\\u2069");
+    QTest::newRow("command") << QStringLiteral("x=\u202e;kcalc\n\n") << QStringLiteral("x=\\u202e;kcalc\n\n");
+    QTest::newRow("nested") << QStringLiteral("a\u2066b\u202ec\u202cd\u2069e") << QStringLiteral("a\\u2066b\\u202ec\\u202cd\\u2069e");
+}
+
+// Paste previews expose bidi controls and preserve ordinary text.
+void ApplicationTest::pastePreview()
+{
+    QFETCH(QString, text);
+    QFETCH(QString, preview);
+    QCOMPARE(TextFormatting::escapeBidiControls(text), preview);
+}
 
 // Duplicating a color scheme preserves faint colors and their edits.
 void ApplicationTest::duplicatePaletteKeepsFaintColors()

@@ -19,5 +19,6 @@ public:
     using QObject::QObject;
 
     [[nodiscard]] Q_INVOKABLE QString plainTextToHtml(const QString &text) const;
+    [[nodiscard]] Q_INVOKABLE static QString escapeBidiControls(const QString &text);
 };
 }
