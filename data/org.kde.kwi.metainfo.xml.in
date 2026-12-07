@@ -114,6 +114,59 @@
   </recommends>
   <translation type="gettext">@KWI_EXECUTABLE@</translation>
   <releases>
+    <release version="0.2.0" date="2026-12-07" type="stable">
+      <description>
+        <p>Terminal:</p>
+        <ul>
+          <li>A new config option to control what "bold/intense" terminal text looks like: bold, intense colors, or both (feature requests #529169, #529277)</li>
+          <li>A new config option to hide the scrollbar (feature requests #529434)</li>
+          <li>Kwi now supports the "faint" color set in Konsole color schemes</li>
+          <li>The cursor is now colored to match the cell background color, making for more pleasant user experience e.g. in editors with syntax highlighting (feature request #529170)</li>
+          <li>Flatpak builds now allow choosing a bitmap font for the terminal (fixes bug #529204)</li>
+          <li>Mouse clicks will now also open the on-screen keyboard if it is configured to respond to them (fixes bug #529425)</li>
+          <li>Multi-colored ligatures now render correctly (fixes bug #529239)</li>
+          <li>More efficient mouse motion reporting makes certain apps perform much better by not flooding them with events (fixes bug #529440)</li>
+          <li>Performance improvements in text rendering, making e.g. the vital <code>cmatrix</code> be much speedier (user reported)</li>
+          <li>Performance improvements when pasting large amounts of text</li>
+          <li>PTYs now enable UTF-8 erasure</li>
+          <li>Fixed an edge case crash in font fallback code (fixes bug #529671)</li>
+        </ul>
+        <p>Tabs:</p>
+        <ul>
+          <li>A new config option to always open new instances in tabs of an existing window (feature request #529230)</li>
+          <li>Tabs are now kept open when the process running in them is killed, so you can inspect what happened - Kwi already did this for startup failures, but not later on (feature request #529113)</li>
+        </ul>
+        <p>General UI:</p>
+        <ul>
+          <li>Fixed toggling background blur not always taking immediate effect</li>
+          <li>Improved the styling of e.g. error messages above the terminal area</li>
+        </ul>
+        <p>Dependencies:</p>
+        <ul>
+          <li>Bumped libghostty-vt to v1.0.2 in Flatpak builds</li>
+          <li>Bumped Zig to v0.17.1 in Flatpak builds</li>
+          <li>A change in Kirigami Application Components fixes binding standard shortcuts to actions, allowing e.g. <code>Ctrl+V</code> to be configured for "Paste" (MR #33).</li>
+        </ul>
+        <p>Project bits:</p>
+        <ul>
+          <li>Added the Matrix channel to the AppStream metadata</li>
+          <li>Added the bug tracker to the AppStream metadata</li>
+        </ul>
+      </description>
+      <issues>
+        <issue url="https://bugs.kde.org/show_bug.cgi?id=529169">529169</issue>
+        <issue url="https://bugs.kde.org/show_bug.cgi?id=529277">529277</issue>
+        <issue url="https://bugs.kde.org/show_bug.cgi?id=529434">529434</issue>
+        <issue url="https://bugs.kde.org/show_bug.cgi?id=529170">529170</issue>
+        <issue url="https://bugs.kde.org/show_bug.cgi?id=529204">529204</issue>
+        <issue url="https://bugs.kde.org/show_bug.cgi?id=529425">529425</issue>
+        <issue url="https://bugs.kde.org/show_bug.cgi?id=529239">529239</issue>
+        <issue url="https://bugs.kde.org/show_bug.cgi?id=529440">529440</issue>
+        <issue url="https://bugs.kde.org/show_bug.cgi?id=529671">529671</issue>
+        <issue url="https://bugs.kde.org/show_bug.cgi?id=529230">529230</issue>
+        <issue url="https://bugs.kde.org/show_bug.cgi?id=529113">529113</issue>
+      </issues>
+    </release>
     <release version="0.1.0" date="2026-11-20" type="stable">
       <description>
         <p>Initial release.</p>
