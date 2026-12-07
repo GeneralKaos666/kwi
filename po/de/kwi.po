@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 01:13+0000\n"
+"POT-Creation-Date: 2026-12-07 01:15+0000\n"
 "PO-Revision-Date: 2026-11-15 06:49+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
@@ -165,13 +165,13 @@ msgctxt "@action"
 msgid "Last Used Tabs (Reverse)"
 msgstr ""
 
-#: src/declarative/ActionDefinitions.qml:31 src/kpart/Part.cpp:1020
+#: src/declarative/ActionDefinitions.qml:31 src/kpart/Part.cpp:1021
 #, kde-format
 msgctxt "@action"
 msgid "Move Tab Left"
 msgstr ""
 
-#: src/declarative/ActionDefinitions.qml:32 src/kpart/Part.cpp:1025
+#: src/declarative/ActionDefinitions.qml:32 src/kpart/Part.cpp:1026
 #, kde-format
 msgctxt "@action"
 msgid "Move Tab Right"
@@ -239,7 +239,7 @@ msgctxt "@action"
 msgid "Keyboard Selection Mode"
 msgstr ""
 
-#: src/declarative/ActionDefinitions.qml:55 src/kpart/Part.cpp:831
+#: src/declarative/ActionDefinitions.qml:55 src/kpart/Part.cpp:832
 #, kde-format
 msgctxt "@action"
 msgid "Save Output As…"
@@ -251,7 +251,7 @@ msgctxt "@action"
 msgid "Clear Scrollback"
 msgstr ""
 
-#: src/declarative/ActionDefinitions.qml:57 src/kpart/Part.cpp:840
+#: src/declarative/ActionDefinitions.qml:57 src/kpart/Part.cpp:841
 #, kde-format
 msgctxt "@action"
 msgid "Reset Terminal"
@@ -269,25 +269,25 @@ msgctxt "@action"
 msgid "Reset Zoom"
 msgstr ""
 
-#: src/declarative/ActionDefinitions.qml:64 src/kpart/Part.cpp:783
+#: src/declarative/ActionDefinitions.qml:64 src/kpart/Part.cpp:784
 #, kde-format
 msgctxt "@action"
 msgid "Scroll Up One Line"
 msgstr ""
 
-#: src/declarative/ActionDefinitions.qml:65 src/kpart/Part.cpp:789
+#: src/declarative/ActionDefinitions.qml:65 src/kpart/Part.cpp:790
 #, kde-format
 msgctxt "@action"
 msgid "Scroll Down One Line"
 msgstr ""
 
-#: src/declarative/ActionDefinitions.qml:66 src/kpart/Part.cpp:795
+#: src/declarative/ActionDefinitions.qml:66 src/kpart/Part.cpp:796
 #, kde-format
 msgctxt "@action"
 msgid "Scroll Up One Page"
 msgstr ""
 
-#: src/declarative/ActionDefinitions.qml:67 src/kpart/Part.cpp:801
+#: src/declarative/ActionDefinitions.qml:67 src/kpart/Part.cpp:802
 #, kde-format
 msgctxt "@action"
 msgid "Scroll Down One Page"
@@ -305,13 +305,13 @@ msgctxt "@action"
 msgid "Next Prompt"
 msgstr ""
 
-#: src/declarative/ActionDefinitions.qml:70 src/kpart/Part.cpp:755
+#: src/declarative/ActionDefinitions.qml:70 src/kpart/Part.cpp:756
 #, kde-format
 msgctxt "@action"
 msgid "Copy Last Command Output"
 msgstr ""
 
-#: src/declarative/ActionDefinitions.qml:71 src/kpart/Part.cpp:864
+#: src/declarative/ActionDefinitions.qml:71 src/kpart/Part.cpp:865
 #, kde-format
 msgctxt "@action"
 msgid "Open Current Directory"
@@ -323,7 +323,7 @@ msgctxt "@action"
 msgid "Open Link…"
 msgstr ""
 
-#: src/declarative/ActionDefinitions.qml:73 src/kpart/Part.cpp:868
+#: src/declarative/ActionDefinitions.qml:73 src/kpart/Part.cpp:869
 #, kde-format
 msgctxt "@action"
 msgid "Read-Only Terminal"
@@ -365,7 +365,7 @@ msgctxt "@action:inmenu"
 msgid "Manage Presets…"
 msgstr ""
 
-#: src/declarative/Main.qml:552 src/kpart/Part.cpp:757
+#: src/declarative/Main.qml:552 src/kpart/Part.cpp:758
 #, kde-format
 msgctxt "@info"
 msgid "No command output is marked by the shell in retained history."
@@ -468,13 +468,13 @@ msgctxt "@info"
 msgid "Process finished."
 msgstr ""
 
-#: src/declarative/Main.qml:1419 src/kpart/Part.cpp:1048
+#: src/declarative/Main.qml:1419 src/kpart/Part.cpp:1049
 #, kde-format
 msgctxt "@action"
 msgid "Open Link"
 msgstr ""
 
-#: src/declarative/Main.qml:1427 src/kpart/Part.cpp:1052
+#: src/declarative/Main.qml:1427 src/kpart/Part.cpp:1053
 #, kde-format
 msgctxt "@action"
 msgid "Copy Link"
@@ -517,7 +517,7 @@ msgid "Close Terminal"
 msgstr ""
 
 #: src/declarative/Main.qml:1527 src/declarative/Main.qml:1607
-#: src/kpart/Part.cpp:340 src/kpart/Part.cpp:1127
+#: src/kpart/Part.cpp:341 src/kpart/Part.cpp:1128
 #, kde-format
 msgctxt "@option:check"
 msgid "Do not ask again"
@@ -1799,7 +1799,7 @@ msgctxt "@info:accessibility"
 msgid "%1, needs attention"
 msgstr ""
 
-#: src/declarative/TerminalTabButton.qml:67 src/kpart/Part.cpp:440
+#: src/declarative/TerminalTabButton.qml:67 src/kpart/Part.cpp:441
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "%1, new output"
@@ -1890,127 +1890,127 @@ msgstr ""
 msgid "Show Terminal"
 msgstr ""
 
-#: src/kpart/Part.cpp:125 src/kpart/Part.cpp:142
+#: src/kpart/Part.cpp:126 src/kpart/Part.cpp:143
 #, kde-format
 msgid "Kwi Terminal"
 msgstr ""
 
-#: src/kpart/Part.cpp:329
+#: src/kpart/Part.cpp:330
 #, kde-format
 msgid "Paste Multiple Lines?"
 msgstr ""
 
-#: src/kpart/Part.cpp:330
+#: src/kpart/Part.cpp:331
 #, kde-format
 msgid "Pasting this text may run commands."
 msgstr ""
 
-#: src/kpart/Part.cpp:339
+#: src/kpart/Part.cpp:340
 #, kde-format
 msgid "Paste"
 msgstr ""
 
-#: src/kpart/Part.cpp:664
+#: src/kpart/Part.cpp:665
 #, kde-format
 msgid "The supplied terminal descriptor is invalid."
 msgstr ""
 
-#: src/kpart/Part.cpp:769
+#: src/kpart/Part.cpp:770
 #, kde-format
 msgid "Paste Selection"
 msgstr ""
 
-#: src/kpart/Part.cpp:834
+#: src/kpart/Part.cpp:835
 #, kde-format
 msgid "Clear Scrollback"
 msgstr ""
 
-#: src/kpart/Part.cpp:858
+#: src/kpart/Part.cpp:859
 #, kde-format
 msgid "Reset Zoom"
 msgstr ""
 
-#: src/kpart/Part.cpp:875
+#: src/kpart/Part.cpp:876
 #, kde-format
 msgid "Monitor for Activity"
 msgstr ""
 
-#: src/kpart/Part.cpp:880
+#: src/kpart/Part.cpp:881
 #, kde-format
 msgid "Monitor for Silence"
 msgstr ""
 
-#: src/kpart/Part.cpp:886
+#: src/kpart/Part.cpp:887
 #, kde-format
 msgid "New Tab"
 msgstr ""
 
-#: src/kpart/Part.cpp:890
+#: src/kpart/Part.cpp:891
 #, kde-format
 msgid "Rename Tab…"
 msgstr ""
 
-#: src/kpart/Part.cpp:894
+#: src/kpart/Part.cpp:895
 #, kde-format
 msgid "Next Tab"
 msgstr ""
 
-#: src/kpart/Part.cpp:902
+#: src/kpart/Part.cpp:903
 #, kde-format
 msgid "Previous Tab"
 msgstr ""
 
-#: src/kpart/Part.cpp:910
+#: src/kpart/Part.cpp:911
 #, kde-format
 msgid "Close Tab"
 msgstr ""
 
-#: src/kpart/Part.cpp:914
+#: src/kpart/Part.cpp:915
 #, kde-format
 msgid "Configure Kwi…"
 msgstr ""
 
-#: src/kpart/Part.cpp:919
+#: src/kpart/Part.cpp:920
 #, kde-format
 msgid "Manage Presets…"
 msgstr ""
 
-#: src/kpart/Part.cpp:923
+#: src/kpart/Part.cpp:924
 #, kde-format
 msgid "Edit Current Preset…"
 msgstr ""
 
-#: src/kpart/Part.cpp:990
+#: src/kpart/Part.cpp:991
 #, kde-format
 msgid "Rename Tab"
 msgstr ""
 
-#: src/kpart/Part.cpp:991
+#: src/kpart/Part.cpp:992
 #, kde-format
 msgid "Tab name (leave empty to use the automatic title):"
 msgstr ""
 
-#: src/kpart/Part.cpp:1097
+#: src/kpart/Part.cpp:1098
 #, kde-format
 msgid "Save Terminal Output"
 msgstr ""
 
-#: src/kpart/Part.cpp:1102
+#: src/kpart/Part.cpp:1103
 #, kde-format
 msgid "Text Files (*.txt)"
 msgstr ""
 
-#: src/kpart/Part.cpp:1117
+#: src/kpart/Part.cpp:1118
 #, kde-format
 msgid "Close Running Command?"
 msgstr ""
 
-#: src/kpart/Part.cpp:1124
+#: src/kpart/Part.cpp:1125
 #, kde-format
 msgid "Closing “%1” will stop its running command."
 msgstr ""
 
-#: src/kpart/Part.cpp:1125
+#: src/kpart/Part.cpp:1126
 #, kde-format
 msgid "Close Terminal"
 msgstr ""

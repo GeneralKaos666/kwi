@@ -1,0 +1,2440 @@
+# Copyright (C) 2026 This file is copyright:
+# This file is distributed under the same license as the kwi package.
+# SPDX-FileCopyrightText: 2026 Tommi Nieminen <translator@legisign.org>
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kwi\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-12-07 01:15+0000\n"
+"PO-Revision-Date: 2026-11-18 12:52+0200\n"
+"Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
+"Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 25.04.0\n"
+
+#: schemas.cpp:1
+#, kde-format
+msgid "Black on Light Yellow"
+msgstr "Mustaa vaaleankeltaisella"
+
+#: schemas.cpp:2
+#, kde-format
+msgid "Black on Random Light"
+msgstr "Mustaa satunnaisella vaalealla"
+
+#: schemas.cpp:3
+#, kde-format
+msgid "Black on White"
+msgstr "Mustaa valkoisella"
+
+#: schemas.cpp:4
+#, kde-format
+msgid "Blue on Black"
+msgstr "Sinistä mustalla"
+
+#: schemas.cpp:5
+#, kde-format
+msgid "Breeze"
+msgstr "Breeze"
+
+#: schemas.cpp:6
+#, kde-format
+msgid "Campbell"
+msgstr "Campbell"
+
+#: schemas.cpp:7
+#, kde-format
+msgid "Dark Pastels"
+msgstr "Tummat pastellivärit"
+
+#: schemas.cpp:8
+#, kde-format
+msgid "Green on Black"
+msgstr "Vihreää mustalla"
+
+#: schemas.cpp:9
+#, kde-format
+msgid "Linux Colors"
+msgstr "Linux-värit"
+
+#: schemas.cpp:10
+#, kde-format
+msgid "Red on Black"
+msgstr "Punaista mustalla"
+
+#: schemas.cpp:11
+#, kde-format
+msgid "Solarized"
+msgstr "Solarisoitu"
+
+#: schemas.cpp:12
+#, kde-format
+msgid "Solarized Light"
+msgstr "Vaalea solarisoitu"
+
+#: schemas.cpp:13
+#, kde-format
+msgid "White on Black"
+msgstr "Valkoista mustalla"
+
+#: src/declarative/ActionDefinitions.qml:10
+#, kde-format
+msgctxt "@title:group"
+msgid "Application"
+msgstr "Sovellus"
+
+#: src/declarative/ActionDefinitions.qml:13
+#, kde-format
+msgctxt "@action"
+msgid "Application Menu"
+msgstr "Sovellusvalikko"
+
+#: src/declarative/ActionDefinitions.qml:14
+#, kde-format
+msgctxt "@action"
+msgid "Quit"
+msgstr "Lopeta"
+
+#: src/declarative/ActionDefinitions.qml:19
+#, kde-format
+msgctxt "@title:group"
+msgid "Windows and Tabs"
+msgstr "Ikkunat ja välilehdet"
+
+#: src/declarative/ActionDefinitions.qml:21
+#, kde-format
+msgctxt "@action"
+msgid "New Window"
+msgstr "Uusi ikkuna"
+
+#: src/declarative/ActionDefinitions.qml:22
+#, kde-format
+msgctxt "@action"
+msgid "Hide Tab Bar for Single Tabs"
+msgstr "Piilota välilehtirivi, jos välilehtiä on vain yksi"
+
+#: src/declarative/ActionDefinitions.qml:23
+#, kde-format
+msgctxt "@action"
+msgid "Full Screen"
+msgstr "Koko näyttö"
+
+#: src/declarative/ActionDefinitions.qml:24
+#, kde-format
+msgctxt "@action"
+msgid "New Tab"
+msgstr "Uusi välilehti"
+
+#: src/declarative/ActionDefinitions.qml:25
+#, kde-format
+msgctxt "@action"
+msgid "Close Tab"
+msgstr "Sulje välilehti"
+
+#: src/declarative/ActionDefinitions.qml:26
+#, kde-format
+msgctxt "@action"
+msgid "Rename Tab…"
+msgstr "Muuta välilehden nimeä…"
+
+#: src/declarative/ActionDefinitions.qml:27
+#, kde-format
+msgctxt "@action"
+msgid "Next Tab"
+msgstr "Seuraava välilehti"
+
+#: src/declarative/ActionDefinitions.qml:28
+#, kde-format
+msgctxt "@action"
+msgid "Previous Tab"
+msgstr "Edellinen välilehti"
+
+#: src/declarative/ActionDefinitions.qml:29
+#, kde-format
+msgctxt "@action"
+msgid "Last Used Tabs"
+msgstr "Viimeksi käytetyt välilehdet"
+
+#: src/declarative/ActionDefinitions.qml:30
+#, kde-format
+msgctxt "@action"
+msgid "Last Used Tabs (Reverse)"
+msgstr "Viimeksi käytetyt välilehdet (käänteinen)"
+
+#: src/declarative/ActionDefinitions.qml:31 src/kpart/Part.cpp:1021
+#, kde-format
+msgctxt "@action"
+msgid "Move Tab Left"
+msgstr "Siirrä välilehteä vasemmalle"
+
+#: src/declarative/ActionDefinitions.qml:32 src/kpart/Part.cpp:1026
+#, kde-format
+msgctxt "@action"
+msgid "Move Tab Right"
+msgstr "Siirrä välilehteä oikealle"
+
+#: src/declarative/ActionDefinitions.qml:33
+#, kde-format
+msgctxt "@action"
+msgid "Detach Tab"
+msgstr "Irrota välilehti"
+
+#: src/declarative/ActionDefinitions.qml:34
+#, kde-format
+msgctxt "@action"
+msgid "Search Tabs…"
+msgstr "Etsi välilehtiä…"
+
+#: src/declarative/ActionDefinitions.qml:35
+#: src/declarative/ActionDefinitions.qml:36
+#: src/declarative/ActionDefinitions.qml:37
+#: src/declarative/ActionDefinitions.qml:38
+#: src/declarative/ActionDefinitions.qml:39
+#: src/declarative/ActionDefinitions.qml:40
+#: src/declarative/ActionDefinitions.qml:41
+#: src/declarative/ActionDefinitions.qml:42
+#: src/declarative/ActionDefinitions.qml:43
+#, kde-format
+msgctxt "@action"
+msgid "Switch to Tab %1"
+msgstr "Vaihda välilehteen %1"
+
+#: src/declarative/ActionDefinitions.qml:48
+#, kde-format
+msgctxt "@title:group"
+msgid "Terminal"
+msgstr "Pääte"
+
+#: src/declarative/ActionDefinitions.qml:50
+#, kde-format
+msgctxt "@action"
+msgid "Copy"
+msgstr "Kopioi"
+
+#: src/declarative/ActionDefinitions.qml:51
+#, kde-format
+msgctxt "@action"
+msgid "Paste"
+msgstr "Liitä"
+
+#: src/declarative/ActionDefinitions.qml:52
+#, kde-format
+msgctxt "@action"
+msgid "Paste Selection"
+msgstr "Liitä valinta"
+
+#: src/declarative/ActionDefinitions.qml:53
+#, kde-format
+msgctxt "@action"
+msgid "Select All"
+msgstr "Valitse kaikki"
+
+#: src/declarative/ActionDefinitions.qml:54
+#, kde-format
+msgctxt "@action"
+msgid "Keyboard Selection Mode"
+msgstr "Näppäimistön valintatapa"
+
+#: src/declarative/ActionDefinitions.qml:55 src/kpart/Part.cpp:832
+#, kde-format
+msgctxt "@action"
+msgid "Save Output As…"
+msgstr "Tallenna tuloste nimellä…"
+
+#: src/declarative/ActionDefinitions.qml:56
+#, kde-format
+msgctxt "@action"
+msgid "Clear Scrollback"
+msgstr "Tyhjennä rivihistoria"
+
+#: src/declarative/ActionDefinitions.qml:57 src/kpart/Part.cpp:841
+#, kde-format
+msgctxt "@action"
+msgid "Reset Terminal"
+msgstr "Tyhjennä pääte"
+
+#: src/declarative/ActionDefinitions.qml:58
+#, kde-format
+msgctxt "@action"
+msgid "Find…"
+msgstr "Etsi…"
+
+#: src/declarative/ActionDefinitions.qml:63
+#, kde-format
+msgctxt "@action"
+msgid "Reset Zoom"
+msgstr "Palauta lähennys"
+
+#: src/declarative/ActionDefinitions.qml:64 src/kpart/Part.cpp:784
+#, kde-format
+msgctxt "@action"
+msgid "Scroll Up One Line"
+msgstr "Vieritä rivi ylös"
+
+#: src/declarative/ActionDefinitions.qml:65 src/kpart/Part.cpp:790
+#, kde-format
+msgctxt "@action"
+msgid "Scroll Down One Line"
+msgstr "Vieritä rivi alas"
+
+#: src/declarative/ActionDefinitions.qml:66 src/kpart/Part.cpp:796
+#, kde-format
+msgctxt "@action"
+msgid "Scroll Up One Page"
+msgstr "Vieritä sivu ylös"
+
+#: src/declarative/ActionDefinitions.qml:67 src/kpart/Part.cpp:802
+#, kde-format
+msgctxt "@action"
+msgid "Scroll Down One Page"
+msgstr "Vieritä sivu alas"
+
+#: src/declarative/ActionDefinitions.qml:68
+#, kde-format
+msgctxt "@action"
+msgid "Previous Prompt"
+msgstr "Edellinen kehote"
+
+#: src/declarative/ActionDefinitions.qml:69
+#, kde-format
+msgctxt "@action"
+msgid "Next Prompt"
+msgstr "Seuraava kehote"
+
+#: src/declarative/ActionDefinitions.qml:70 src/kpart/Part.cpp:756
+#, kde-format
+msgctxt "@action"
+msgid "Copy Last Command Output"
+msgstr "Kopioi viimeisimmän komennon tuloste"
+
+#: src/declarative/ActionDefinitions.qml:71 src/kpart/Part.cpp:865
+#, kde-format
+msgctxt "@action"
+msgid "Open Current Directory"
+msgstr "Avaa nykyinen kansio"
+
+#: src/declarative/ActionDefinitions.qml:72
+#, kde-format
+msgctxt "@action"
+msgid "Open Link…"
+msgstr "Avaa linkki…"
+
+#: src/declarative/ActionDefinitions.qml:73 src/kpart/Part.cpp:869
+#, kde-format
+msgctxt "@action"
+msgid "Read-Only Terminal"
+msgstr "Vain luku -pääte"
+
+#: src/declarative/ActionDefinitions.qml:74
+#, kde-format
+msgctxt "@action"
+msgid "Monitor for Activity"
+msgstr "Tarkkaile aktiivisuutta"
+
+#: src/declarative/ActionDefinitions.qml:75
+#, kde-format
+msgctxt "@action"
+msgid "Monitor for Silence"
+msgstr "Tarkkaile hiljaisuutta"
+
+#: src/declarative/components/WebShortcutMenu.qml:44
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Configure Web Shortcuts…"
+msgstr "Verkkopikavalintojen asetukset…"
+
+#: src/declarative/Main.qml:66
+#, kde-format
+msgctxt "@info"
+msgid "The terminal preset is no longer available."
+msgstr "Pääte-esiasetus ei ole enää käytettävissä."
+
+#: src/declarative/Main.qml:73 src/declarative/Main.qml:790
+#, kde-format
+msgctxt "@title:menu"
+msgid "New Tab with Preset"
+msgstr "Uusi välilehti esiasetuksella"
+
+#: src/declarative/Main.qml:96 src/declarative/Main.qml:812
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Manage Presets…"
+msgstr "Hallinnoi esiasetuksia…"
+
+#: src/declarative/Main.qml:552 src/kpart/Part.cpp:758
+#, kde-format
+msgctxt "@info"
+msgid "No command output is marked by the shell in retained history."
+msgstr ""
+"Säästetystä historiasta ei löydy komentotulkin merkitsemää komentotulostetta."
+
+#: src/declarative/Main.qml:782
+#, kde-format
+msgctxt "@title:menu"
+msgid "File"
+msgstr "Tiedosto"
+
+#: src/declarative/Main.qml:826 src/declarative/Main.qml:1186
+#, kde-format
+msgctxt "@title:menu"
+msgid "Edit"
+msgstr "Muokkaa"
+
+#: src/declarative/Main.qml:831 src/declarative/Main.qml:1276
+#, kde-format
+msgctxt "@title:menu"
+msgid "View"
+msgstr "Näkymä"
+
+#: src/declarative/Main.qml:834 src/declarative/Main.qml:1144
+#, kde-format
+msgctxt "@title:menu"
+msgid "Tabs"
+msgstr "Välilehdet"
+
+#: src/declarative/Main.qml:839 src/declarative/Main.qml:1228
+#, kde-format
+msgctxt "@title:menu"
+msgid "Output"
+msgstr "Tuloste"
+
+#: src/declarative/Main.qml:852
+#, kde-format
+msgctxt "@title:menu"
+msgid "Settings"
+msgstr "Asetukset"
+
+#: src/declarative/Main.qml:859
+#, kde-format
+msgctxt "@title:menu"
+msgid "Help"
+msgstr "Ohje"
+
+#: src/declarative/Main.qml:902 src/ui/SettingsDialog.cpp:61
+#, kde-format
+msgctxt "@title"
+msgid "Appearance"
+msgstr "Ulkoasu"
+
+#: src/declarative/Main.qml:910 src/ui/SettingsDialog.cpp:67
+#, kde-format
+msgctxt "@title"
+msgid "Behavior"
+msgstr "Toiminta"
+
+#: src/declarative/Main.qml:918 src/declarative/Main.qml:970
+#: src/ui/SettingsDialog.cpp:70
+#, kde-format
+msgctxt "@title"
+msgid "Terminal"
+msgstr "Pääte"
+
+#: src/declarative/Main.qml:926 src/ui/SettingsDialog.cpp:72
+#, kde-format
+msgctxt "@title"
+msgid "Presets"
+msgstr "Esiasetukset"
+
+#: src/declarative/Main.qml:934
+#, kde-format
+msgctxt "@title"
+msgid "Keyboard"
+msgstr "Näppäimistö"
+
+#: src/declarative/Main.qml:1050
+#, kde-format
+msgctxt "@action:button"
+msgid "New Tab with Preset"
+msgstr "Uusi välilehti esiasetuksella"
+
+#: src/declarative/Main.qml:1112
+#, kde-format
+msgctxt "@action:button"
+msgid "Application Menu"
+msgstr "Sovellusvalikko"
+
+#: src/declarative/Main.qml:1360
+#, kde-format
+msgctxt "@info"
+msgid "Process exited with status %1."
+msgstr "Prosessi päättyi tilaan %1."
+
+#: src/declarative/Main.qml:1360
+#, kde-format
+msgctxt "@info"
+msgid "Process finished."
+msgstr "Prosessi valmistui."
+
+#: src/declarative/Main.qml:1419 src/kpart/Part.cpp:1049
+#, kde-format
+msgctxt "@action"
+msgid "Open Link"
+msgstr "Avaa linkki"
+
+#: src/declarative/Main.qml:1427 src/kpart/Part.cpp:1053
+#, kde-format
+msgctxt "@action"
+msgid "Copy Link"
+msgstr "Kopioi linkki"
+
+#: src/declarative/Main.qml:1511
+#, kde-format
+msgctxt "@title:window"
+msgid "Quit Kwi?"
+msgstr "Lopetetaanko Kwi?"
+
+#: src/declarative/Main.qml:1511
+#, kde-format
+msgctxt "@title:window"
+msgid "Close All Terminals?"
+msgstr "Suljetaanko kaikki päätteet?"
+
+#: src/declarative/Main.qml:1511
+#, kde-format
+msgctxt "@title:window"
+msgid "Close Terminal?"
+msgstr "Suljetaanko pääte?"
+
+#: src/declarative/Main.qml:1519
+#, kde-format
+msgctxt "@action:button"
+msgid "Quit Kwi"
+msgstr "Lopeta Kwi"
+
+#: src/declarative/Main.qml:1519
+#, kde-format
+msgctxt "@action:button"
+msgid "Close All Terminals"
+msgstr "Sulje kaikki päätteet"
+
+#: src/declarative/Main.qml:1519
+#, kde-format
+msgctxt "@action:button"
+msgid "Close Terminal"
+msgstr "Sulje pääte"
+
+#: src/declarative/Main.qml:1527 src/declarative/Main.qml:1607
+#: src/kpart/Part.cpp:341 src/kpart/Part.cpp:1128
+#, kde-format
+msgctxt "@option:check"
+msgid "Do not ask again"
+msgstr "Älä kysy uudelleen"
+
+#: src/declarative/Main.qml:1540
+#, kde-format
+msgctxt "@info"
+msgid "Quitting will stop commands in all windows."
+msgstr "Jos lopetetaan, kaikkien ikkunoiden komennot pysäytetään."
+
+#: src/declarative/Main.qml:1540
+#, kde-format
+msgctxt "@info"
+msgid "Closing this window will stop its running commands."
+msgstr "Jos ikkuna suljetaan, siinä suoritettavat komennot pysäytetään."
+
+#: src/declarative/Main.qml:1540
+#, kde-format
+msgctxt "@info"
+msgid "Closing “%1” will stop its running command."
+msgstr "Jos ”%1” suljetaan, siinä suoritettava komento pysäytetään."
+
+#: src/declarative/Main.qml:1592
+#, kde-format
+msgctxt "@title:window"
+msgid "Paste Multiple Lines?"
+msgstr "Liitetäänkö useita rivejä?"
+
+#: src/declarative/Main.qml:1599
+#, kde-format
+msgctxt "@action:button"
+msgid "Paste"
+msgstr "Liitä"
+
+#: src/declarative/Main.qml:1621
+#, kde-format
+msgctxt "@info"
+msgid "Pasting this text may run commands."
+msgstr "Tämän tekstin liittäminen voi suorittaa komentoja."
+
+#: src/declarative/Main.qml:1638
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Paste preview"
+msgstr "Liitä esikatselu"
+
+#: src/declarative/Main.qml:1645
+#, kde-format
+msgctxt "@info"
+msgid "Showing the first character."
+msgid_plural "Showing the first %1 characters."
+msgstr[0] "Näytetään ensimmäinen merkki."
+msgstr[1] "Näytetään %1 ensimmäistä merkkiä."
+
+#: src/declarative/Main.qml:1751
+#, kde-format
+msgctxt "@title:window"
+msgid "Rename Tab"
+msgstr "Muuta välilehden nimeä"
+
+#: src/declarative/Main.qml:1756
+#, kde-format
+msgctxt "@action:button"
+msgid "Rename"
+msgstr "Muuta nimeä"
+
+#: src/declarative/Main.qml:1772
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Automatic title"
+msgstr "Automaattinen otsikko"
+
+#: src/declarative/Main.qml:1773
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Tab title"
+msgstr "Välilehden otsikko"
+
+#: src/declarative/Main.qml:1780
+#, kde-format
+msgctxt "@info"
+msgid "Leave empty to use the automatic title."
+msgstr "Käytä automaattista otsikkoa jättämällä tyhjäksi."
+
+#: src/declarative/Main.qml:1812
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Filter links…"
+msgstr "Suodata linkkejä…"
+
+#: src/declarative/Main.qml:1812
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Filter tabs…"
+msgstr "Suodata välilehtiä…"
+
+#: src/declarative/Main.qml:1813
+#, kde-format
+msgctxt "@info"
+msgid "No links in the visible terminal output."
+msgstr "Näkyvässä päätetulosteessa ei ole linkkejä."
+
+#: src/declarative/Main.qml:1813
+#, kde-format
+msgctxt "@info"
+msgid "No matching links."
+msgstr "Ei täsmääviä linkkejä."
+
+#: src/declarative/Main.qml:1813
+#, kde-format
+msgctxt "@info"
+msgid "No matching tabs."
+msgstr "Ei täsmääviä välilehtiä."
+
+#: src/declarative/Main.qml:1822
+#, kde-format
+msgctxt "@action:button"
+msgid "Copy Link"
+msgstr "Kopioi linkki"
+
+#: src/declarative/Main.qml:1871
+#, kde-format
+msgctxt "@title:window"
+msgid "Save Terminal Output"
+msgstr "Tallenna päätteen tuloste"
+
+#: src/declarative/Main.qml:1874
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Text files (*.txt)"
+msgstr "Tekstitiedostot (*.txt)"
+
+#: src/declarative/Main.qml:1874
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "All files (*)"
+msgstr "Kaikki tiedostot (*)"
+
+#: src/declarative/settings/AppearanceSettings.qml:24
+#, kde-format
+msgctxt "@title:window"
+msgid "Appearance"
+msgstr "Ulkoasu"
+
+#: src/declarative/settings/AppearanceSettings.qml:45
+#, kde-format
+msgctxt "@title:group"
+msgid "Text"
+msgstr "Teksti"
+
+#: src/declarative/settings/AppearanceSettings.qml:51
+#, kde-format
+msgctxt "@option:check"
+msgid "Use system fixed-width font"
+msgstr "Käytä järjestelmän tasalevyistä fonttia"
+
+#: src/declarative/settings/AppearanceSettings.qml:63
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Font:"
+msgstr "Fontti:"
+
+#: src/declarative/settings/AppearanceSettings.qml:81
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Bold text:"
+msgstr ""
+
+#: src/declarative/settings/AppearanceSettings.qml:86
+#, kde-format
+msgctxt "@item:inlistbox bold text style"
+msgid "Bold font"
+msgstr ""
+
+#: src/declarative/settings/AppearanceSettings.qml:87
+#, kde-format
+msgctxt "@item:inlistbox bold text style"
+msgid "Bright colors"
+msgstr ""
+
+#: src/declarative/settings/AppearanceSettings.qml:88
+#, kde-format
+msgctxt "@item:inlistbox bold text style"
+msgid "Bold font and bright colors"
+msgstr ""
+
+#: src/declarative/settings/AppearanceSettings.qml:99
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Size (pt):"
+msgstr "Koko (pt):"
+
+#: src/declarative/settings/AppearanceSettings.qml:136
+#, kde-format
+msgctxt "@info font preview. Include letters, digits and shell punctuation."
+msgid "Aa Bb 0123456789 — ~/Documents $"
+msgstr "Aa Bb 0123456789 — ~/Tiedostot $"
+
+#: src/declarative/settings/AppearanceSettings.qml:141
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Terminal font preview"
+msgstr "Päätefontin esikatselu"
+
+#: src/declarative/settings/AppearanceSettings.qml:147
+#, kde-format
+msgctxt "@title:group"
+msgid "Colors"
+msgstr "Värit"
+
+#: src/declarative/settings/AppearanceSettings.qml:150
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Window:"
+msgstr "Ikkuna:"
+
+#: src/declarative/settings/AppearanceSettings.qml:166
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Terminal:"
+msgstr "Pääte:"
+
+#: src/declarative/settings/AppearanceSettings.qml:193
+#, kde-format
+msgctxt "@action:button"
+msgid "Edit Color Scheme…"
+msgstr "Muokkaa väriteemaa…"
+
+#: src/declarative/settings/AppearanceSettings.qml:208
+#, kde-format
+msgctxt "@action:button"
+msgid "More Color Scheme Actions"
+msgstr "Lisää väriteematoimintoja"
+
+#: src/declarative/settings/AppearanceSettings.qml:225
+#: src/declarative/settings/PresetsSettings.qml:202
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Duplicate…"
+msgstr "Monista…"
+
+#: src/declarative/settings/AppearanceSettings.qml:232
+#: src/declarative/settings/PresetsSettings.qml:209
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Import…"
+msgstr "Tuo…"
+
+#: src/declarative/settings/AppearanceSettings.qml:241
+#: src/declarative/settings/PresetsSettings.qml:218
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Remove"
+msgstr "Poista"
+
+#: src/declarative/settings/AppearanceSettings.qml:253
+#, kde-format
+msgctxt "@label:slider"
+msgid "Background opacity:"
+msgstr "Taustan peittävyys:"
+
+#: src/declarative/settings/AppearanceSettings.qml:280
+#: src/declarative/settings/AppearanceSettings.qml:288
+#, kde-format
+msgctxt "@label"
+msgid "%1%"
+msgstr "%1 %"
+
+#: src/declarative/settings/AppearanceSettings.qml:296
+#, kde-format
+msgctxt "@option:check"
+msgid "Blur"
+msgstr "Sumenna"
+
+#: src/declarative/settings/AppearanceSettings.qml:310
+#, kde-format
+msgctxt "@title:group"
+msgid "Scrollbar"
+msgstr ""
+
+#: src/declarative/settings/AppearanceSettings.qml:316
+#, kde-format
+msgctxt "@option:check"
+msgid "Show scrollbar"
+msgstr ""
+
+#: src/declarative/settings/AppearanceSettings.qml:329
+#, kde-format
+msgctxt "@title:group"
+msgid "Tab Bar"
+msgstr "Välilehtipalkki"
+
+#: src/declarative/settings/AppearanceSettings.qml:332
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Position:"
+msgstr "Sijainti:"
+
+#: src/declarative/settings/AppearanceSettings.qml:337
+#, kde-format
+msgctxt "@item:inlistbox tab bar position"
+msgid "Top"
+msgstr "Ylhäällä"
+
+#: src/declarative/settings/AppearanceSettings.qml:337
+#, kde-format
+msgctxt "@item:inlistbox tab bar position"
+msgid "Bottom"
+msgstr "Alhaalla"
+
+#: src/declarative/settings/AppearanceSettings.qml:351
+#, kde-format
+msgctxt "@option:check"
+msgid "Hide for single tabs"
+msgstr "Piilota yksittäisiltä välilehdiltä"
+
+#: src/declarative/settings/AppearanceSettings.qml:371
+#, kde-format
+msgctxt "@info"
+msgid ""
+"A hidden tab bar can be brought back with %1, or you can access application "
+"settings from the context menu."
+msgstr ""
+"%1 näyttää piilossa olevan välilehtipalkin. Sovellusasetuksiin pääsee myös "
+"kontekstivalikosta."
+
+#: src/declarative/settings/AppearanceSettings.qml:371
+#, kde-format
+msgctxt "@info"
+msgid "You can access application settings from the context menu."
+msgstr "Sovellusasetuksiin pääsee kontekstivalikosta."
+
+#: src/declarative/settings/AppearanceSettings.qml:379
+#, kde-format
+msgctxt "@option:check"
+msgid "Show status icons"
+msgstr "Näytä tilakuvakkeet"
+
+#: src/declarative/settings/AppearanceSettings.qml:414
+#, kde-format
+msgctxt "@title:window"
+msgid "Import Color Scheme"
+msgstr "Tuo väriteema"
+
+#: src/declarative/settings/AppearanceSettings.qml:415
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Konsole Color Schemes (*.colorscheme)"
+msgstr "Konsolen väriteemat (*.colorscheme)"
+
+#: src/declarative/settings/BehaviorSettings.qml:18
+#, kde-format
+msgctxt "@title:window"
+msgid "Behavior"
+msgstr "Toiminta"
+
+#: src/declarative/settings/BehaviorSettings.qml:29
+#, kde-format
+msgctxt "@title:group"
+msgid "Windows"
+msgstr ""
+
+#: src/declarative/settings/BehaviorSettings.qml:33
+#, kde-format
+msgctxt "@label:listbox"
+msgid "When opened by other applications:"
+msgstr ""
+
+#: src/declarative/settings/BehaviorSettings.qml:40
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Open a new window"
+msgstr ""
+
+#: src/declarative/settings/BehaviorSettings.qml:40
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Open a new tab"
+msgstr ""
+
+#: src/declarative/settings/BehaviorSettings.qml:54
+#, kde-format
+msgctxt "@option:check"
+msgid "Use custom size for new windows"
+msgstr "Käytä uusille ikkunoille mukautettua kokoa"
+
+#: src/declarative/settings/BehaviorSettings.qml:66
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Columns:"
+msgstr "Sarakkeita:"
+
+#: src/declarative/settings/BehaviorSettings.qml:84
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Rows:"
+msgstr "Rivejä:"
+
+#: src/declarative/settings/BehaviorSettings.qml:103
+#, kde-format
+msgctxt "@title:group"
+msgid "Confirmations"
+msgstr "Vahvistukset"
+
+#: src/declarative/settings/BehaviorSettings.qml:109
+#, kde-format
+msgctxt "@option:check"
+msgid "Confirm quit when a command is running"
+msgstr "Vahvistuta lopettaminen komennon ollessa käynnissä"
+
+#: src/declarative/settings/BehaviorSettings.qml:124
+#, kde-format
+msgctxt "@option:check"
+msgid "Confirm pasting multiple lines"
+msgstr "Vahvistuta usean rivin liittäminen"
+
+#: src/declarative/settings/BehaviorSettings.qml:137
+#, kde-format
+msgctxt "@title:group"
+msgid "Clipboard"
+msgstr "Leikepöytä"
+
+#: src/declarative/settings/BehaviorSettings.qml:140
+#, kde-format
+msgctxt "@info"
+msgid "Middle-click paste also works with this option off."
+msgstr ""
+"Keskinapsauttamalla liittäminen toimii, vaikkei tämä asetus olisi käytössä."
+
+#: src/declarative/settings/BehaviorSettings.qml:145
+#, kde-format
+msgctxt "@option:check"
+msgid "Copy mouse-selected text to clipboard"
+msgstr "Kopioi hiirellä valittu teksti leikepöydälle"
+
+#: src/declarative/settings/BehaviorSettings.qml:158
+#, kde-format
+msgctxt "@title:group"
+msgid "Links"
+msgstr "Linkit"
+
+#: src/declarative/settings/BehaviorSettings.qml:164
+#, kde-format
+msgctxt "@option:check"
+msgid "Require Ctrl when clicking links"
+msgstr "Vaadi linkkien napsautukseen Ctrl"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Black"
+msgstr "Musta"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Red"
+msgstr "Punainen"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Green"
+msgstr "Vihreä"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Yellow"
+msgstr "Keltainen"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Blue"
+msgstr "Sininen"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Magenta"
+msgstr "Violetti"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Cyan"
+msgstr "Vaaleansininen"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "White"
+msgstr "Valkoinen"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Black"
+msgstr "Kirkas musta"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Red"
+msgstr "Kirkas punainen"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Green"
+msgstr "Kirkas vihreä"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Yellow"
+msgstr "Kirkas keltainen"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Blue"
+msgstr "Kirkas sininen"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Magenta"
+msgstr "Kirkas violetti"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Cyan"
+msgstr "Kirkas vaaleansininen"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright White"
+msgstr "Kirkas valkoinen"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, kde-format
+msgctxt "@label:color"
+msgid "Faint Black"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, kde-format
+msgctxt "@label:color"
+msgid "Faint Red"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, kde-format
+msgctxt "@label:color"
+msgid "Faint Green"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, kde-format
+msgctxt "@label:color"
+msgid "Faint Yellow"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, kde-format
+msgctxt "@label:color"
+msgid "Faint Blue"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, kde-format
+msgctxt "@label:color"
+msgid "Faint Magenta"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, kde-format
+msgctxt "@label:color"
+msgid "Faint Cyan"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, kde-format
+msgctxt "@label:color"
+msgid "Faint White"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:42
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Uses the normal color, %1. Opens a color chooser."
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:43
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Current color: %1. Opens a color chooser."
+msgstr "Nykyinen väri: %1. Avaa värivalitsimen."
+
+#: src/declarative/settings/ColorSchemeEditor.qml:89
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Uses the normal color"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:98
+#, kde-format
+msgctxt "@action:button %1 is a color name"
+msgid "Use normal color for %1"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:117
+#, kde-format
+msgctxt "@label:color"
+msgid "%1:"
+msgstr "%1:"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:221
+#: src/declarative/settings/PresetsSettings.qml:101
+#: src/declarative/settings/PresetsSettings.qml:440
+#, kde-format
+msgctxt "@action:button"
+msgid "Save"
+msgstr "Tallenna"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:229
+#, kde-format
+msgctxt "@title:window"
+msgid "Duplicate Color Scheme"
+msgstr "Monista väriteema"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:229
+#, kde-format
+msgctxt "@title:window"
+msgid "Edit Color Scheme"
+msgstr "Muokkaa väriteemaa"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:257
+#, kde-format
+msgctxt "@title:group"
+msgid "Preview"
+msgstr "Esikatselu"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:268
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Color scheme preview"
+msgstr "Väriteeman esikatselu"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:279
+#, kde-format
+msgctxt "@info color scheme preview. Keep the shell command syntax intact."
+msgid "user@host:~/Documents $ echo \"Hello, world\""
+msgstr "tunnus@kone:~/Tiedostot $ echo \"Hei maailma\""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:297
+#, kde-format
+msgctxt "@info short color sample"
+msgid "Aa"
+msgstr "Aa"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:322
+#: src/declarative/settings/PresetsSettings.qml:230
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Name:"
+msgstr "Nimi:"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:332
+#, kde-format
+msgctxt "@label:color"
+msgid "Text:"
+msgstr "Teksti:"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:335
+#, kde-format
+msgctxt "@title:window"
+msgid "Text Color"
+msgstr "Tekstiväri"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:336
+#, kde-format
+msgctxt "@label:color"
+msgid "Text"
+msgstr "Teksti"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:342
+#, kde-format
+msgctxt "@label:color"
+msgid "Faint text:"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:344
+#, kde-format
+msgctxt "@label:color"
+msgid "Faint Text"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:350
+#, kde-format
+msgctxt "@label:color"
+msgid "Background:"
+msgstr "Tausta:"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:353
+#, kde-format
+msgctxt "@title:window"
+msgid "Background Color"
+msgstr "Taustaväri"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:354
+#, kde-format
+msgctxt "@label:color"
+msgid "Background"
+msgstr "Tausta"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:360
+#, kde-format
+msgctxt "@label:color"
+msgid "Faint background:"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:362
+#, kde-format
+msgctxt "@label:color"
+msgid "Faint Background"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:367
+#, kde-format
+msgctxt "@title:group"
+msgid "Terminal Colors"
+msgstr "Päätteen värit"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:381
+#, kde-format
+msgctxt "@label:column"
+msgid "Normal"
+msgstr "Tavallinen"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:389
+#, kde-format
+msgctxt "@label:column"
+msgid "Bright"
+msgstr "Kirkas"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:397
+#, kde-format
+msgctxt "@label:column"
+msgid "Faint"
+msgstr ""
+
+#: src/declarative/settings/PresetsSettings.qml:23
+#, kde-format
+msgctxt "@title:window"
+msgid "Presets"
+msgstr "Esiasetukset"
+
+#: src/declarative/settings/PresetsSettings.qml:111
+#, kde-format
+msgctxt "@action:button"
+msgid "Reset"
+msgstr "Palauta"
+
+#: src/declarative/settings/PresetsSettings.qml:123
+#, kde-format
+msgctxt "@title:group"
+msgid "New Sessions"
+msgstr "Uudet istunnot"
+
+#: src/declarative/settings/PresetsSettings.qml:126
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Default preset:"
+msgstr "Oletusesiasetus:"
+
+#: src/declarative/settings/PresetsSettings.qml:143
+#, kde-format
+msgctxt "@title:group"
+msgid "Manage Presets"
+msgstr "Hallinnoi esiasetuksia"
+
+#: src/declarative/settings/PresetsSettings.qml:146
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Preset:"
+msgstr "Esiasetus:"
+
+#: src/declarative/settings/PresetsSettings.qml:171
+#, kde-format
+msgctxt "@action:button"
+msgid "Edit Preset"
+msgstr "Muokkaa esiasetusta"
+
+#: src/declarative/settings/PresetsSettings.qml:185
+#, kde-format
+msgctxt "@action:button"
+msgid "More Preset Actions"
+msgstr "Lisää esiasetustoimintoja"
+
+#: src/declarative/settings/PresetsSettings.qml:245
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Command:"
+msgstr "Komento:"
+
+#: src/declarative/settings/PresetsSettings.qml:251
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "System shell"
+msgstr "Järjestelmän komentotulkki"
+
+#: src/declarative/settings/PresetsSettings.qml:258
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Starting folder:"
+msgstr "Aloituskansio:"
+
+#: src/declarative/settings/PresetsSettings.qml:263
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Current folder"
+msgstr "Nykyinen kansio"
+
+#: src/declarative/settings/PresetsSettings.qml:263
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Home folder"
+msgstr "Kotikansio"
+
+#: src/declarative/settings/PresetsSettings.qml:263
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Custom folder"
+msgstr "Mukautettu kansio"
+
+#: src/declarative/settings/PresetsSettings.qml:271
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Folder:"
+msgstr "Kansio:"
+
+#: src/declarative/settings/PresetsSettings.qml:289
+#, kde-format
+msgctxt "@action:button"
+msgid "Choose…"
+msgstr "Valitse…"
+
+#: src/declarative/settings/PresetsSettings.qml:291
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Choose starting folder"
+msgstr "Valitse aloituskansio"
+
+#: src/declarative/settings/PresetsSettings.qml:301
+#, kde-format
+msgctxt "@label"
+msgid "Environment:"
+msgstr "Ympäristö:"
+
+#: src/declarative/settings/PresetsSettings.qml:307
+#, kde-format
+msgctxt "@info"
+msgid "No additional variables."
+msgstr "Ei lisämuuttujia."
+
+#: src/declarative/settings/PresetsSettings.qml:344
+#, kde-format
+msgctxt "@item environment variable value"
+msgid "(empty)"
+msgstr "(tyhjä)"
+
+#: src/declarative/settings/PresetsSettings.qml:353
+#, kde-format
+msgctxt "@action:button"
+msgid "Edit %1"
+msgstr "Muokkaa: %1"
+
+#: src/declarative/settings/PresetsSettings.qml:365
+#, kde-format
+msgctxt "@action:button"
+msgid "Remove %1"
+msgstr "Poista %1"
+
+#: src/declarative/settings/PresetsSettings.qml:385
+#, kde-format
+msgctxt "@action:button"
+msgid "Add Variable…"
+msgstr "Lisää muuttuja…"
+
+#: src/declarative/settings/PresetsSettings.qml:400
+#, kde-format
+msgctxt "@title:window"
+msgid "Unsaved Preset Changes"
+msgstr "Esiasetusten muutoksia tallentamatta"
+
+#: src/declarative/settings/PresetsSettings.qml:401
+#, kde-format
+msgctxt "@info"
+msgid "Save changes before continuing?"
+msgstr "Tallennetaanko muutokset ennen kuin jatketaan?"
+
+#: src/declarative/settings/PresetsSettings.qml:430
+#, kde-format
+msgctxt "@title:window"
+msgid "Add Environment Variable"
+msgstr "Lisää ympäristömuuttuja"
+
+#: src/declarative/settings/PresetsSettings.qml:430
+#, kde-format
+msgctxt "@title:window"
+msgid "Edit Environment Variable"
+msgstr "Muokkaa ympäristömuuttujaa"
+
+#: src/declarative/settings/PresetsSettings.qml:440
+#, kde-format
+msgctxt "@action:button"
+msgid "Add"
+msgstr "Lisää"
+
+#: src/declarative/settings/PresetsSettings.qml:469
+#, kde-format
+msgctxt "@label:textbox environment variable name"
+msgid "Name:"
+msgstr "Nimi:"
+
+#: src/declarative/settings/PresetsSettings.qml:480
+#, kde-format
+msgctxt "@label:textbox environment variable value"
+msgid "Value:"
+msgstr "Arvo:"
+
+#: src/declarative/settings/PresetsSettings.qml:508
+#, kde-format
+msgctxt "@title:window"
+msgid "Remove Preset"
+msgstr "Poista esiasetus"
+
+#: src/declarative/settings/PresetsSettings.qml:522
+#, kde-format
+msgctxt "@action:button"
+msgid "Remove"
+msgstr "Poista"
+
+#: src/declarative/settings/PresetsSettings.qml:536
+#, kde-format
+msgctxt "@info"
+msgid "Remove preset “%1”? New sessions will use System Shell."
+msgstr ""
+"Poistetaanko esiasetus ”%1”? Uudet istunnot käyttävät järjestelmän "
+"komentotulkkia."
+
+#: src/declarative/settings/PresetsSettings.qml:537
+#, kde-format
+msgctxt "@info"
+msgid "Remove preset “%1”?"
+msgstr "Poistetaanko esiasetus ”%1”?"
+
+#: src/declarative/settings/PresetsSettings.qml:556
+#, kde-format
+msgctxt "@title:window"
+msgid "Import Terminal Preset"
+msgstr "Tuo pääte-esiasetus"
+
+#: src/declarative/settings/PresetsSettings.qml:557
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Kwi Launch Presets (*.preset)"
+msgstr "Kwi-käynnistysesiasetukset (*.preset)"
+
+#: src/declarative/settings/PresetsSettings.qml:565
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose Starting Folder"
+msgstr "Valitse aloituskansio"
+
+#: src/declarative/settings/TerminalSettings.qml:20
+#, kde-format
+msgctxt "@title:window"
+msgid "Terminal"
+msgstr "Pääte"
+
+#: src/declarative/settings/TerminalSettings.qml:77
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Application title"
+msgstr "Sovelluksen otsikko"
+
+#: src/declarative/settings/TerminalSettings.qml:83
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Command"
+msgstr "Komento"
+
+#: src/declarative/settings/TerminalSettings.qml:89
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Directory name"
+msgstr "Kansion nimi"
+
+#: src/declarative/settings/TerminalSettings.qml:95
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Directory path"
+msgstr "Kansion sijainti"
+
+#: src/declarative/settings/TerminalSettings.qml:103
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "User name"
+msgstr "Käyttäjätunnus"
+
+#: src/declarative/settings/TerminalSettings.qml:109
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Host name"
+msgstr "Konenimi"
+
+#: src/declarative/settings/TerminalSettings.qml:115
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Host name (short)"
+msgstr "Konenimi (lyhyt)"
+
+#: src/declarative/settings/TerminalSettings.qml:123
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Opening brace: {"
+msgstr "Avaava aaltosulje: {"
+
+#: src/declarative/settings/TerminalSettings.qml:129
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Closing brace: }"
+msgstr "Sulkeva aaltosulje: }"
+
+#: src/declarative/settings/TerminalSettings.qml:136
+#, kde-format
+msgctxt "@title:group"
+msgid "Session Titles"
+msgstr "Istuntojen otsikot"
+
+#: src/declarative/settings/TerminalSettings.qml:139
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Tab title format:"
+msgstr "Välilehden otsikon muoto:"
+
+#: src/declarative/settings/TerminalSettings.qml:141
+#, kde-format
+msgctxt "@info"
+msgid "Renamed tabs keep their names."
+msgstr "Nimiä ei muuteta välilehdiltä, joiden nimeä on muutettu."
+
+#: src/declarative/settings/TerminalSettings.qml:171
+#: src/declarative/settings/TerminalSettings.qml:241
+#, kde-format
+msgctxt "@action:button"
+msgid "Insert"
+msgstr "Lisää"
+
+#: src/declarative/settings/TerminalSettings.qml:197
+#: src/declarative/settings/TerminalSettings.qml:267
+#, kde-format
+msgctxt "@label"
+msgid "Preview:"
+msgstr "Esikatselu:"
+
+#: src/declarative/settings/TerminalSettings.qml:210
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Remote tab title format:"
+msgstr "Etävälilehden otsikon muoto:"
+
+#: src/declarative/settings/TerminalSettings.qml:282
+#, kde-format
+msgctxt "@option:check"
+msgid "Use application title for the window"
+msgstr "Käytä ikkunalle sovelluksen otsikkoa"
+
+#: src/declarative/settings/TerminalSettings.qml:295
+#, kde-format
+msgctxt "@title:group"
+msgid "Scrollback"
+msgstr "Rivihistoria"
+
+#: src/declarative/settings/TerminalSettings.qml:298
+#, kde-format
+msgctxt "@label:listbox"
+msgid "History:"
+msgstr "Historia:"
+
+#: src/declarative/settings/TerminalSettings.qml:309
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "None"
+msgstr "Ei mitään"
+
+#: src/declarative/settings/TerminalSettings.qml:309
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Limited"
+msgstr "Rajoitettu"
+
+#: src/declarative/settings/TerminalSettings.qml:309
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Unlimited"
+msgstr "Ei rajoitusta"
+
+#: src/declarative/settings/TerminalSettings.qml:325
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Retained lines"
+msgstr "Rivien säästäminen"
+
+#: src/declarative/settings/TerminalSettings.qml:340
+#, kde-format
+msgctxt "@label unit after the retained-line count"
+msgid "line"
+msgid_plural "lines"
+msgstr[0] "rivi"
+msgstr[1] "riviä"
+
+#: src/declarative/settings/TerminalSettings.qml:348
+#, kde-format
+msgctxt "@title:group"
+msgid "Monitoring"
+msgstr "Tarkkaillaan"
+
+#: src/declarative/settings/TerminalSettings.qml:351
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Silence timeout (seconds):"
+msgstr "Hiljaisuuden aikakatkaisu (sekunteina):"
+
+#: src/declarative/settings/TerminalSettings.qml:370
+#, kde-format
+msgctxt "@title:group"
+msgid "Cursor"
+msgstr "Kohdistin"
+
+#: src/declarative/settings/TerminalSettings.qml:373
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Shape:"
+msgstr "Muoto:"
+
+#: src/declarative/settings/TerminalSettings.qml:382
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Block"
+msgstr "Lohko"
+
+#: src/declarative/settings/TerminalSettings.qml:386
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Beam"
+msgstr "Palkki"
+
+#: src/declarative/settings/TerminalSettings.qml:390
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Underline"
+msgstr "Alaviiva"
+
+#: src/declarative/settings/TerminalSettings.qml:406
+#, kde-format
+msgctxt "@option:check"
+msgid "Blink cursor"
+msgstr "Vilkkuva kohdistin"
+
+#: src/declarative/TerminalPane.qml:18
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Terminal: %1"
+msgstr "Pääte: %1"
+
+#: src/declarative/TerminalPane.qml:18
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Terminal"
+msgstr "Pääte"
+
+#: src/declarative/TerminalSearchBar.qml:70
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Find in terminal…"
+msgstr "Etsi päätteestä…"
+
+#: src/declarative/TerminalSearchBar.qml:71
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Find in terminal"
+msgstr "Etsi päätteestä"
+
+#: src/declarative/TerminalSearchBar.qml:135
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Searching terminal output"
+msgstr "Etsitään päätteen tulosteesta"
+
+#: src/declarative/TerminalSearchBar.qml:152
+#, kde-format
+msgctxt "@action:button"
+msgid "Next Match"
+msgstr "Seuraava osuma"
+
+#: src/declarative/TerminalSearchBar.qml:166
+#, kde-format
+msgctxt "@action:button"
+msgid "Previous Match"
+msgstr "Edellinen osuma"
+
+#: src/declarative/TerminalSearchBar.qml:180
+#, kde-format
+msgctxt "@action:button"
+msgid "Close Find Bar"
+msgstr "Sulje hakurivi"
+
+#: src/declarative/TerminalTabButton.qml:25
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Monitoring activity and silence"
+msgstr "Tarkkaillaan aktiivisuutta ja hiljaisuutta"
+
+#: src/declarative/TerminalTabButton.qml:25
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Monitoring activity"
+msgstr "Tarkkaillaan aktiivisuutta"
+
+#: src/declarative/TerminalTabButton.qml:25
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Monitoring silence"
+msgstr "Tarkkaillaan hiljaisuutta"
+
+#: src/declarative/TerminalTabButton.qml:33
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Progress: %1%"
+msgstr "Edistyminen: %1 %"
+
+#: src/declarative/TerminalTabButton.qml:33
+#: src/declarative/TerminalTabButton.qml:37
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "In progress"
+msgstr "Meneillään"
+
+#: src/declarative/TerminalTabButton.qml:35
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Error: %1%"
+msgstr "Virhe: %1 %"
+
+#: src/declarative/TerminalTabButton.qml:35
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Error"
+msgstr "Virhe"
+
+#: src/declarative/TerminalTabButton.qml:39
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Paused: %1%"
+msgstr "Keskeytetty: %1 %"
+
+#: src/declarative/TerminalTabButton.qml:39
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Paused"
+msgstr "Keskeytetty"
+
+#: src/declarative/TerminalTabButton.qml:67
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "%1, needs attention"
+msgstr "%1 vaatii huomiota"
+
+#: src/declarative/TerminalTabButton.qml:67 src/kpart/Part.cpp:441
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "%1, new output"
+msgstr "%1, uutta tulostetta"
+
+#: src/declarative/TerminalTabButton.qml:120
+#, kde-format
+msgctxt "@action:button"
+msgid "Close %1"
+msgstr "Sulje %1"
+
+#: src/declarative/TerminalTabs.qml:157
+#, kde-format
+msgctxt "@action:button"
+msgid "Scroll Tabs Left"
+msgstr "Vieritä välilehtiä vasemmalle"
+
+#: src/declarative/TerminalTabs.qml:428
+#, kde-format
+msgctxt "@action:button"
+msgid "Scroll Tabs Right"
+msgstr "Vieritä välilehtiä oikealle"
+
+#: src/DesktopIntegration.cpp:77
+#, kde-format
+msgid "Terminal Notification"
+msgstr "Pääteilmoitus"
+
+#: src/DesktopIntegration.cpp:81
+#, kde-format
+msgid "Terminal Activity"
+msgstr "Päätteen aktiivisuus"
+
+#: src/DesktopIntegration.cpp:81
+#, kde-format
+msgid "New output in %1"
+msgstr "Uutta tulostetta päätteessä %1"
+
+#: src/DesktopIntegration.cpp:87
+#, kde-format
+msgid "Terminal Silence"
+msgstr "Päätteen hiljaisuus"
+
+#: src/DesktopIntegration.cpp:88
+#, kde-format
+msgid "No output in %2 for %1 second"
+msgid_plural "No output in %2 for %1 seconds"
+msgstr[0] "Ei tulostetta päätteessä %2 %1 sekuntiin"
+msgstr[1] "Ei tulostetta päätteessä %2 %1 sekuntiin"
+
+#: src/DesktopIntegration.cpp:174 src/DesktopIntegration.cpp:200
+#, kde-format
+msgid "This terminal is no longer available."
+msgstr "Tämä pääte ei enää ole käytettävissä."
+
+#: src/DesktopIntegration.cpp:180
+#, kde-format
+msgid "Choose a local file to save terminal output."
+msgstr "Valitse paikallinen tiedosto, johon päätteen tuloste tallennetaan."
+
+#: src/DesktopIntegration.cpp:190
+#, kde-format
+msgid "Could not save terminal output: %1"
+msgstr "Päätteen tulostetta ei voitu tallentaa: %1"
+
+#: src/DesktopIntegration.cpp:208
+#, kde-format
+msgid "The terminal's current folder is no longer available."
+msgstr "Päätteen nykyinen kansio ei enää ole käytettävissä."
+
+#: src/DesktopIntegration.cpp:239
+#, kde-format
+msgid "Could not launch the desktop application: %1"
+msgstr "Työpöytäsovellusta ei voitu käynnistää: %1"
+
+#: src/DesktopIntegration.cpp:274
+#, kde-format
+msgid "Could not open the link: %1"
+msgstr "Linkkiä ei voitu avata: %1"
+
+#: src/DesktopIntegration.cpp:283
+#, kde-format
+msgid "Terminal Bell"
+msgstr "Päätteen äänimerkki"
+
+#: src/DesktopIntegration.cpp:315
+#, kde-format
+msgid "Show Terminal"
+msgstr "Näytä pääte"
+
+#: src/kpart/Part.cpp:126 src/kpart/Part.cpp:143
+#, kde-format
+msgid "Kwi Terminal"
+msgstr "Kwi-pääte"
+
+#: src/kpart/Part.cpp:330
+#, kde-format
+msgid "Paste Multiple Lines?"
+msgstr "Liitetäänkö useita rivejä?"
+
+#: src/kpart/Part.cpp:331
+#, kde-format
+msgid "Pasting this text may run commands."
+msgstr "Tämän tekstin liittäminen voi suorittaa komentoja."
+
+#: src/kpart/Part.cpp:340
+#, kde-format
+msgid "Paste"
+msgstr "Liitä"
+
+#: src/kpart/Part.cpp:665
+#, kde-format
+msgid "The supplied terminal descriptor is invalid."
+msgstr "Annettu päätekuvain on virheellinen."
+
+#: src/kpart/Part.cpp:770
+#, kde-format
+msgid "Paste Selection"
+msgstr "Liitä valinta"
+
+#: src/kpart/Part.cpp:835
+#, kde-format
+msgid "Clear Scrollback"
+msgstr "Tyhjennä rivihistoria"
+
+#: src/kpart/Part.cpp:859
+#, kde-format
+msgid "Reset Zoom"
+msgstr "Palauta lähennys"
+
+#: src/kpart/Part.cpp:876
+#, kde-format
+msgid "Monitor for Activity"
+msgstr "Tarkkaile aktiivisuutta"
+
+#: src/kpart/Part.cpp:881
+#, kde-format
+msgid "Monitor for Silence"
+msgstr "Tarkkaile hiljaisuutta"
+
+#: src/kpart/Part.cpp:887
+#, kde-format
+msgid "New Tab"
+msgstr "Uusi välilehti"
+
+#: src/kpart/Part.cpp:891
+#, kde-format
+msgid "Rename Tab…"
+msgstr "Muuta välilehden nimeä…"
+
+#: src/kpart/Part.cpp:895
+#, kde-format
+msgid "Next Tab"
+msgstr "Seuraava välilehti"
+
+#: src/kpart/Part.cpp:903
+#, kde-format
+msgid "Previous Tab"
+msgstr "Edellinen välilehti"
+
+#: src/kpart/Part.cpp:911
+#, kde-format
+msgid "Close Tab"
+msgstr "Sulje välilehti"
+
+#: src/kpart/Part.cpp:915
+#, kde-format
+msgid "Configure Kwi…"
+msgstr "Kwi’n asetukset…"
+
+#: src/kpart/Part.cpp:920
+#, kde-format
+msgid "Manage Presets…"
+msgstr "Hallinnoi esiasetuksia…"
+
+#: src/kpart/Part.cpp:924
+#, kde-format
+msgid "Edit Current Preset…"
+msgstr "Muokkaa nykyistä esiasetusta…"
+
+#: src/kpart/Part.cpp:991
+#, kde-format
+msgid "Rename Tab"
+msgstr "Muuta välilehden nimeä"
+
+#: src/kpart/Part.cpp:992
+#, kde-format
+msgid "Tab name (leave empty to use the automatic title):"
+msgstr "Välilehden nimi (käytä automaattista otsikkoa jättämällä tyhjäksi):"
+
+#: src/kpart/Part.cpp:1098
+#, kde-format
+msgid "Save Terminal Output"
+msgstr "Tallenna päätteen tuloste"
+
+#: src/kpart/Part.cpp:1103
+#, kde-format
+msgid "Text Files (*.txt)"
+msgstr "Tekstitiedostot (*.txt)"
+
+#: src/kpart/Part.cpp:1118
+#, kde-format
+msgid "Close Running Command?"
+msgstr "Suljetaanko käynnissä oleva komento?"
+
+#: src/kpart/Part.cpp:1125
+#, kde-format
+msgid "Closing “%1” will stop its running command."
+msgstr "Jos ”%1” suljetaan, siinä suoritettava komento pysäytetään."
+
+#: src/kpart/Part.cpp:1126
+#, kde-format
+msgid "Close Terminal"
+msgstr "Sulje pääte"
+
+#: src/main.cpp:33
+#, kde-format
+msgid "-e requires a program."
+msgstr "-e vaatii ohjelman."
+
+#: src/main.cpp:37
+#, kde-format
+msgid "--preset requires a preset name."
+msgstr "--preset vaatii esiasetuksen nimen."
+
+#: src/main.cpp:83
+#, kde-format
+msgid "Kwi"
+msgstr "Kwi"
+
+#: src/main.cpp:85
+#, kde-format
+msgid "A modern and fast terminal"
+msgstr "Nykyaikainen ja nopea pääte"
+
+#: src/main.cpp:87
+#, kde-format
+msgid "© 2026 Kwi contributors"
+msgstr "© 2026 Kwi’n avustajat"
+
+#: src/main.cpp:90
+#, kde-format
+msgid "Ghostty"
+msgstr "Ghostty"
+
+#: src/main.cpp:91
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "Tommi Nieminen"
+
+#: src/main.cpp:91
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "translator@legisign.org"
+
+#: src/main.cpp:100
+#, kde-format
+msgid "Start in this directory."
+msgstr "Aloita tässä kansiossa."
+
+#: src/main.cpp:100
+#, kde-format
+msgctxt "@info:shell command-line argument"
+msgid "directory"
+msgstr "kansio"
+
+#: src/main.cpp:101
+#, kde-format
+msgid "Start with this terminal preset."
+msgstr "Aloita tällä pääte-esiasetuksella."
+
+#: src/main.cpp:101
+#, kde-format
+msgctxt "@info:shell command-line argument"
+msgid "name"
+msgstr "nimi"
+
+#: src/main.cpp:102
+#, kde-format
+msgid "Keep the terminal open after its command exits."
+msgstr "Pidä pääte auki komennon päätyttyä."
+
+#: src/main.cpp:103
+#, kde-format
+msgid "Open a tab in the most recently active window."
+msgstr "Avaa välilehti viimeksi aktiiviseen ikkunaan."
+
+#: src/main.cpp:104
+#, kde-format
+msgid "Open the window in full screen."
+msgstr "Avaa ikkuna koko näytölle."
+
+#: src/main.cpp:106
+#, kde-format
+msgid "Set the initial tab title."
+msgstr "Aseta välilehden alustava otsikko."
+
+#: src/main.cpp:106
+#, kde-format
+msgctxt "@info:shell command-line argument"
+msgid "title"
+msgstr "otsikko"
+
+#: src/main.cpp:107
+#, kde-format
+msgid "Run the specified program."
+msgstr "Suorita annettu ohjelma"
+
+#: src/main.cpp:108
+#, kde-format
+msgctxt "@info:shell command-line argument"
+msgid "program"
+msgstr "ohjelma"
+
+#: src/main.cpp:109
+#, kde-format
+msgid "Optional program and its arguments."
+msgstr "Valinnainen ohjelma parametreineen."
+
+#: src/main.cpp:110
+#, kde-format
+msgctxt "@info:shell command-line syntax"
+msgid "[program [arguments…]]"
+msgstr "[ohjelma [parametrit…]]"
+
+#: src/settings/LaunchSettings.cpp:53
+#, kde-format
+msgid "Too many environment variables."
+msgstr "Liian monta ympäristömuuttujaa."
+
+#: src/settings/LaunchSettings.cpp:63
+#, kde-format
+msgid ""
+"Enter one NAME=value assignment per line. Names may contain letters, digits "
+"and underscores, and must not start with a digit."
+msgstr ""
+"Anna yksi NIMI=arvo kullakin rivillä. Nimi voi sisältää kirjaimia, numeroita "
+"ja alaviivoja muttei saa alkaa numerolla."
+
+#: src/settings/LaunchSettings.cpp:77
+#, kde-format
+msgid ""
+"Enter a program followed by its arguments, or leave the command empty to use "
+"the system shell."
+msgstr ""
+"Anna ohjelma parametreineen tai jätä tyhjäksi, jolloin käytetään "
+"järjestelmän komentotulkkia."
+
+#: src/settings/LaunchSettings.cpp:86
+#, kde-format
+msgid "The command is too long or contains a null character."
+msgstr "Komento on liian pitkä tai sisältää NUL-merkin."
+
+#: src/settings/LaunchSettings.cpp:94
+#, kde-format
+msgid "Only a custom working directory can contain a path."
+msgstr "Vain mukautettu työkansio voi sisältää polun."
+
+#: src/settings/LaunchSettings.cpp:100
+#, kde-format
+msgid "Choose an absolute path for the working directory."
+msgstr "Valitse työkansiolle absoluuttinen sijainti."
+
+#: src/settings/LaunchSettings.cpp:105
+#, kde-format
+msgid "Choose how the working directory is determined."
+msgstr "Valitse, kuinka työkansio päätetään."
+
+#: src/settings/PresetEditor.cpp:146
+#, kde-format
+msgid ""
+"Use letters, numbers and underscores. The name must not start with a number."
+msgstr "Käytä kirjaimia, numeroita ja alaviivoja. Nimi ei saa alkaa numerolla."
+
+#: src/settings/PresetEditor.cpp:150
+#, kde-format
+msgid "Enter the value on a single line."
+msgstr "Anna arvo yhdellä rivillä."
+
+#: src/settings/PresetEditor.cpp:156
+#, kde-format
+msgid "This variable is no longer available."
+msgstr "Tämä muuttuja ei enää ole käytettävissä."
+
+#: src/settings/PresetEditor.cpp:163
+#, kde-format
+msgid "A variable with this name already exists."
+msgstr "Tämän niminen muuttuja on jo olemassa."
+
+#: src/settings/PresetEditor.cpp:243
+#, kde-format
+msgid "Save or discard the current preset changes first."
+msgstr "Tallenna tai hylkää ensin nykyisen esiasetuksen muutokset."
+
+#: src/settings/PresetEditor.cpp:247 src/settings/TerminalPresets.cpp:143
+#, kde-format
+msgid "The terminal preset is not available."
+msgstr "Pääte-esiasetus ei ole käytettävissä."
+
+#: src/settings/PresetEditor.cpp:273 src/settings/PresetEditor.cpp:282
+#, kde-format
+msgctxt "@item terminal preset"
+msgid "System Shell"
+msgstr "Järjestelmän komentotulkki"
+
+#: src/settings/PresetEditor.cpp:274
+#, kde-format
+msgctxt "@item terminal preset"
+msgid "%1 (Modified)"
+msgstr "%1 (muutettu)"
+
+#: src/settings/PresetEditor.cpp:283
+#, kde-format
+msgctxt "@item terminal preset"
+msgid "Copy of %1"
+msgstr "%1 – kopio"
+
+#: src/settings/PresetEditor.cpp:300
+#, kde-format
+msgid ""
+"Enter a program and its arguments. Quote spaces; shell operators and "
+"expansions are not supported."
+msgstr ""
+"Anna ohjelma parametreineen. Lainaa sanavälit; komentotulkin operaattoreita "
+"ja laajennuksia ei tueta."
+
+#: src/settings/PresetEditor.cpp:321 src/settings/TerminalPresets.cpp:352
+#, kde-format
+msgid "A terminal preset named %1 already exists."
+msgstr "Pääte-esiasetus nimeltä %1 on jo olemassa."
+
+#: src/settings/PresetEditor.cpp:338
+#, kde-format
+msgid "The preset was saved, but could not be made the default: %1"
+msgstr "Esiasetus tallennettiin, mutta sitä ei voitu asettaa oletukseksi: %1"
+
+#: src/settings/PresetEditor.cpp:349 src/settings/TerminalPresets.cpp:321
+#, kde-format
+msgid "Only user-owned terminal presets can be removed."
+msgstr "Vain käyttäjän omistamia pääte-esiasetuksia voi poistaa."
+
+#: src/settings/TerminalPaletteModel.cpp:108
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "System"
+msgstr "Järjestelmä"
+
+#: src/settings/TerminalPaletteModel.cpp:168
+#, kde-format
+msgctxt "@info"
+msgid "Choose a local Konsole color scheme file."
+msgstr "Valitse paikallinen Konsole-väriteematiedosto."
+
+#: src/settings/TerminalPaletteModel.cpp:176
+#, kde-format
+msgctxt "@info"
+msgid "The color scheme could not be read or is too large."
+msgstr "Väriteemaa ei voitu lukea tai se on liian iso."
+
+#: src/settings/TerminalPaletteModel.cpp:184
+#, kde-format
+msgctxt "@info"
+msgid "This file does not contain a valid terminal color scheme."
+msgstr "Tiedosto ei sisällä kelvollista pääteväriteemaa."
+
+#: src/settings/TerminalPaletteModel.cpp:196
+#: src/settings/TerminalPaletteModel.cpp:370
+#, kde-format
+msgctxt "@info"
+msgid "The color scheme directory could not be created."
+msgstr "Väriteemakansiota ei voitu luoda."
+
+#: src/settings/TerminalPaletteModel.cpp:206
+#, kde-format
+msgctxt "@info"
+msgid "The imported color scheme could not be saved."
+msgstr "Tuotua väriteemaa ei voitu tallentaa."
+
+#: src/settings/TerminalPaletteModel.cpp:224
+#, kde-format
+msgctxt "@info"
+msgid "Only color schemes imported or created in Kwi can be removed."
+msgstr "Vain Kwi’hin tuotuja tai siinä luotuja väriteemoja voi poistaa."
+
+#: src/settings/TerminalPaletteModel.cpp:296
+#, kde-format
+msgctxt "@item color scheme"
+msgid "Copy of %1"
+msgstr "%1 – kopio"
+
+#: src/settings/TerminalPaletteModel.cpp:296
+#, kde-format
+msgctxt "@item color scheme"
+msgid "%1 (Modified)"
+msgstr "%1 (muutettu)"
+
+#: src/settings/TerminalPaletteModel.cpp:348
+#, kde-format
+msgctxt "@info"
+msgid "Choose opaque text, background, and terminal colors."
+msgstr ""
+
+#: src/settings/TerminalPaletteModel.cpp:364
+#, kde-format
+msgctxt "@info"
+msgid "This color scheme cannot be overwritten. Create a new copy instead."
+msgstr "Tätä väriteemaa ei voi korvata. Luodaan sen sijaan uusi kopio."
+
+#: src/settings/TerminalPaletteModel.cpp:415
+#, kde-format
+msgctxt "@info"
+msgid "The color scheme could not be saved."
+msgstr "Väriteemaa ei voitu tallentaa."
+
+#: src/settings/TerminalPaletteModel.cpp:433
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Enter a color scheme name of 1 to 80 characters without control characters."
+msgstr "Anna väriteemalle 1–80-merkkinen nimi kontrollimerkeittä."
+
+#: src/settings/TerminalPaletteModel.cpp:444
+#, kde-format
+msgctxt "@info"
+msgid "A color scheme with this name already exists. Choose another name."
+msgstr "Tämän niminen väriteema on jo olemassa. Valitse toinen nimi."
+
+#: src/settings/TerminalPresets.cpp:147
+#, kde-format
+msgid "The default terminal preset is managed by the system."
+msgstr "Oletuspääte-esiasetusta hallinnoi järjestelmä."
+
+#: src/settings/TerminalPresets.cpp:153
+#, kde-format
+msgid "The default terminal preset could not be saved."
+msgstr "Oletuspääte-esiasetusta ei voitu tallentaa."
+
+#: src/settings/TerminalPresets.cpp:182
+#, kde-format
+msgctxt "@item:inlistbox terminal preset"
+msgid "System Shell"
+msgstr "Järjestelmän komentotulkki"
+
+#. i18n: System Shell is the reserved storage identifier and must remain untranslated.
+#: src/settings/TerminalPresets.cpp:260
+#, kde-format
+msgid "Choose a preset name of 1–80 characters other than System Shell."
+msgstr ""
+"Valitse esiasetukselle 1–80-merkkinen nimi (muu kuin ”Järjestelmän "
+"komentotulkki”)."
+
+#: src/settings/TerminalPresets.cpp:266
+#, kde-format
+msgid "Make a copy to customize an installed terminal preset."
+msgstr "Tee asennetusta pääte-esiasetuksesta kopio mukauttaaksesi sitä."
+
+#: src/settings/TerminalPresets.cpp:276
+#, kde-format
+msgid "The terminal preset directory could not be created."
+msgstr "Pääte-esiasetuskansiota ei voitu luoda."
+
+#: src/settings/TerminalPresets.cpp:283 src/settings/TerminalPresets.cpp:307
+#, kde-format
+msgid "The terminal preset could not be saved."
+msgstr "Pääte-esiasetusta ei voitu tallentaa."
+
+#: src/settings/TerminalPresets.cpp:297
+#, kde-format
+msgid "Choose a unique name for a user-owned terminal preset."
+msgstr "Valitse käyttäjän pääte-esiasetukselle ainutkertainen nimi."
+
+#: src/settings/TerminalPresets.cpp:342
+#, kde-format
+msgid "Choose a local Kwi terminal preset."
+msgstr "Valitse paikallinen Kwi-pääte-esiasetus."
+
+#: src/settings/TerminalPresets.cpp:348
+#, kde-format
+msgid "This file is not a valid Kwi launch preset."
+msgstr "Tämä ei ole kelvollinen Kwi-käynnistysesiasetustiedosto."
+
+#: src/settings/TerminalSettings.cpp:165
+#, kde-format
+msgctxt "@info title format preview"
+msgid "Shell"
+msgstr "Komentotulkki"
+
+#: src/ui/SettingsDialog.cpp:35
+#, kde-format
+msgctxt "@title:window"
+msgid "Configure Kwi Terminal"
+msgstr "Kwi-päätteen asetukset"
+
+#: src/ui/SettingsDialog.cpp:152
+#, kde-format
+msgid "Save changes before closing?"
+msgstr "Tallennetaanko muutokset ennen sulkemista?"
+
+#: src/ui/SettingsDialog.cpp:153
+#, kde-format
+msgctxt "@title:window"
+msgid "Unsaved Changes"
+msgstr "Muutoksia tallentamatta"
+
+#: src/ui/TerminalWidget.cpp:69
+#, kde-format
+msgid "The terminal view is missing from the interface."
+msgstr "Liittymästä puuttuu päätenäkymä."
+
+#: src/ui/TerminalWidget.cpp:99
+#, kde-format
+msgid "The terminal interface could not be loaded."
+msgstr "Pääteliittymää ei voitu ladata."
+
+#: src/ui/WebShortcutModel.cpp:94
+#, kde-format
+msgctxt "@title:menu"
+msgid "Search for '%1' with"
+msgstr "Etsitään ”%1” hakukoneella"
+
+#: src/WindowManager.cpp:332
+#, kde-format
+msgid "Could not initialize terminal graphics: %1"
+msgstr "Päätegrafiikkaa ei voitu alustaa: %1"
+
+#: src/WindowManager.cpp:555
+#, kde-format
+msgid "The terminal preset %1 is not available."
+msgstr "Pääte-esiasetus %1 ei ole käytettävissä."
