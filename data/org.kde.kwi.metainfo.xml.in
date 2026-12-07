@@ -33,8 +33,9 @@
   <name xml:lang="uk">@KWI_DISPLAY_NAME@</name>
   <name xml:lang="zh-CN">@KWI_DISPLAY_NAME@</name>
   <name xml:lang="zh-TW">@KWI_DISPLAY_NAME@</name>
-  <developer id="@KWI_APP_ID@">
-    <name>Kwi contributors</name>
+  <developer id="@KWI_ORGANIZATION_DOMAIN@">
+    <name translate="no">KDE</name>
+    <url>https://kde.org</url>
   </developer>
   <summary>A modern and fast terminal</summary>
   <summary xml:lang="ar">طرفية حديثة وسريعة</summary>
