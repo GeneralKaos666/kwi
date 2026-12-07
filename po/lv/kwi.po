@@ -1,0 +1,2478 @@
+# Latvian translation for kwi.
+# This file is distributed under the same license as the kwi package.
+# Rihards Priedītis <rprieditis@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: kwi\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-12-07 01:15+0000\n"
+"PO-Revision-Date: 2026-11-29 16:39+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
+"Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
+"Language: lv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
+"2);\n"
+"X-Generator: Poedit 3.10\n"
+
+#: schemas.cpp:1
+#, kde-format
+msgid "Black on Light Yellow"
+msgstr "Melns uz gaiši dzeltena"
+
+#: schemas.cpp:2
+#, kde-format
+msgid "Black on Random Light"
+msgstr "Melns uz nejauša gaiša fona"
+
+#: schemas.cpp:3
+#, kde-format
+msgid "Black on White"
+msgstr "Melns uz balta"
+
+#: schemas.cpp:4
+#, kde-format
+msgid "Blue on Black"
+msgstr "Zils uz melna"
+
+#: schemas.cpp:5
+#, kde-format
+msgid "Breeze"
+msgstr "Breeze"
+
+#: schemas.cpp:6
+#, kde-format
+msgid "Campbell"
+msgstr "Campbell"
+
+#: schemas.cpp:7
+#, kde-format
+msgid "Dark Pastels"
+msgstr "Tumšas pasteļkrāsas"
+
+#: schemas.cpp:8
+#, kde-format
+msgid "Green on Black"
+msgstr "Zaļš uz melna"
+
+#: schemas.cpp:9
+#, kde-format
+msgid "Linux Colors"
+msgstr "„Linux“ krāsas"
+
+#: schemas.cpp:10
+#, kde-format
+msgid "Red on Black"
+msgstr "Sarkans uz melna"
+
+#: schemas.cpp:11
+#, kde-format
+msgid "Solarized"
+msgstr "Solarizēts"
+
+#: schemas.cpp:12
+#, kde-format
+msgid "Solarized Light"
+msgstr "Solarizēts gaišs"
+
+#: schemas.cpp:13
+#, kde-format
+msgid "White on Black"
+msgstr "Balts uz melna"
+
+#: src/declarative/ActionDefinitions.qml:10
+#, kde-format
+msgctxt "@title:group"
+msgid "Application"
+msgstr "Lietotne"
+
+#: src/declarative/ActionDefinitions.qml:13
+#, kde-format
+msgctxt "@action"
+msgid "Application Menu"
+msgstr "Lietotnes izvēlne"
+
+#: src/declarative/ActionDefinitions.qml:14
+#, kde-format
+msgctxt "@action"
+msgid "Quit"
+msgstr "Iziet"
+
+#: src/declarative/ActionDefinitions.qml:19
+#, kde-format
+msgctxt "@title:group"
+msgid "Windows and Tabs"
+msgstr "Logi un cilnes"
+
+#: src/declarative/ActionDefinitions.qml:21
+#, kde-format
+msgctxt "@action"
+msgid "New Window"
+msgstr "Jauns logs"
+
+#: src/declarative/ActionDefinitions.qml:22
+#, kde-format
+msgctxt "@action"
+msgid "Hide Tab Bar for Single Tabs"
+msgstr "Slēpt ciļņu joslu, ja ir tikai viena cilne"
+
+#: src/declarative/ActionDefinitions.qml:23
+#, kde-format
+msgctxt "@action"
+msgid "Full Screen"
+msgstr "Pilnekrāns"
+
+#: src/declarative/ActionDefinitions.qml:24
+#, kde-format
+msgctxt "@action"
+msgid "New Tab"
+msgstr "Jauna cilne"
+
+#: src/declarative/ActionDefinitions.qml:25
+#, kde-format
+msgctxt "@action"
+msgid "Close Tab"
+msgstr "Aizvērt cilni"
+
+#: src/declarative/ActionDefinitions.qml:26
+#, kde-format
+msgctxt "@action"
+msgid "Rename Tab…"
+msgstr "Pārdēvēt cilni…"
+
+#: src/declarative/ActionDefinitions.qml:27
+#, kde-format
+msgctxt "@action"
+msgid "Next Tab"
+msgstr "Nākamā cilne"
+
+#: src/declarative/ActionDefinitions.qml:28
+#, kde-format
+msgctxt "@action"
+msgid "Previous Tab"
+msgstr "Iepriekšējā cilne"
+
+#: src/declarative/ActionDefinitions.qml:29
+#, kde-format
+msgctxt "@action"
+msgid "Last Used Tabs"
+msgstr "Pēdējās izmantotās cilnes"
+
+#: src/declarative/ActionDefinitions.qml:30
+#, kde-format
+msgctxt "@action"
+msgid "Last Used Tabs (Reverse)"
+msgstr "Pēdējās izmantotās cilnes (pretējā secībā)"
+
+#: src/declarative/ActionDefinitions.qml:31 src/kpart/Part.cpp:1021
+#, kde-format
+msgctxt "@action"
+msgid "Move Tab Left"
+msgstr "Pārvietot cilni pa kreisi"
+
+#: src/declarative/ActionDefinitions.qml:32 src/kpart/Part.cpp:1026
+#, kde-format
+msgctxt "@action"
+msgid "Move Tab Right"
+msgstr "Pārvietot cilni pa labi"
+
+#: src/declarative/ActionDefinitions.qml:33
+#, kde-format
+msgctxt "@action"
+msgid "Detach Tab"
+msgstr "Atdalīt cilni"
+
+#: src/declarative/ActionDefinitions.qml:34
+#, kde-format
+msgctxt "@action"
+msgid "Search Tabs…"
+msgstr "Meklēt cilnes…"
+
+#: src/declarative/ActionDefinitions.qml:35
+#: src/declarative/ActionDefinitions.qml:36
+#: src/declarative/ActionDefinitions.qml:37
+#: src/declarative/ActionDefinitions.qml:38
+#: src/declarative/ActionDefinitions.qml:39
+#: src/declarative/ActionDefinitions.qml:40
+#: src/declarative/ActionDefinitions.qml:41
+#: src/declarative/ActionDefinitions.qml:42
+#: src/declarative/ActionDefinitions.qml:43
+#, kde-format
+msgctxt "@action"
+msgid "Switch to Tab %1"
+msgstr "Pārslēgties uz cilni %1"
+
+#: src/declarative/ActionDefinitions.qml:48
+#, kde-format
+msgctxt "@title:group"
+msgid "Terminal"
+msgstr "Terminālis"
+
+#: src/declarative/ActionDefinitions.qml:50
+#, kde-format
+msgctxt "@action"
+msgid "Copy"
+msgstr "Kopēt"
+
+#: src/declarative/ActionDefinitions.qml:51
+#, kde-format
+msgctxt "@action"
+msgid "Paste"
+msgstr "Ielīmēt"
+
+#: src/declarative/ActionDefinitions.qml:52
+#, kde-format
+msgctxt "@action"
+msgid "Paste Selection"
+msgstr "Ielīmēt atlasi"
+
+#: src/declarative/ActionDefinitions.qml:53
+#, kde-format
+msgctxt "@action"
+msgid "Select All"
+msgstr "Atlasīt visu"
+
+#: src/declarative/ActionDefinitions.qml:54
+#, kde-format
+msgctxt "@action"
+msgid "Keyboard Selection Mode"
+msgstr "Tastatūras atlases režīms"
+
+#: src/declarative/ActionDefinitions.qml:55 src/kpart/Part.cpp:832
+#, kde-format
+msgctxt "@action"
+msgid "Save Output As…"
+msgstr "Saglabāt izvadi kā…"
+
+#: src/declarative/ActionDefinitions.qml:56
+#, kde-format
+msgctxt "@action"
+msgid "Clear Scrollback"
+msgstr "Notīrīt ritināšanas atmiņu"
+
+#: src/declarative/ActionDefinitions.qml:57 src/kpart/Part.cpp:841
+#, kde-format
+msgctxt "@action"
+msgid "Reset Terminal"
+msgstr "Atiestatīt termināli"
+
+#: src/declarative/ActionDefinitions.qml:58
+#, kde-format
+msgctxt "@action"
+msgid "Find…"
+msgstr "Meklēt…"
+
+#: src/declarative/ActionDefinitions.qml:63
+#, kde-format
+msgctxt "@action"
+msgid "Reset Zoom"
+msgstr "Atiestatīt tālummaiņu"
+
+#: src/declarative/ActionDefinitions.qml:64 src/kpart/Part.cpp:784
+#, kde-format
+msgctxt "@action"
+msgid "Scroll Up One Line"
+msgstr "Ritināt vienu rindu uz augšu"
+
+#: src/declarative/ActionDefinitions.qml:65 src/kpart/Part.cpp:790
+#, kde-format
+msgctxt "@action"
+msgid "Scroll Down One Line"
+msgstr "Ritināt vienu rindu uz leju"
+
+#: src/declarative/ActionDefinitions.qml:66 src/kpart/Part.cpp:796
+#, kde-format
+msgctxt "@action"
+msgid "Scroll Up One Page"
+msgstr "Ritināt vienu lappusi uz augšu"
+
+#: src/declarative/ActionDefinitions.qml:67 src/kpart/Part.cpp:802
+#, kde-format
+msgctxt "@action"
+msgid "Scroll Down One Page"
+msgstr "Ritināt vienu lappusi uz leju"
+
+#: src/declarative/ActionDefinitions.qml:68
+#, kde-format
+msgctxt "@action"
+msgid "Previous Prompt"
+msgstr "Iepriekšējā uzvedne"
+
+#: src/declarative/ActionDefinitions.qml:69
+#, kde-format
+msgctxt "@action"
+msgid "Next Prompt"
+msgstr "Nākamā uzvedne"
+
+#: src/declarative/ActionDefinitions.qml:70 src/kpart/Part.cpp:756
+#, kde-format
+msgctxt "@action"
+msgid "Copy Last Command Output"
+msgstr "Kopēt pēdējās komandas izvadi"
+
+#: src/declarative/ActionDefinitions.qml:71 src/kpart/Part.cpp:865
+#, kde-format
+msgctxt "@action"
+msgid "Open Current Directory"
+msgstr "Atvērt pašreizējo mapi"
+
+#: src/declarative/ActionDefinitions.qml:72
+#, kde-format
+msgctxt "@action"
+msgid "Open Link…"
+msgstr "Atvērt saiti…"
+
+#: src/declarative/ActionDefinitions.qml:73 src/kpart/Part.cpp:869
+#, kde-format
+msgctxt "@action"
+msgid "Read-Only Terminal"
+msgstr "Tikai lasāms terminālis"
+
+#: src/declarative/ActionDefinitions.qml:74
+#, kde-format
+msgctxt "@action"
+msgid "Monitor for Activity"
+msgstr "Pārraudzīt aktivitāti"
+
+#: src/declarative/ActionDefinitions.qml:75
+#, kde-format
+msgctxt "@action"
+msgid "Monitor for Silence"
+msgstr "Pārraudzīt klusumu"
+
+#: src/declarative/components/WebShortcutMenu.qml:44
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Configure Web Shortcuts…"
+msgstr "Konfigurēt tīmekļa saīsnes…"
+
+#: src/declarative/Main.qml:66
+#, kde-format
+msgctxt "@info"
+msgid "The terminal preset is no longer available."
+msgstr "Termināļa sagatave vairs nav pieejama."
+
+#: src/declarative/Main.qml:73 src/declarative/Main.qml:790
+#, kde-format
+msgctxt "@title:menu"
+msgid "New Tab with Preset"
+msgstr "Jauna cilne ar sagatavi"
+
+#: src/declarative/Main.qml:96 src/declarative/Main.qml:812
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Manage Presets…"
+msgstr "Pārvaldīt sagataves…"
+
+#: src/declarative/Main.qml:552 src/kpart/Part.cpp:758
+#, kde-format
+msgctxt "@info"
+msgid "No command output is marked by the shell in retained history."
+msgstr "Saglabātajā vēsturē čaula nav atzīmējusi nevienas komandas izvadi."
+
+#: src/declarative/Main.qml:782
+#, kde-format
+msgctxt "@title:menu"
+msgid "File"
+msgstr "Datne"
+
+#: src/declarative/Main.qml:826 src/declarative/Main.qml:1186
+#, kde-format
+msgctxt "@title:menu"
+msgid "Edit"
+msgstr "Rediģēt"
+
+#: src/declarative/Main.qml:831 src/declarative/Main.qml:1276
+#, kde-format
+msgctxt "@title:menu"
+msgid "View"
+msgstr "Skats"
+
+#: src/declarative/Main.qml:834 src/declarative/Main.qml:1144
+#, kde-format
+msgctxt "@title:menu"
+msgid "Tabs"
+msgstr "Cilnes"
+
+#: src/declarative/Main.qml:839 src/declarative/Main.qml:1228
+#, kde-format
+msgctxt "@title:menu"
+msgid "Output"
+msgstr "Izvade"
+
+#: src/declarative/Main.qml:852
+#, kde-format
+msgctxt "@title:menu"
+msgid "Settings"
+msgstr "Iestatījumi"
+
+#: src/declarative/Main.qml:859
+#, kde-format
+msgctxt "@title:menu"
+msgid "Help"
+msgstr "Palīdzība"
+
+#: src/declarative/Main.qml:902 src/ui/SettingsDialog.cpp:61
+#, kde-format
+msgctxt "@title"
+msgid "Appearance"
+msgstr "Izskats"
+
+#: src/declarative/Main.qml:910 src/ui/SettingsDialog.cpp:67
+#, kde-format
+msgctxt "@title"
+msgid "Behavior"
+msgstr "Uzvedība"
+
+#: src/declarative/Main.qml:918 src/declarative/Main.qml:970
+#: src/ui/SettingsDialog.cpp:70
+#, kde-format
+msgctxt "@title"
+msgid "Terminal"
+msgstr "Terminālis"
+
+#: src/declarative/Main.qml:926 src/ui/SettingsDialog.cpp:72
+#, kde-format
+msgctxt "@title"
+msgid "Presets"
+msgstr "Sagataves"
+
+#: src/declarative/Main.qml:934
+#, kde-format
+msgctxt "@title"
+msgid "Keyboard"
+msgstr "Tastatūra"
+
+#: src/declarative/Main.qml:1050
+#, kde-format
+msgctxt "@action:button"
+msgid "New Tab with Preset"
+msgstr "Jauna cilne ar sagatavi"
+
+#: src/declarative/Main.qml:1112
+#, kde-format
+msgctxt "@action:button"
+msgid "Application Menu"
+msgstr "Lietotnes izvēlne"
+
+#: src/declarative/Main.qml:1360
+#, kde-format
+msgctxt "@info"
+msgid "Process exited with status %1."
+msgstr "Process beidzās ar statusu %1."
+
+#: src/declarative/Main.qml:1360
+#, kde-format
+msgctxt "@info"
+msgid "Process finished."
+msgstr "Process pabeigts."
+
+#: src/declarative/Main.qml:1419 src/kpart/Part.cpp:1049
+#, kde-format
+msgctxt "@action"
+msgid "Open Link"
+msgstr "Atvērt saiti"
+
+#: src/declarative/Main.qml:1427 src/kpart/Part.cpp:1053
+#, kde-format
+msgctxt "@action"
+msgid "Copy Link"
+msgstr "Kopēt saiti"
+
+#: src/declarative/Main.qml:1511
+#, kde-format
+msgctxt "@title:window"
+msgid "Quit Kwi?"
+msgstr "Iziet no Kwi?"
+
+#: src/declarative/Main.qml:1511
+#, kde-format
+msgctxt "@title:window"
+msgid "Close All Terminals?"
+msgstr "Aizvērt visus termināļus?"
+
+#: src/declarative/Main.qml:1511
+#, kde-format
+msgctxt "@title:window"
+msgid "Close Terminal?"
+msgstr "Aizvērt termināli?"
+
+#: src/declarative/Main.qml:1519
+#, kde-format
+msgctxt "@action:button"
+msgid "Quit Kwi"
+msgstr "Iziet no Kwi"
+
+#: src/declarative/Main.qml:1519
+#, kde-format
+msgctxt "@action:button"
+msgid "Close All Terminals"
+msgstr "Aizvērt visus termināļus"
+
+#: src/declarative/Main.qml:1519
+#, kde-format
+msgctxt "@action:button"
+msgid "Close Terminal"
+msgstr "Aizvērt termināli"
+
+#: src/declarative/Main.qml:1527 src/declarative/Main.qml:1607
+#: src/kpart/Part.cpp:341 src/kpart/Part.cpp:1128
+#, kde-format
+msgctxt "@option:check"
+msgid "Do not ask again"
+msgstr "Vairs nejautāt"
+
+#: src/declarative/Main.qml:1540
+#, kde-format
+msgctxt "@info"
+msgid "Quitting will stop commands in all windows."
+msgstr "Izejot tiks apturētas komandas visos logos."
+
+#: src/declarative/Main.qml:1540
+#, kde-format
+msgctxt "@info"
+msgid "Closing this window will stop its running commands."
+msgstr "Aizverot šo logu, tiks apturētas tajā palaistās komandas."
+
+#: src/declarative/Main.qml:1540
+#, kde-format
+msgctxt "@info"
+msgid "Closing “%1” will stop its running command."
+msgstr "Aizverot „%1“, tiks apturēta tajā palaistā komanda."
+
+#: src/declarative/Main.qml:1592
+#, kde-format
+msgctxt "@title:window"
+msgid "Paste Multiple Lines?"
+msgstr "Ielīmēt vairākas rindas?"
+
+#: src/declarative/Main.qml:1599
+#, kde-format
+msgctxt "@action:button"
+msgid "Paste"
+msgstr "Ielīmēt"
+
+#: src/declarative/Main.qml:1621
+#, kde-format
+msgctxt "@info"
+msgid "Pasting this text may run commands."
+msgstr "Ielīmējot šo tekstu, var tikt palaistas komandas."
+
+#: src/declarative/Main.qml:1638
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Paste preview"
+msgstr "Ielīmējamā teksta priekšskatījums"
+
+#: src/declarative/Main.qml:1645
+#, kde-format
+msgctxt "@info"
+msgid "Showing the first character."
+msgid_plural "Showing the first %1 characters."
+msgstr[0] "Rāda pirmo %1 rakstzīmi."
+msgstr[1] "Rāda pirmās %1 rakstzīmes."
+msgstr[2] "Rāda pirmās %1 rakstzīmes."
+
+#: src/declarative/Main.qml:1751
+#, kde-format
+msgctxt "@title:window"
+msgid "Rename Tab"
+msgstr "Pārdēvēt cilni"
+
+#: src/declarative/Main.qml:1756
+#, kde-format
+msgctxt "@action:button"
+msgid "Rename"
+msgstr "Pārdēvēt"
+
+#: src/declarative/Main.qml:1772
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Automatic title"
+msgstr "Automātisks virsraksts"
+
+#: src/declarative/Main.qml:1773
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Tab title"
+msgstr "Cilnes virsraksts"
+
+#: src/declarative/Main.qml:1780
+#, kde-format
+msgctxt "@info"
+msgid "Leave empty to use the automatic title."
+msgstr "Atstājiet tukšu, lai izmantotu automātisko virsrakstu."
+
+#: src/declarative/Main.qml:1812
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Filter links…"
+msgstr "Filtrēt saites…"
+
+#: src/declarative/Main.qml:1812
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Filter tabs…"
+msgstr "Filtrēt cilnes…"
+
+#: src/declarative/Main.qml:1813
+#, kde-format
+msgctxt "@info"
+msgid "No links in the visible terminal output."
+msgstr "Redzamajā termināļa izvadē nav saišu."
+
+#: src/declarative/Main.qml:1813
+#, kde-format
+msgctxt "@info"
+msgid "No matching links."
+msgstr "Nav atbilstošu saišu."
+
+#: src/declarative/Main.qml:1813
+#, kde-format
+msgctxt "@info"
+msgid "No matching tabs."
+msgstr "Nav atbilstošu ciļņu."
+
+#: src/declarative/Main.qml:1822
+#, kde-format
+msgctxt "@action:button"
+msgid "Copy Link"
+msgstr "Kopēt saiti"
+
+#: src/declarative/Main.qml:1871
+#, kde-format
+msgctxt "@title:window"
+msgid "Save Terminal Output"
+msgstr "Saglabāt termināļa izvadi"
+
+#: src/declarative/Main.qml:1874
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Text files (*.txt)"
+msgstr "Teksta datnes (*.txt)"
+
+#: src/declarative/Main.qml:1874
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "All files (*)"
+msgstr "Visas datnes (*)"
+
+#: src/declarative/settings/AppearanceSettings.qml:24
+#, kde-format
+msgctxt "@title:window"
+msgid "Appearance"
+msgstr "Izskats"
+
+#: src/declarative/settings/AppearanceSettings.qml:45
+#, kde-format
+msgctxt "@title:group"
+msgid "Text"
+msgstr "Teksts"
+
+#: src/declarative/settings/AppearanceSettings.qml:51
+#, kde-format
+msgctxt "@option:check"
+msgid "Use system fixed-width font"
+msgstr "Izmantot sistēmas fiksēta platuma fontu"
+
+#: src/declarative/settings/AppearanceSettings.qml:63
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Font:"
+msgstr "Fonts:"
+
+#: src/declarative/settings/AppearanceSettings.qml:81
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Bold text:"
+msgstr ""
+
+#: src/declarative/settings/AppearanceSettings.qml:86
+#, kde-format
+msgctxt "@item:inlistbox bold text style"
+msgid "Bold font"
+msgstr ""
+
+#: src/declarative/settings/AppearanceSettings.qml:87
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Yellow"
+msgctxt "@item:inlistbox bold text style"
+msgid "Bright colors"
+msgstr "Spilgti dzeltens"
+
+#: src/declarative/settings/AppearanceSettings.qml:88
+#, kde-format
+msgctxt "@item:inlistbox bold text style"
+msgid "Bold font and bright colors"
+msgstr ""
+
+#: src/declarative/settings/AppearanceSettings.qml:99
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Size (pt):"
+msgstr "Izmērs (pt):"
+
+#: src/declarative/settings/AppearanceSettings.qml:136
+#, kde-format
+msgctxt "@info font preview. Include letters, digits and shell punctuation."
+msgid "Aa Bb 0123456789 — ~/Documents $"
+msgstr "Aa Bb Āā Žž 0123456789 — ~/Dokumenti $"
+
+#: src/declarative/settings/AppearanceSettings.qml:141
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Terminal font preview"
+msgstr "Termināļa fonta priekšskatījums"
+
+#: src/declarative/settings/AppearanceSettings.qml:147
+#, kde-format
+msgctxt "@title:group"
+msgid "Colors"
+msgstr "Krāsas"
+
+#: src/declarative/settings/AppearanceSettings.qml:150
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Window:"
+msgstr "Logs:"
+
+#: src/declarative/settings/AppearanceSettings.qml:166
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Terminal:"
+msgstr "Terminālis:"
+
+#: src/declarative/settings/AppearanceSettings.qml:193
+#, kde-format
+msgctxt "@action:button"
+msgid "Edit Color Scheme…"
+msgstr "Rediģēt krāsu shēmu…"
+
+#: src/declarative/settings/AppearanceSettings.qml:208
+#, kde-format
+msgctxt "@action:button"
+msgid "More Color Scheme Actions"
+msgstr "Citas krāsu shēmas darbības"
+
+#: src/declarative/settings/AppearanceSettings.qml:225
+#: src/declarative/settings/PresetsSettings.qml:202
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Duplicate…"
+msgstr "Dublēt…"
+
+#: src/declarative/settings/AppearanceSettings.qml:232
+#: src/declarative/settings/PresetsSettings.qml:209
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Import…"
+msgstr "Importēt…"
+
+#: src/declarative/settings/AppearanceSettings.qml:241
+#: src/declarative/settings/PresetsSettings.qml:218
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Remove"
+msgstr "Noņemt"
+
+#: src/declarative/settings/AppearanceSettings.qml:253
+#, kde-format
+msgctxt "@label:slider"
+msgid "Background opacity:"
+msgstr "Fona necaurspīdība:"
+
+#: src/declarative/settings/AppearanceSettings.qml:280
+#: src/declarative/settings/AppearanceSettings.qml:288
+#, kde-format
+msgctxt "@label"
+msgid "%1%"
+msgstr "%1 %"
+
+#: src/declarative/settings/AppearanceSettings.qml:296
+#, kde-format
+msgctxt "@option:check"
+msgid "Blur"
+msgstr "Aizmiglot"
+
+#: src/declarative/settings/AppearanceSettings.qml:310
+#, fuzzy, kde-format
+#| msgctxt "@title:group"
+#| msgid "Scrollback"
+msgctxt "@title:group"
+msgid "Scrollbar"
+msgstr "Ritināšanas atmiņa"
+
+#: src/declarative/settings/AppearanceSettings.qml:316
+#, fuzzy, kde-format
+#| msgctxt "@title:group"
+#| msgid "Scrollback"
+msgctxt "@option:check"
+msgid "Show scrollbar"
+msgstr "Ritināšanas atmiņa"
+
+#: src/declarative/settings/AppearanceSettings.qml:329
+#, kde-format
+msgctxt "@title:group"
+msgid "Tab Bar"
+msgstr "Ciļņu josla"
+
+#: src/declarative/settings/AppearanceSettings.qml:332
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Position:"
+msgstr "Novietojums:"
+
+#: src/declarative/settings/AppearanceSettings.qml:337
+#, kde-format
+msgctxt "@item:inlistbox tab bar position"
+msgid "Top"
+msgstr "Augšā"
+
+#: src/declarative/settings/AppearanceSettings.qml:337
+#, kde-format
+msgctxt "@item:inlistbox tab bar position"
+msgid "Bottom"
+msgstr "Apakšā"
+
+#: src/declarative/settings/AppearanceSettings.qml:351
+#, kde-format
+msgctxt "@option:check"
+msgid "Hide for single tabs"
+msgstr "Slēpt, ja ir tikai viena cilne"
+
+#: src/declarative/settings/AppearanceSettings.qml:371
+#, kde-format
+msgctxt "@info"
+msgid ""
+"A hidden tab bar can be brought back with %1, or you can access application "
+"settings from the context menu."
+msgstr ""
+"Paslēptu ciļņu joslu var atjaunot ar %1, un lietotnes iestatījumi ir "
+"pieejami konteksta izvēlnē."
+
+#: src/declarative/settings/AppearanceSettings.qml:371
+#, kde-format
+msgctxt "@info"
+msgid "You can access application settings from the context menu."
+msgstr "Lietotnes iestatījumi ir pieejami konteksta izvēlnē."
+
+#: src/declarative/settings/AppearanceSettings.qml:379
+#, kde-format
+msgctxt "@option:check"
+msgid "Show status icons"
+msgstr "Rādīt statusa ikonas"
+
+#: src/declarative/settings/AppearanceSettings.qml:414
+#, kde-format
+msgctxt "@title:window"
+msgid "Import Color Scheme"
+msgstr "Importēt krāsu shēmu"
+
+#: src/declarative/settings/AppearanceSettings.qml:415
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Konsole Color Schemes (*.colorscheme)"
+msgstr "Konsole krāsu shēmas (*.colorscheme)"
+
+#: src/declarative/settings/BehaviorSettings.qml:18
+#, kde-format
+msgctxt "@title:window"
+msgid "Behavior"
+msgstr "Uzvedība"
+
+#: src/declarative/settings/BehaviorSettings.qml:29
+#, kde-format
+msgctxt "@title:group"
+msgid "Windows"
+msgstr "Logi"
+
+#: src/declarative/settings/BehaviorSettings.qml:33
+#, kde-format
+msgctxt "@label:listbox"
+msgid "When opened by other applications:"
+msgstr "Ja atver no citām lietotnēm:"
+
+#: src/declarative/settings/BehaviorSettings.qml:40
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Open a new window"
+msgstr "Atvērt jaunu logu"
+
+#: src/declarative/settings/BehaviorSettings.qml:40
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Open a new tab"
+msgstr "Atvērt jaunu cilni"
+
+#: src/declarative/settings/BehaviorSettings.qml:54
+#, kde-format
+msgctxt "@option:check"
+msgid "Use custom size for new windows"
+msgstr "Jauniem logiem izmantot pielāgotu izmēru"
+
+#: src/declarative/settings/BehaviorSettings.qml:66
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Columns:"
+msgstr "Kolonnas:"
+
+#: src/declarative/settings/BehaviorSettings.qml:84
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Rows:"
+msgstr "Rindas:"
+
+#: src/declarative/settings/BehaviorSettings.qml:103
+#, kde-format
+msgctxt "@title:group"
+msgid "Confirmations"
+msgstr "Apstiprinājumi"
+
+#: src/declarative/settings/BehaviorSettings.qml:109
+#, kde-format
+msgctxt "@option:check"
+msgid "Confirm quit when a command is running"
+msgstr "Apstiprināt iziešanu, ja darbojas komanda"
+
+#: src/declarative/settings/BehaviorSettings.qml:124
+#, kde-format
+msgctxt "@option:check"
+msgid "Confirm pasting multiple lines"
+msgstr "Apstiprināt vairāku rindu ielīmēšanu"
+
+#: src/declarative/settings/BehaviorSettings.qml:137
+#, kde-format
+msgctxt "@title:group"
+msgid "Clipboard"
+msgstr "Starpliktuve"
+
+#: src/declarative/settings/BehaviorSettings.qml:140
+#, kde-format
+msgctxt "@info"
+msgid "Middle-click paste also works with this option off."
+msgstr ""
+"Ielīmēšana ar vidējo klikšķi darbojas arī tad, ja šī opcija ir izslēgta."
+
+#: src/declarative/settings/BehaviorSettings.qml:145
+#, kde-format
+msgctxt "@option:check"
+msgid "Copy mouse-selected text to clipboard"
+msgstr "Kopēt ar peli atlasīto tekstu starpliktuvē"
+
+#: src/declarative/settings/BehaviorSettings.qml:158
+#, kde-format
+msgctxt "@title:group"
+msgid "Links"
+msgstr "Saites"
+
+#: src/declarative/settings/BehaviorSettings.qml:164
+#, kde-format
+msgctxt "@option:check"
+msgid "Require Ctrl when clicking links"
+msgstr "Saites atvērt tikai ar Ctrl+klikšķi"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Black"
+msgstr "Melns"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Red"
+msgstr "Sarkans"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Green"
+msgstr "Zaļš"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Yellow"
+msgstr "Dzeltens"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Blue"
+msgstr "Zils"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Magenta"
+msgstr "Fuksīns"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Cyan"
+msgstr "Ciāns"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "White"
+msgstr "Balts"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Black"
+msgstr "Spilgti melns"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Red"
+msgstr "Spilgti sarkans"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Green"
+msgstr "Spilgti zaļš"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Yellow"
+msgstr "Spilgti dzeltens"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Blue"
+msgstr "Spilgti zils"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Magenta"
+msgstr "Spilgts fuksīns"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Cyan"
+msgstr "Spilgts ciāns"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright White"
+msgstr "Spilgti balts"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Black"
+msgctxt "@label:color"
+msgid "Faint Black"
+msgstr "Spilgti melns"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Red"
+msgctxt "@label:color"
+msgid "Faint Red"
+msgstr "Spilgti sarkans"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Green"
+msgctxt "@label:color"
+msgid "Faint Green"
+msgstr "Spilgti zaļš"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Yellow"
+msgctxt "@label:color"
+msgid "Faint Yellow"
+msgstr "Spilgti dzeltens"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Blue"
+msgctxt "@label:color"
+msgid "Faint Blue"
+msgstr "Spilgti zils"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Magenta"
+msgctxt "@label:color"
+msgid "Faint Magenta"
+msgstr "Spilgts fuksīns"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Cyan"
+msgctxt "@label:color"
+msgid "Faint Cyan"
+msgstr "Spilgts ciāns"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright White"
+msgctxt "@label:color"
+msgid "Faint White"
+msgstr "Spilgti balts"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:42
+#, fuzzy, kde-format
+#| msgctxt "@info:accessibility"
+#| msgid "Current color: %1. Opens a color chooser."
+msgctxt "@info:accessibility"
+msgid "Uses the normal color, %1. Opens a color chooser."
+msgstr "Pašreizējā krāsa: %1. Atver krāsas izvēli."
+
+#: src/declarative/settings/ColorSchemeEditor.qml:43
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Current color: %1. Opens a color chooser."
+msgstr "Pašreizējā krāsa: %1. Atver krāsas izvēli."
+
+#: src/declarative/settings/ColorSchemeEditor.qml:89
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Uses the normal color"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:98
+#, kde-format
+msgctxt "@action:button %1 is a color name"
+msgid "Use normal color for %1"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:117
+#, kde-format
+msgctxt "@label:color"
+msgid "%1:"
+msgstr "%1:"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:221
+#: src/declarative/settings/PresetsSettings.qml:101
+#: src/declarative/settings/PresetsSettings.qml:440
+#, kde-format
+msgctxt "@action:button"
+msgid "Save"
+msgstr "Saglabāt"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:229
+#, kde-format
+msgctxt "@title:window"
+msgid "Duplicate Color Scheme"
+msgstr "Dublēt krāsu shēmu"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:229
+#, kde-format
+msgctxt "@title:window"
+msgid "Edit Color Scheme"
+msgstr "Rediģēt krāsu shēmu"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:257
+#, kde-format
+msgctxt "@title:group"
+msgid "Preview"
+msgstr "Priekšskatījums"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:268
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Color scheme preview"
+msgstr "Krāsu shēmas priekšskatījums"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:279
+#, kde-format
+msgctxt "@info color scheme preview. Keep the shell command syntax intact."
+msgid "user@host:~/Documents $ echo \"Hello, world\""
+msgstr "lietotajs@dators:~/Dokumenti $ echo \"Sveika, pasaule\""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:297
+#, kde-format
+msgctxt "@info short color sample"
+msgid "Aa"
+msgstr "Aa"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:322
+#: src/declarative/settings/PresetsSettings.qml:230
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Name:"
+msgstr "Nosaukums:"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:332
+#, kde-format
+msgctxt "@label:color"
+msgid "Text:"
+msgstr "Teksts:"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:335
+#, kde-format
+msgctxt "@title:window"
+msgid "Text Color"
+msgstr "Teksta krāsa"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:336
+#, kde-format
+msgctxt "@label:color"
+msgid "Text"
+msgstr "Teksts"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:342
+#, kde-format
+msgctxt "@label:color"
+msgid "Faint text:"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:344
+#, kde-format
+msgctxt "@label:color"
+msgid "Faint Text"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:350
+#, kde-format
+msgctxt "@label:color"
+msgid "Background:"
+msgstr "Fons:"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:353
+#, kde-format
+msgctxt "@title:window"
+msgid "Background Color"
+msgstr "Fona krāsa"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:354
+#, kde-format
+msgctxt "@label:color"
+msgid "Background"
+msgstr "Fons"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:360
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Background:"
+msgctxt "@label:color"
+msgid "Faint background:"
+msgstr "Fons:"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:362
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Background"
+msgctxt "@label:color"
+msgid "Faint Background"
+msgstr "Fons"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:367
+#, kde-format
+msgctxt "@title:group"
+msgid "Terminal Colors"
+msgstr "Termināļa krāsas"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:381
+#, kde-format
+msgctxt "@label:column"
+msgid "Normal"
+msgstr "Parastās"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:389
+#, kde-format
+msgctxt "@label:column"
+msgid "Bright"
+msgstr "Spilgtās"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:397
+#, kde-format
+msgctxt "@label:column"
+msgid "Faint"
+msgstr ""
+
+#: src/declarative/settings/PresetsSettings.qml:23
+#, kde-format
+msgctxt "@title:window"
+msgid "Presets"
+msgstr "Sagataves"
+
+#: src/declarative/settings/PresetsSettings.qml:111
+#, kde-format
+msgctxt "@action:button"
+msgid "Reset"
+msgstr "Atiestatīt"
+
+#: src/declarative/settings/PresetsSettings.qml:123
+#, kde-format
+msgctxt "@title:group"
+msgid "New Sessions"
+msgstr "Jaunas sesijas"
+
+#: src/declarative/settings/PresetsSettings.qml:126
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Default preset:"
+msgstr "Noklusējuma sagatave:"
+
+#: src/declarative/settings/PresetsSettings.qml:143
+#, kde-format
+msgctxt "@title:group"
+msgid "Manage Presets"
+msgstr "Pārvaldīt sagataves"
+
+#: src/declarative/settings/PresetsSettings.qml:146
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Preset:"
+msgstr "Sagatave:"
+
+#: src/declarative/settings/PresetsSettings.qml:171
+#, kde-format
+msgctxt "@action:button"
+msgid "Edit Preset"
+msgstr "Rediģēt sagatavi"
+
+#: src/declarative/settings/PresetsSettings.qml:185
+#, kde-format
+msgctxt "@action:button"
+msgid "More Preset Actions"
+msgstr "Citas sagataves darbības"
+
+#: src/declarative/settings/PresetsSettings.qml:245
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Command:"
+msgstr "Komanda:"
+
+#: src/declarative/settings/PresetsSettings.qml:251
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "System shell"
+msgstr "Sistēmas čaula"
+
+#: src/declarative/settings/PresetsSettings.qml:258
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Starting folder:"
+msgstr "Sākuma mape:"
+
+#: src/declarative/settings/PresetsSettings.qml:263
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Current folder"
+msgstr "Pašreizējā mape"
+
+#: src/declarative/settings/PresetsSettings.qml:263
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Home folder"
+msgstr "Mājas mape"
+
+#: src/declarative/settings/PresetsSettings.qml:263
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Custom folder"
+msgstr "Pielāgota mape"
+
+#: src/declarative/settings/PresetsSettings.qml:271
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Folder:"
+msgstr "Mape:"
+
+#: src/declarative/settings/PresetsSettings.qml:289
+#, kde-format
+msgctxt "@action:button"
+msgid "Choose…"
+msgstr "Izvēlēties…"
+
+#: src/declarative/settings/PresetsSettings.qml:291
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Choose starting folder"
+msgstr "Izvēlēties sākuma mapi"
+
+#: src/declarative/settings/PresetsSettings.qml:301
+#, kde-format
+msgctxt "@label"
+msgid "Environment:"
+msgstr "Vide:"
+
+#: src/declarative/settings/PresetsSettings.qml:307
+#, kde-format
+msgctxt "@info"
+msgid "No additional variables."
+msgstr "Nav papildu mainīgo."
+
+#: src/declarative/settings/PresetsSettings.qml:344
+#, kde-format
+msgctxt "@item environment variable value"
+msgid "(empty)"
+msgstr "(tukšs)"
+
+#: src/declarative/settings/PresetsSettings.qml:353
+#, kde-format
+msgctxt "@action:button"
+msgid "Edit %1"
+msgstr "Rediģēt „%1“"
+
+#: src/declarative/settings/PresetsSettings.qml:365
+#, kde-format
+msgctxt "@action:button"
+msgid "Remove %1"
+msgstr "Noņemt „%1“"
+
+#: src/declarative/settings/PresetsSettings.qml:385
+#, kde-format
+msgctxt "@action:button"
+msgid "Add Variable…"
+msgstr "Pievienot mainīgo…"
+
+#: src/declarative/settings/PresetsSettings.qml:400
+#, kde-format
+msgctxt "@title:window"
+msgid "Unsaved Preset Changes"
+msgstr "Nesaglabātas sagataves izmaiņas"
+
+#: src/declarative/settings/PresetsSettings.qml:401
+#, kde-format
+msgctxt "@info"
+msgid "Save changes before continuing?"
+msgstr "Saglabāt izmaiņas pirms turpināšanas?"
+
+#: src/declarative/settings/PresetsSettings.qml:430
+#, kde-format
+msgctxt "@title:window"
+msgid "Add Environment Variable"
+msgstr "Pievienot vides mainīgo"
+
+#: src/declarative/settings/PresetsSettings.qml:430
+#, kde-format
+msgctxt "@title:window"
+msgid "Edit Environment Variable"
+msgstr "Rediģēt vides mainīgo"
+
+#: src/declarative/settings/PresetsSettings.qml:440
+#, kde-format
+msgctxt "@action:button"
+msgid "Add"
+msgstr "Pievienot"
+
+#: src/declarative/settings/PresetsSettings.qml:469
+#, kde-format
+msgctxt "@label:textbox environment variable name"
+msgid "Name:"
+msgstr "Nosaukums:"
+
+#: src/declarative/settings/PresetsSettings.qml:480
+#, kde-format
+msgctxt "@label:textbox environment variable value"
+msgid "Value:"
+msgstr "Vērtība:"
+
+#: src/declarative/settings/PresetsSettings.qml:508
+#, kde-format
+msgctxt "@title:window"
+msgid "Remove Preset"
+msgstr "Noņemt sagatavi"
+
+#: src/declarative/settings/PresetsSettings.qml:522
+#, kde-format
+msgctxt "@action:button"
+msgid "Remove"
+msgstr "Noņemt"
+
+#: src/declarative/settings/PresetsSettings.qml:536
+#, kde-format
+msgctxt "@info"
+msgid "Remove preset “%1”? New sessions will use System Shell."
+msgstr "Noņemt sagatavi „%1“? Jaunās sesijas izmantos sistēmas čaulu."
+
+#: src/declarative/settings/PresetsSettings.qml:537
+#, kde-format
+msgctxt "@info"
+msgid "Remove preset “%1”?"
+msgstr "Noņemt sagatavi „%1“?"
+
+#: src/declarative/settings/PresetsSettings.qml:556
+#, kde-format
+msgctxt "@title:window"
+msgid "Import Terminal Preset"
+msgstr "Importēt termināļa sagatavi"
+
+#: src/declarative/settings/PresetsSettings.qml:557
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Kwi Launch Presets (*.preset)"
+msgstr "Kwi palaišanas sagataves (*.preset)"
+
+#: src/declarative/settings/PresetsSettings.qml:565
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose Starting Folder"
+msgstr "Izvēlēties sākuma mapi"
+
+#: src/declarative/settings/TerminalSettings.qml:20
+#, kde-format
+msgctxt "@title:window"
+msgid "Terminal"
+msgstr "Terminālis"
+
+#: src/declarative/settings/TerminalSettings.qml:77
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Application title"
+msgstr "Lietotnes virsraksts"
+
+#: src/declarative/settings/TerminalSettings.qml:83
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Command"
+msgstr "Komanda"
+
+#: src/declarative/settings/TerminalSettings.qml:89
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Directory name"
+msgstr "Mapes nosaukums"
+
+#: src/declarative/settings/TerminalSettings.qml:95
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Directory path"
+msgstr "Mapes ceļš"
+
+#: src/declarative/settings/TerminalSettings.qml:103
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "User name"
+msgstr "Lietotājvārds"
+
+#: src/declarative/settings/TerminalSettings.qml:109
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Host name"
+msgstr "Resursdatora nosaukums"
+
+#: src/declarative/settings/TerminalSettings.qml:115
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Host name (short)"
+msgstr "Resursdatora nosaukums (īss)"
+
+#: src/declarative/settings/TerminalSettings.qml:123
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Opening brace: {"
+msgstr "Atverošā figūriekava: {"
+
+#: src/declarative/settings/TerminalSettings.qml:129
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Closing brace: }"
+msgstr "Aizverošā figūriekava: }"
+
+#: src/declarative/settings/TerminalSettings.qml:136
+#, kde-format
+msgctxt "@title:group"
+msgid "Session Titles"
+msgstr "Sesiju virsraksti"
+
+#: src/declarative/settings/TerminalSettings.qml:139
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Tab title format:"
+msgstr "Cilnes virsraksta formāts:"
+
+#: src/declarative/settings/TerminalSettings.qml:141
+#, kde-format
+msgctxt "@info"
+msgid "Renamed tabs keep their names."
+msgstr "Pārdēvētās cilnes saglabā savus nosaukumus."
+
+#: src/declarative/settings/TerminalSettings.qml:171
+#: src/declarative/settings/TerminalSettings.qml:241
+#, kde-format
+msgctxt "@action:button"
+msgid "Insert"
+msgstr "Ievietot"
+
+#: src/declarative/settings/TerminalSettings.qml:197
+#: src/declarative/settings/TerminalSettings.qml:267
+#, kde-format
+msgctxt "@label"
+msgid "Preview:"
+msgstr "Priekšskatījums:"
+
+#: src/declarative/settings/TerminalSettings.qml:210
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Remote tab title format:"
+msgstr "Attālināto ciļņu virsrakstu formāts:"
+
+#: src/declarative/settings/TerminalSettings.qml:282
+#, kde-format
+msgctxt "@option:check"
+msgid "Use application title for the window"
+msgstr "Loga virsrakstam izmantot lietotnes virsrakstu"
+
+#: src/declarative/settings/TerminalSettings.qml:295
+#, kde-format
+msgctxt "@title:group"
+msgid "Scrollback"
+msgstr "Ritināšanas atmiņa"
+
+#: src/declarative/settings/TerminalSettings.qml:298
+#, kde-format
+msgctxt "@label:listbox"
+msgid "History:"
+msgstr "Vēsture:"
+
+#: src/declarative/settings/TerminalSettings.qml:309
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "None"
+msgstr "Nav"
+
+#: src/declarative/settings/TerminalSettings.qml:309
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Limited"
+msgstr "Ierobežota"
+
+#: src/declarative/settings/TerminalSettings.qml:309
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Unlimited"
+msgstr "Neierobežota"
+
+#: src/declarative/settings/TerminalSettings.qml:325
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Retained lines"
+msgstr "Saglabātās rindas"
+
+#: src/declarative/settings/TerminalSettings.qml:340
+#, kde-format
+msgctxt "@label unit after the retained-line count"
+msgid "line"
+msgid_plural "lines"
+msgstr[0] "rinda"
+msgstr[1] "rindas"
+msgstr[2] "rindu"
+
+#: src/declarative/settings/TerminalSettings.qml:348
+#, kde-format
+msgctxt "@title:group"
+msgid "Monitoring"
+msgstr "Pārraudzība"
+
+#: src/declarative/settings/TerminalSettings.qml:351
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Silence timeout (seconds):"
+msgstr "Klusuma noildze (sekundes):"
+
+#: src/declarative/settings/TerminalSettings.qml:370
+#, kde-format
+msgctxt "@title:group"
+msgid "Cursor"
+msgstr "Kursors"
+
+#: src/declarative/settings/TerminalSettings.qml:373
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Shape:"
+msgstr "Forma:"
+
+#: src/declarative/settings/TerminalSettings.qml:382
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Block"
+msgstr "Bloks"
+
+#: src/declarative/settings/TerminalSettings.qml:386
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Beam"
+msgstr "Vertikāla svītra"
+
+#: src/declarative/settings/TerminalSettings.qml:390
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Underline"
+msgstr "Pasvītra"
+
+#: src/declarative/settings/TerminalSettings.qml:406
+#, kde-format
+msgctxt "@option:check"
+msgid "Blink cursor"
+msgstr "Mirgojošs kursors"
+
+#: src/declarative/TerminalPane.qml:18
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Terminal: %1"
+msgstr "Terminālis: %1"
+
+#: src/declarative/TerminalPane.qml:18
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Terminal"
+msgstr "Terminālis"
+
+#: src/declarative/TerminalSearchBar.qml:70
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Find in terminal…"
+msgstr "Meklēt terminālī…"
+
+#: src/declarative/TerminalSearchBar.qml:71
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Find in terminal"
+msgstr "Meklēt terminālī"
+
+#: src/declarative/TerminalSearchBar.qml:135
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Searching terminal output"
+msgstr "Meklē termināļa izvadē"
+
+#: src/declarative/TerminalSearchBar.qml:152
+#, kde-format
+msgctxt "@action:button"
+msgid "Next Match"
+msgstr "Nākamā atbilstība"
+
+#: src/declarative/TerminalSearchBar.qml:166
+#, kde-format
+msgctxt "@action:button"
+msgid "Previous Match"
+msgstr "Iepriekšējā atbilstība"
+
+#: src/declarative/TerminalSearchBar.qml:180
+#, kde-format
+msgctxt "@action:button"
+msgid "Close Find Bar"
+msgstr "Aizvērt meklēšanas joslu"
+
+#: src/declarative/TerminalTabButton.qml:25
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Monitoring activity and silence"
+msgstr "Pārrauga aktivitāti un klusumu"
+
+#: src/declarative/TerminalTabButton.qml:25
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Monitoring activity"
+msgstr "Pārrauga aktivitāti"
+
+#: src/declarative/TerminalTabButton.qml:25
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Monitoring silence"
+msgstr "Pārrauga klusumu"
+
+#: src/declarative/TerminalTabButton.qml:33
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Progress: %1%"
+msgstr "Gaita: %1 %"
+
+#: src/declarative/TerminalTabButton.qml:33
+#: src/declarative/TerminalTabButton.qml:37
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "In progress"
+msgstr "Notiek"
+
+#: src/declarative/TerminalTabButton.qml:35
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Error: %1%"
+msgstr "Kļūda: %1 %"
+
+#: src/declarative/TerminalTabButton.qml:35
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Error"
+msgstr "Kļūda"
+
+#: src/declarative/TerminalTabButton.qml:39
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Paused: %1%"
+msgstr "Pauzēts: %1 %"
+
+#: src/declarative/TerminalTabButton.qml:39
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Paused"
+msgstr "Pauzēts"
+
+#: src/declarative/TerminalTabButton.qml:67
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "%1, needs attention"
+msgstr "%1, nepieciešama uzmanība"
+
+#: src/declarative/TerminalTabButton.qml:67 src/kpart/Part.cpp:441
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "%1, new output"
+msgstr "%1, jauna izvade"
+
+#: src/declarative/TerminalTabButton.qml:120
+#, kde-format
+msgctxt "@action:button"
+msgid "Close %1"
+msgstr "Aizvērt „%1“"
+
+#: src/declarative/TerminalTabs.qml:157
+#, kde-format
+msgctxt "@action:button"
+msgid "Scroll Tabs Left"
+msgstr "Ritināt cilnes pa kreisi"
+
+#: src/declarative/TerminalTabs.qml:428
+#, kde-format
+msgctxt "@action:button"
+msgid "Scroll Tabs Right"
+msgstr "Ritināt cilnes pa labi"
+
+#: src/DesktopIntegration.cpp:77
+#, kde-format
+msgid "Terminal Notification"
+msgstr "Termināļa paziņojums"
+
+#: src/DesktopIntegration.cpp:81
+#, kde-format
+msgid "Terminal Activity"
+msgstr "Termināļa aktivitāte"
+
+#: src/DesktopIntegration.cpp:81
+#, kde-format
+msgid "New output in %1"
+msgstr "Jauna izvade: %1"
+
+#: src/DesktopIntegration.cpp:87
+#, kde-format
+msgid "Terminal Silence"
+msgstr "Termināļa klusums"
+
+#: src/DesktopIntegration.cpp:88
+#, kde-format
+msgid "No output in %2 for %1 second"
+msgid_plural "No output in %2 for %1 seconds"
+msgstr[0] "„%2“: %1 sekundi nav izvades"
+msgstr[1] "„%2“: %1 sekundes nav izvades"
+msgstr[2] "„%2“: %1 sekunžu nav izvades"
+
+#: src/DesktopIntegration.cpp:174 src/DesktopIntegration.cpp:200
+#, kde-format
+msgid "This terminal is no longer available."
+msgstr "Šis terminālis vairs nav pieejams."
+
+#: src/DesktopIntegration.cpp:180
+#, kde-format
+msgid "Choose a local file to save terminal output."
+msgstr "Izvēlieties lokālu datni, kurā saglabāt termināļa izvadi."
+
+#: src/DesktopIntegration.cpp:190
+#, kde-format
+msgid "Could not save terminal output: %1"
+msgstr "Neizdevās saglabāt termināļa izvadi: %1"
+
+#: src/DesktopIntegration.cpp:208
+#, kde-format
+msgid "The terminal's current folder is no longer available."
+msgstr "Termināļa pašreizējā mape vairs nav pieejama."
+
+#: src/DesktopIntegration.cpp:239
+#, kde-format
+msgid "Could not launch the desktop application: %1"
+msgstr "Neizdevās palaist darbvirsmas lietotni: %1"
+
+#: src/DesktopIntegration.cpp:274
+#, kde-format
+msgid "Could not open the link: %1"
+msgstr "Neizdevās atvērt saiti: %1"
+
+#: src/DesktopIntegration.cpp:283
+#, kde-format
+msgid "Terminal Bell"
+msgstr "Termināļa zvans"
+
+#: src/DesktopIntegration.cpp:315
+#, kde-format
+msgid "Show Terminal"
+msgstr "Rādīt termināli"
+
+#: src/kpart/Part.cpp:126 src/kpart/Part.cpp:143
+#, kde-format
+msgid "Kwi Terminal"
+msgstr "Kwi terminālis"
+
+#: src/kpart/Part.cpp:330
+#, kde-format
+msgid "Paste Multiple Lines?"
+msgstr "Ielīmēt vairākas rindas?"
+
+#: src/kpart/Part.cpp:331
+#, kde-format
+msgid "Pasting this text may run commands."
+msgstr "Ielīmējot šo tekstu, var tikt palaistas komandas."
+
+#: src/kpart/Part.cpp:340
+#, kde-format
+msgid "Paste"
+msgstr "Ielīmēt"
+
+#: src/kpart/Part.cpp:665
+#, kde-format
+msgid "The supplied terminal descriptor is invalid."
+msgstr "Norādītais termināļa deskriptors ir nederīgs."
+
+#: src/kpart/Part.cpp:770
+#, kde-format
+msgid "Paste Selection"
+msgstr "Ielīmēt atlasi"
+
+#: src/kpart/Part.cpp:835
+#, kde-format
+msgid "Clear Scrollback"
+msgstr "Notīrīt ritināšanas atmiņu"
+
+#: src/kpart/Part.cpp:859
+#, kde-format
+msgid "Reset Zoom"
+msgstr "Atiestatīt tālummaiņu"
+
+#: src/kpart/Part.cpp:876
+#, kde-format
+msgid "Monitor for Activity"
+msgstr "Pārraudzīt aktivitāti"
+
+#: src/kpart/Part.cpp:881
+#, kde-format
+msgid "Monitor for Silence"
+msgstr "Pārraudzīt klusumu"
+
+#: src/kpart/Part.cpp:887
+#, kde-format
+msgid "New Tab"
+msgstr "Jauna cilne"
+
+#: src/kpart/Part.cpp:891
+#, kde-format
+msgid "Rename Tab…"
+msgstr "Pārdēvēt cilni…"
+
+#: src/kpart/Part.cpp:895
+#, kde-format
+msgid "Next Tab"
+msgstr "Nākamā cilne"
+
+#: src/kpart/Part.cpp:903
+#, kde-format
+msgid "Previous Tab"
+msgstr "Iepriekšējā cilne"
+
+#: src/kpart/Part.cpp:911
+#, kde-format
+msgid "Close Tab"
+msgstr "Aizvērt cilni"
+
+#: src/kpart/Part.cpp:915
+#, kde-format
+msgid "Configure Kwi…"
+msgstr "Konfigurēt Kwi…"
+
+#: src/kpart/Part.cpp:920
+#, kde-format
+msgid "Manage Presets…"
+msgstr "Pārvaldīt sagataves…"
+
+#: src/kpart/Part.cpp:924
+#, kde-format
+msgid "Edit Current Preset…"
+msgstr "Rediģēt pašreizējo sagatavi…"
+
+#: src/kpart/Part.cpp:991
+#, kde-format
+msgid "Rename Tab"
+msgstr "Pārdēvēt cilni"
+
+#: src/kpart/Part.cpp:992
+#, kde-format
+msgid "Tab name (leave empty to use the automatic title):"
+msgstr ""
+"Cilnes nosaukums (atstājiet tukšu, lai izmantotu automātisko virsrakstu):"
+
+#: src/kpart/Part.cpp:1098
+#, kde-format
+msgid "Save Terminal Output"
+msgstr "Saglabāt termināļa izvadi"
+
+#: src/kpart/Part.cpp:1103
+#, kde-format
+msgid "Text Files (*.txt)"
+msgstr "Teksta datnes (*.txt)"
+
+#: src/kpart/Part.cpp:1118
+#, kde-format
+msgid "Close Running Command?"
+msgstr "Aizvērt palaisto komandu?"
+
+#: src/kpart/Part.cpp:1125
+#, kde-format
+msgid "Closing “%1” will stop its running command."
+msgstr "Aizverot „%1“, tiks apturēta tajā palaistā komanda."
+
+#: src/kpart/Part.cpp:1126
+#, kde-format
+msgid "Close Terminal"
+msgstr "Aizvērt termināli"
+
+#: src/main.cpp:33
+#, kde-format
+msgid "-e requires a program."
+msgstr "Opcijai -e jānorāda programma."
+
+#: src/main.cpp:37
+#, kde-format
+msgid "--preset requires a preset name."
+msgstr "Opcijai --preset jānorāda sagataves nosaukums."
+
+#: src/main.cpp:83
+#, kde-format
+msgid "Kwi"
+msgstr "Kwi"
+
+#: src/main.cpp:85
+#, kde-format
+msgid "A modern and fast terminal"
+msgstr "Moderns un ātrs terminālis"
+
+#: src/main.cpp:87
+#, kde-format
+msgid "© 2026 Kwi contributors"
+msgstr "© 2026 Kwi līdzstrādnieki"
+
+#: src/main.cpp:90
+#, kde-format
+msgid "Ghostty"
+msgstr "Ghostty"
+
+#: src/main.cpp:91
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "Rihards Priedītis"
+
+#: src/main.cpp:91
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "rprieditis@gmail.com"
+
+#: src/main.cpp:100
+#, kde-format
+msgid "Start in this directory."
+msgstr "Sākt šajā mapē."
+
+#: src/main.cpp:100
+#, kde-format
+msgctxt "@info:shell command-line argument"
+msgid "directory"
+msgstr "mape"
+
+#: src/main.cpp:101
+#, kde-format
+msgid "Start with this terminal preset."
+msgstr "Sākt ar šo termināļa sagatavi."
+
+#: src/main.cpp:101
+#, kde-format
+msgctxt "@info:shell command-line argument"
+msgid "name"
+msgstr "nosaukums"
+
+#: src/main.cpp:102
+#, kde-format
+msgid "Keep the terminal open after its command exits."
+msgstr "Atstāt termināli atvērtu pēc komandas beigām."
+
+#: src/main.cpp:103
+#, kde-format
+msgid "Open a tab in the most recently active window."
+msgstr "Atvērt cilni pēdējā aktīvajā logā."
+
+#: src/main.cpp:104
+#, kde-format
+msgid "Open the window in full screen."
+msgstr "Atvērt logu pilnekrāna režīmā."
+
+#: src/main.cpp:106
+#, kde-format
+msgid "Set the initial tab title."
+msgstr "Iestatīt sākotnējo cilnes virsrakstu."
+
+#: src/main.cpp:106
+#, kde-format
+msgctxt "@info:shell command-line argument"
+msgid "title"
+msgstr "virsraksts"
+
+#: src/main.cpp:107
+#, kde-format
+msgid "Run the specified program."
+msgstr "Palaist norādīto programmu."
+
+#: src/main.cpp:108
+#, kde-format
+msgctxt "@info:shell command-line argument"
+msgid "program"
+msgstr "programma"
+
+#: src/main.cpp:109
+#, kde-format
+msgid "Optional program and its arguments."
+msgstr "Neobligāta programma un tās argumenti."
+
+#: src/main.cpp:110
+#, kde-format
+msgctxt "@info:shell command-line syntax"
+msgid "[program [arguments…]]"
+msgstr "[programma [argumenti…]]"
+
+#: src/settings/LaunchSettings.cpp:53
+#, kde-format
+msgid "Too many environment variables."
+msgstr "Pārāk daudz vides mainīgo."
+
+#: src/settings/LaunchSettings.cpp:63
+#, kde-format
+msgid ""
+"Enter one NAME=value assignment per line. Names may contain letters, digits "
+"and underscores, and must not start with a digit."
+msgstr ""
+"Katrā rindā ievadiet vienu piešķiri NOSAUKUMS=vērtība. Nosaukumā drīkst būt "
+"burti, cipari un pasvītras, un tas nedrīkst sākties ar ciparu."
+
+#: src/settings/LaunchSettings.cpp:77
+#, kde-format
+msgid ""
+"Enter a program followed by its arguments, or leave the command empty to use "
+"the system shell."
+msgstr ""
+"Ievadiet programmu un tās argumentus vai atstājiet komandu tukšu, lai "
+"izmantotu sistēmas čaulu."
+
+#: src/settings/LaunchSettings.cpp:86
+#, kde-format
+msgid "The command is too long or contains a null character."
+msgstr "Komanda ir pārāk gara, vai tajā ir nulles rakstzīme."
+
+#: src/settings/LaunchSettings.cpp:94
+#, kde-format
+msgid "Only a custom working directory can contain a path."
+msgstr "Ceļu var norādīt tikai pielāgotai darba mapei."
+
+#: src/settings/LaunchSettings.cpp:100
+#, kde-format
+msgid "Choose an absolute path for the working directory."
+msgstr "Izvēlieties darba mapes absolūto ceļu."
+
+#: src/settings/LaunchSettings.cpp:105
+#, kde-format
+msgid "Choose how the working directory is determined."
+msgstr "Izvēlieties, kā noteikt darba mapi."
+
+#: src/settings/PresetEditor.cpp:146
+#, kde-format
+msgid ""
+"Use letters, numbers and underscores. The name must not start with a number."
+msgstr ""
+"Izmantojiet burtus, ciparus un pasvītras. Nosaukums nedrīkst sākties ar "
+"ciparu."
+
+#: src/settings/PresetEditor.cpp:150
+#, kde-format
+msgid "Enter the value on a single line."
+msgstr "Ievadiet vērtību vienā rindā."
+
+#: src/settings/PresetEditor.cpp:156
+#, kde-format
+msgid "This variable is no longer available."
+msgstr "Šis mainīgais vairs nav pieejams."
+
+#: src/settings/PresetEditor.cpp:163
+#, kde-format
+msgid "A variable with this name already exists."
+msgstr "Mainīgais ar šādu nosaukumu jau pastāv."
+
+#: src/settings/PresetEditor.cpp:243
+#, kde-format
+msgid "Save or discard the current preset changes first."
+msgstr "Vispirms saglabājiet vai atmetiet pašreizējās sagataves izmaiņas."
+
+#: src/settings/PresetEditor.cpp:247 src/settings/TerminalPresets.cpp:143
+#, kde-format
+msgid "The terminal preset is not available."
+msgstr "Termināļa sagatave nav pieejama."
+
+#: src/settings/PresetEditor.cpp:273 src/settings/PresetEditor.cpp:282
+#, kde-format
+msgctxt "@item terminal preset"
+msgid "System Shell"
+msgstr "Sistēmas čaula"
+
+#: src/settings/PresetEditor.cpp:274
+#, kde-format
+msgctxt "@item terminal preset"
+msgid "%1 (Modified)"
+msgstr "%1 (mainīta)"
+
+#: src/settings/PresetEditor.cpp:283
+#, kde-format
+msgctxt "@item terminal preset"
+msgid "Copy of %1"
+msgstr "%1 kopija"
+
+#: src/settings/PresetEditor.cpp:300
+#, kde-format
+msgid ""
+"Enter a program and its arguments. Quote spaces; shell operators and "
+"expansions are not supported."
+msgstr ""
+"Ievadiet programmu un tās argumentus. Atstarpes lieciet pēdiņās; čaulas "
+"operatori un izvērsumi netiek atbalstīti."
+
+#: src/settings/PresetEditor.cpp:321 src/settings/TerminalPresets.cpp:352
+#, kde-format
+msgid "A terminal preset named %1 already exists."
+msgstr "Termināļa sagatave ar nosaukumu %1 jau pastāv."
+
+#: src/settings/PresetEditor.cpp:338
+#, kde-format
+msgid "The preset was saved, but could not be made the default: %1"
+msgstr ""
+"Sagatave tika saglabāta, bet to neizdevās iestatīt kā noklusējuma sagatavi: "
+"%1"
+
+#: src/settings/PresetEditor.cpp:349 src/settings/TerminalPresets.cpp:321
+#, kde-format
+msgid "Only user-owned terminal presets can be removed."
+msgstr "Noņemt var tikai lietotājam piederošas termināļa sagataves."
+
+#: src/settings/TerminalPaletteModel.cpp:108
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "System"
+msgstr "Sistēma"
+
+#: src/settings/TerminalPaletteModel.cpp:168
+#, kde-format
+msgctxt "@info"
+msgid "Choose a local Konsole color scheme file."
+msgstr "Izvēlieties lokālu Konsole krāsu shēmas datni."
+
+#: src/settings/TerminalPaletteModel.cpp:176
+#, kde-format
+msgctxt "@info"
+msgid "The color scheme could not be read or is too large."
+msgstr "Krāsu shēmu neizdevās nolasīt, vai tā ir pārāk liela."
+
+#: src/settings/TerminalPaletteModel.cpp:184
+#, kde-format
+msgctxt "@info"
+msgid "This file does not contain a valid terminal color scheme."
+msgstr "Šajā datnē nav derīgas termināļa krāsu shēmas."
+
+#: src/settings/TerminalPaletteModel.cpp:196
+#: src/settings/TerminalPaletteModel.cpp:370
+#, kde-format
+msgctxt "@info"
+msgid "The color scheme directory could not be created."
+msgstr "Neizdevās izveidot krāsu shēmu mapi."
+
+#: src/settings/TerminalPaletteModel.cpp:206
+#, kde-format
+msgctxt "@info"
+msgid "The imported color scheme could not be saved."
+msgstr "Neizdevās saglabāt importēto krāsu shēmu."
+
+#: src/settings/TerminalPaletteModel.cpp:224
+#, kde-format
+msgctxt "@info"
+msgid "Only color schemes imported or created in Kwi can be removed."
+msgstr "Noņemt var tikai Kwi importētas vai izveidotas krāsu shēmas."
+
+#: src/settings/TerminalPaletteModel.cpp:296
+#, kde-format
+msgctxt "@item color scheme"
+msgid "Copy of %1"
+msgstr "%1 kopija"
+
+#: src/settings/TerminalPaletteModel.cpp:296
+#, kde-format
+msgctxt "@item color scheme"
+msgid "%1 (Modified)"
+msgstr "%1 (mainīta)"
+
+#: src/settings/TerminalPaletteModel.cpp:348
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Choose an opaque foreground, background, and all 16 terminal colors."
+msgctxt "@info"
+msgid "Choose opaque text, background, and terminal colors."
+msgstr ""
+"Izvēlieties necaurspīdīgu priekšplāna un fona krāsu un visas 16 termināļa "
+"krāsas."
+
+#: src/settings/TerminalPaletteModel.cpp:364
+#, kde-format
+msgctxt "@info"
+msgid "This color scheme cannot be overwritten. Create a new copy instead."
+msgstr ""
+"Šo krāsu shēmu nav iespējams pārrakstīt. Tā vietā izveidojiet jaunu kopiju."
+
+#: src/settings/TerminalPaletteModel.cpp:415
+#, kde-format
+msgctxt "@info"
+msgid "The color scheme could not be saved."
+msgstr "Neizdevās saglabāt krāsu shēmu."
+
+#: src/settings/TerminalPaletteModel.cpp:433
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Enter a color scheme name of 1 to 80 characters without control characters."
+msgstr ""
+"Ievadiet krāsu shēmas nosaukumu (1–80 rakstzīmes) bez vadības rakstzīmēm."
+
+#: src/settings/TerminalPaletteModel.cpp:444
+#, kde-format
+msgctxt "@info"
+msgid "A color scheme with this name already exists. Choose another name."
+msgstr "Krāsu shēma ar šādu nosaukumu jau pastāv. Izvēlieties citu nosaukumu."
+
+#: src/settings/TerminalPresets.cpp:147
+#, kde-format
+msgid "The default terminal preset is managed by the system."
+msgstr "Noklusējuma termināļa sagatavi pārvalda sistēma."
+
+#: src/settings/TerminalPresets.cpp:153
+#, kde-format
+msgid "The default terminal preset could not be saved."
+msgstr "Neizdevās saglabāt noklusējuma termināļa sagatavi."
+
+#: src/settings/TerminalPresets.cpp:182
+#, kde-format
+msgctxt "@item:inlistbox terminal preset"
+msgid "System Shell"
+msgstr "Sistēmas čaula"
+
+#. i18n: System Shell is the reserved storage identifier and must remain untranslated.
+#: src/settings/TerminalPresets.cpp:260
+#, kde-format
+msgid "Choose a preset name of 1–80 characters other than System Shell."
+msgstr ""
+"Izvēlieties sagataves nosaukumu (1–80 rakstzīmes), kas nav System Shell."
+
+#: src/settings/TerminalPresets.cpp:266
+#, kde-format
+msgid "Make a copy to customize an installed terminal preset."
+msgstr "Lai pielāgotu instalētu termināļa sagatavi, izveidojiet tās kopiju."
+
+#: src/settings/TerminalPresets.cpp:276
+#, kde-format
+msgid "The terminal preset directory could not be created."
+msgstr "Neizdevās izveidot termināļa sagatavju mapi."
+
+#: src/settings/TerminalPresets.cpp:283 src/settings/TerminalPresets.cpp:307
+#, kde-format
+msgid "The terminal preset could not be saved."
+msgstr "Neizdevās saglabāt termināļa sagatavi."
+
+#: src/settings/TerminalPresets.cpp:297
+#, kde-format
+msgid "Choose a unique name for a user-owned terminal preset."
+msgstr "Izvēlieties unikālu nosaukumu lietotāja termināļa sagatavei."
+
+#: src/settings/TerminalPresets.cpp:342
+#, kde-format
+msgid "Choose a local Kwi terminal preset."
+msgstr "Izvēlieties lokālu Kwi termināļa sagatavi."
+
+#: src/settings/TerminalPresets.cpp:348
+#, kde-format
+msgid "This file is not a valid Kwi launch preset."
+msgstr "Šī datne nav derīga Kwi palaišanas sagatave."
+
+#: src/settings/TerminalSettings.cpp:165
+#, kde-format
+msgctxt "@info title format preview"
+msgid "Shell"
+msgstr "Čaula"
+
+#: src/ui/SettingsDialog.cpp:35
+#, kde-format
+msgctxt "@title:window"
+msgid "Configure Kwi Terminal"
+msgstr "Konfigurēt Kwi termināli"
+
+#: src/ui/SettingsDialog.cpp:152
+#, kde-format
+msgid "Save changes before closing?"
+msgstr "Saglabāt izmaiņas pirms aizvēršanas?"
+
+#: src/ui/SettingsDialog.cpp:153
+#, kde-format
+msgctxt "@title:window"
+msgid "Unsaved Changes"
+msgstr "Nesaglabātas izmaiņas"
+
+#: src/ui/TerminalWidget.cpp:69
+#, kde-format
+msgid "The terminal view is missing from the interface."
+msgstr "Saskarnē trūkst termināļa skata."
+
+#: src/ui/TerminalWidget.cpp:99
+#, kde-format
+msgid "The terminal interface could not be loaded."
+msgstr "Neizdevās ielādēt termināļa saskarni."
+
+#: src/ui/WebShortcutModel.cpp:94
+#, kde-format
+msgctxt "@title:menu"
+msgid "Search for '%1' with"
+msgstr "Meklēt „%1“ ar"
+
+#: src/WindowManager.cpp:332
+#, kde-format
+msgid "Could not initialize terminal graphics: %1"
+msgstr "Neizdevās inicializēt termināļa grafiku: %1"
+
+#: src/WindowManager.cpp:555
+#, kde-format
+msgid "The terminal preset %1 is not available."
+msgstr "Termināļa sagatave %1 nav pieejama."

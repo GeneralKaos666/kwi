@@ -16,7 +16,7 @@ import org.kde.kwi.terminal
     Set \l session to a \l Session to display its contents. The session must be
     started explicitly. Configure fonts, colors and input behavior through \l view.
 
-    Terminal provides an always-visible scrollbar, a visual bell and a keyboard
+    Terminal provides a scrollbar, a visual bell and a keyboard
     selection cursor. It forwards context menu, link activation and paste
     confirmation requests to the embedding application.
 */
@@ -38,13 +38,19 @@ FocusScope {
     readonly property alias view: terminal
 
     /*!
+        \qmlproperty bool Terminal::showScrollBar
+        Whether to show the scrollbar beside the terminal view. The default is true.
+    */
+    property bool showScrollBar: true
+
+    /*!
         \qmlmethod size Terminal::sizeForGrid(int columns, int rows)
         Returns the size from \l {TerminalView::sizeForGrid()}{view.sizeForGrid()}
-        for \a columns and \a rows, with the scrollbar width added.
+        for \a columns and \a rows, including the scrollbar width when shown.
     */
     function sizeForGrid(columns: int, rows: int): size {
         const viewSize = terminal.sizeForGrid(columns, rows);
-        return viewSize.width < 0 ? viewSize : Qt.size(viewSize.width + scrollbar.implicitWidth, viewSize.height);
+        return viewSize.width < 0 ? viewSize : Qt.size(viewSize.width + scrollbar.width, viewSize.height);
     }
 
     /*!
@@ -87,7 +93,6 @@ FocusScope {
         onLinkActivated: url => root.linkActivated(url)
 
         TapHandler {
-            acceptedDevices: PointerDevice.TouchScreen
             enabled: terminal.session && terminal.session.state === Session.Running && !terminal.session.readOnly
 
             onTapped: {
@@ -139,6 +144,7 @@ FocusScope {
 
     Rectangle {
         anchors.fill: scrollbar
+        visible: root.showScrollBar
         color: scrollbar.Kirigami.Theme.backgroundColor
         Accessible.ignored: true
     }
@@ -150,6 +156,7 @@ FocusScope {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.right: parent.right
+        width: root.showScrollBar ? implicitWidth : 0
         orientation: Qt.Vertical
 
         Kirigami.Theme.inherit: false
@@ -160,7 +167,7 @@ FocusScope {
         // step below 1 still rounds to zero scroll range. Remove when the style honors AlwaysOn.
         size: Math.min(terminal.scrollSize, 1 - Number.EPSILON / 2)
         stepSize: terminal.scrollStepSize
-        policy: Controls.ScrollBar.AlwaysOn
+        policy: root.showScrollBar ? Controls.ScrollBar.AlwaysOn : Controls.ScrollBar.AlwaysOff
         interactive: true
 
         Accessible.ignored: terminal.scrollSize === 1

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-21 01:15+0000\n"
+"POT-Creation-Date: 2026-12-07 01:15+0000\n"
 "PO-Revision-Date: 2026-11-20 12:50+0000\n"
 "Last-Translator: Roman Paholík <wizzardsk@gmail.com>\n"
 "Language-Team: Slovak <kde-i18n-doc@kde.org>\n"
@@ -167,13 +167,13 @@ msgctxt "@action"
 msgid "Last Used Tabs (Reverse)"
 msgstr "Naposledy použité karty (opačne)"
 
-#: src/declarative/ActionDefinitions.qml:31 src/kpart/Part.cpp:1020
+#: src/declarative/ActionDefinitions.qml:31 src/kpart/Part.cpp:1021
 #, kde-format
 msgctxt "@action"
 msgid "Move Tab Left"
 msgstr "Presunúť kartu vľavo"
 
-#: src/declarative/ActionDefinitions.qml:32 src/kpart/Part.cpp:1025
+#: src/declarative/ActionDefinitions.qml:32 src/kpart/Part.cpp:1026
 #, kde-format
 msgctxt "@action"
 msgid "Move Tab Right"
@@ -241,7 +241,7 @@ msgctxt "@action"
 msgid "Keyboard Selection Mode"
 msgstr "Režim výberu klávesnicou"
 
-#: src/declarative/ActionDefinitions.qml:55 src/kpart/Part.cpp:831
+#: src/declarative/ActionDefinitions.qml:55 src/kpart/Part.cpp:832
 #, kde-format
 msgctxt "@action"
 msgid "Save Output As…"
@@ -253,7 +253,7 @@ msgctxt "@action"
 msgid "Clear Scrollback"
 msgstr "Vymazať históriu posúvania"
 
-#: src/declarative/ActionDefinitions.qml:57 src/kpart/Part.cpp:840
+#: src/declarative/ActionDefinitions.qml:57 src/kpart/Part.cpp:841
 #, kde-format
 msgctxt "@action"
 msgid "Reset Terminal"
@@ -271,25 +271,25 @@ msgctxt "@action"
 msgid "Reset Zoom"
 msgstr "Reset Zoom"
 
-#: src/declarative/ActionDefinitions.qml:64 src/kpart/Part.cpp:783
+#: src/declarative/ActionDefinitions.qml:64 src/kpart/Part.cpp:784
 #, kde-format
 msgctxt "@action"
 msgid "Scroll Up One Line"
 msgstr "Posunúť o riadok nahor"
 
-#: src/declarative/ActionDefinitions.qml:65 src/kpart/Part.cpp:789
+#: src/declarative/ActionDefinitions.qml:65 src/kpart/Part.cpp:790
 #, kde-format
 msgctxt "@action"
 msgid "Scroll Down One Line"
 msgstr "Posunúť o riadok nadol"
 
-#: src/declarative/ActionDefinitions.qml:66 src/kpart/Part.cpp:795
+#: src/declarative/ActionDefinitions.qml:66 src/kpart/Part.cpp:796
 #, kde-format
 msgctxt "@action"
 msgid "Scroll Up One Page"
 msgstr "Posunúť o stranu nahor"
 
-#: src/declarative/ActionDefinitions.qml:67 src/kpart/Part.cpp:801
+#: src/declarative/ActionDefinitions.qml:67 src/kpart/Part.cpp:802
 #, kde-format
 msgctxt "@action"
 msgid "Scroll Down One Page"
@@ -307,13 +307,13 @@ msgctxt "@action"
 msgid "Next Prompt"
 msgstr "Nasledujúca výzva"
 
-#: src/declarative/ActionDefinitions.qml:70 src/kpart/Part.cpp:755
+#: src/declarative/ActionDefinitions.qml:70 src/kpart/Part.cpp:756
 #, kde-format
 msgctxt "@action"
 msgid "Copy Last Command Output"
 msgstr "Kopírovať výstup posledného príkazu"
 
-#: src/declarative/ActionDefinitions.qml:71 src/kpart/Part.cpp:864
+#: src/declarative/ActionDefinitions.qml:71 src/kpart/Part.cpp:865
 #, kde-format
 msgctxt "@action"
 msgid "Open Current Directory"
@@ -325,7 +325,7 @@ msgctxt "@action"
 msgid "Open Link…"
 msgstr "Otvoriť odkaz…"
 
-#: src/declarative/ActionDefinitions.qml:73 src/kpart/Part.cpp:868
+#: src/declarative/ActionDefinitions.qml:73 src/kpart/Part.cpp:869
 #, kde-format
 msgctxt "@action"
 msgid "Read-Only Terminal"
@@ -367,7 +367,7 @@ msgctxt "@action:inmenu"
 msgid "Manage Presets…"
 msgstr "Spravovať predvoľby…"
 
-#: src/declarative/Main.qml:552 src/kpart/Part.cpp:757
+#: src/declarative/Main.qml:552 src/kpart/Part.cpp:758
 #, kde-format
 msgctxt "@info"
 msgid "No command output is marked by the shell in retained history."
@@ -421,20 +421,20 @@ msgctxt "@title"
 msgid "Appearance"
 msgstr "Vzhľad"
 
-#: src/declarative/Main.qml:910 src/ui/SettingsDialog.cpp:66
+#: src/declarative/Main.qml:910 src/ui/SettingsDialog.cpp:67
 #, kde-format
 msgctxt "@title"
 msgid "Behavior"
 msgstr "Správanie"
 
 #: src/declarative/Main.qml:918 src/declarative/Main.qml:970
-#: src/ui/SettingsDialog.cpp:67
+#: src/ui/SettingsDialog.cpp:70
 #, kde-format
 msgctxt "@title"
 msgid "Terminal"
 msgstr "Terminál"
 
-#: src/declarative/Main.qml:926 src/ui/SettingsDialog.cpp:69
+#: src/declarative/Main.qml:926 src/ui/SettingsDialog.cpp:72
 #, kde-format
 msgctxt "@title"
 msgid "Presets"
@@ -470,13 +470,13 @@ msgctxt "@info"
 msgid "Process finished."
 msgstr "Proces skončil."
 
-#: src/declarative/Main.qml:1419 src/kpart/Part.cpp:1048
+#: src/declarative/Main.qml:1419 src/kpart/Part.cpp:1049
 #, kde-format
 msgctxt "@action"
 msgid "Open Link"
 msgstr "Otvoriť odkaz"
 
-#: src/declarative/Main.qml:1427 src/kpart/Part.cpp:1052
+#: src/declarative/Main.qml:1427 src/kpart/Part.cpp:1053
 #, kde-format
 msgctxt "@action"
 msgid "Copy Link"
@@ -518,8 +518,8 @@ msgctxt "@action:button"
 msgid "Close Terminal"
 msgstr "Zavrieť terminál"
 
-#: src/declarative/Main.qml:1527 src/declarative/Main.qml:1604
-#: src/kpart/Part.cpp:340 src/kpart/Part.cpp:1127
+#: src/declarative/Main.qml:1527 src/declarative/Main.qml:1607
+#: src/kpart/Part.cpp:341 src/kpart/Part.cpp:1128
 #, kde-format
 msgctxt "@option:check"
 msgid "Do not ask again"
@@ -543,31 +543,31 @@ msgctxt "@info"
 msgid "Closing “%1” will stop its running command."
 msgstr "Zatvorenie „%1“ zastaví jeho bežiaci príkaz."
 
-#: src/declarative/Main.qml:1589
+#: src/declarative/Main.qml:1592
 #, kde-format
 msgctxt "@title:window"
 msgid "Paste Multiple Lines?"
 msgstr "Vložiť viac riadkov?"
 
-#: src/declarative/Main.qml:1596
+#: src/declarative/Main.qml:1599
 #, kde-format
 msgctxt "@action:button"
 msgid "Paste"
 msgstr "Vložiť"
 
-#: src/declarative/Main.qml:1618
+#: src/declarative/Main.qml:1621
 #, kde-format
 msgctxt "@info"
 msgid "Pasting this text may run commands."
 msgstr "Vloženie tohto textu môže spustiť príkazy."
 
-#: src/declarative/Main.qml:1635
+#: src/declarative/Main.qml:1638
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Paste preview"
 msgstr "Náhľad vloženia"
 
-#: src/declarative/Main.qml:1642
+#: src/declarative/Main.qml:1645
 #, kde-format
 msgctxt "@info"
 msgid "Showing the first character."
@@ -576,85 +576,85 @@ msgstr[0] "Zobrazuje sa prvý znak."
 msgstr[1] "Zobrazujú sa prvé %1 znaky."
 msgstr[2] "Zobrazuje sa prvých %1 znakov."
 
-#: src/declarative/Main.qml:1748
+#: src/declarative/Main.qml:1751
 #, kde-format
 msgctxt "@title:window"
 msgid "Rename Tab"
 msgstr "Premenovať kartu"
 
-#: src/declarative/Main.qml:1753
+#: src/declarative/Main.qml:1756
 #, kde-format
 msgctxt "@action:button"
 msgid "Rename"
 msgstr "Premenovať"
 
-#: src/declarative/Main.qml:1769
+#: src/declarative/Main.qml:1772
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Automatic title"
 msgstr "Automatický názov"
 
-#: src/declarative/Main.qml:1770
+#: src/declarative/Main.qml:1773
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Tab title"
 msgstr "Názov karty"
 
-#: src/declarative/Main.qml:1777
+#: src/declarative/Main.qml:1780
 #, kde-format
 msgctxt "@info"
 msgid "Leave empty to use the automatic title."
 msgstr "Ak chcete použiť automatický názov, nechajte prázdne."
 
-#: src/declarative/Main.qml:1809
+#: src/declarative/Main.qml:1812
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Filter links…"
 msgstr "Filtrovať odkazy…"
 
-#: src/declarative/Main.qml:1809
+#: src/declarative/Main.qml:1812
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Filter tabs…"
 msgstr "Filtrovať karty…"
 
-#: src/declarative/Main.qml:1810
+#: src/declarative/Main.qml:1813
 #, kde-format
 msgctxt "@info"
 msgid "No links in the visible terminal output."
 msgstr "Vo viditeľnom výstupe terminálu nie sú žiadne odkazy."
 
-#: src/declarative/Main.qml:1810
+#: src/declarative/Main.qml:1813
 #, kde-format
 msgctxt "@info"
 msgid "No matching links."
 msgstr "Žiadne zodpovedajúce odkazy."
 
-#: src/declarative/Main.qml:1810
+#: src/declarative/Main.qml:1813
 #, kde-format
 msgctxt "@info"
 msgid "No matching tabs."
 msgstr "Žiadne zodpovedajúce karty."
 
-#: src/declarative/Main.qml:1819
+#: src/declarative/Main.qml:1822
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy Link"
 msgstr "Kopírovať odkaz"
 
-#: src/declarative/Main.qml:1868
+#: src/declarative/Main.qml:1871
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Terminal Output"
 msgstr "Uložiť výstup terminálu"
 
-#: src/declarative/Main.qml:1871
+#: src/declarative/Main.qml:1874
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Text files (*.txt)"
 msgstr "Textové súbory (*.txt)"
 
-#: src/declarative/Main.qml:1871
+#: src/declarative/Main.qml:1874
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "All files (*)"
@@ -686,123 +686,165 @@ msgstr "Písmo:"
 
 #: src/declarative/settings/AppearanceSettings.qml:81
 #, kde-format
+msgctxt "@label:listbox"
+msgid "Bold text:"
+msgstr ""
+
+#: src/declarative/settings/AppearanceSettings.qml:86
+#, kde-format
+msgctxt "@item:inlistbox bold text style"
+msgid "Bold font"
+msgstr ""
+
+#: src/declarative/settings/AppearanceSettings.qml:87
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Yellow"
+msgctxt "@item:inlistbox bold text style"
+msgid "Bright colors"
+msgstr "Jasná žltá"
+
+#: src/declarative/settings/AppearanceSettings.qml:88
+#, kde-format
+msgctxt "@item:inlistbox bold text style"
+msgid "Bold font and bright colors"
+msgstr ""
+
+#: src/declarative/settings/AppearanceSettings.qml:99
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Size (pt):"
 msgstr "Veľkosť (pt):"
 
-#: src/declarative/settings/AppearanceSettings.qml:118
+#: src/declarative/settings/AppearanceSettings.qml:136
 #, kde-format
 msgctxt "@info font preview. Include letters, digits and shell punctuation."
 msgid "Aa Bb 0123456789 — ~/Documents $"
 msgstr "Aa Bb 0123456789 — ~/Dokumenty $"
 
-#: src/declarative/settings/AppearanceSettings.qml:123
+#: src/declarative/settings/AppearanceSettings.qml:141
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal font preview"
 msgstr "Náhľad písma terminálu"
 
-#: src/declarative/settings/AppearanceSettings.qml:129
+#: src/declarative/settings/AppearanceSettings.qml:147
 #, kde-format
 msgctxt "@title:group"
 msgid "Colors"
 msgstr "Farby"
 
-#: src/declarative/settings/AppearanceSettings.qml:132
+#: src/declarative/settings/AppearanceSettings.qml:150
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Window:"
 msgstr "Okno:"
 
-#: src/declarative/settings/AppearanceSettings.qml:148
+#: src/declarative/settings/AppearanceSettings.qml:166
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Terminal:"
 msgstr "Terminál:"
 
-#: src/declarative/settings/AppearanceSettings.qml:175
+#: src/declarative/settings/AppearanceSettings.qml:193
 #, kde-format
 msgctxt "@action:button"
 msgid "Edit Color Scheme…"
 msgstr "Upraviť farebnú schému…"
 
-#: src/declarative/settings/AppearanceSettings.qml:190
+#: src/declarative/settings/AppearanceSettings.qml:208
 #, kde-format
 msgctxt "@action:button"
 msgid "More Color Scheme Actions"
 msgstr "Ďalšie akcie farebnej schémy"
 
-#: src/declarative/settings/AppearanceSettings.qml:207
+#: src/declarative/settings/AppearanceSettings.qml:225
 #: src/declarative/settings/PresetsSettings.qml:202
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Duplicate…"
 msgstr "Duplikovať…"
 
-#: src/declarative/settings/AppearanceSettings.qml:214
+#: src/declarative/settings/AppearanceSettings.qml:232
 #: src/declarative/settings/PresetsSettings.qml:209
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Import…"
 msgstr "Importovať…"
 
-#: src/declarative/settings/AppearanceSettings.qml:223
+#: src/declarative/settings/AppearanceSettings.qml:241
 #: src/declarative/settings/PresetsSettings.qml:218
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Remove"
 msgstr "Odstrániť"
 
-#: src/declarative/settings/AppearanceSettings.qml:235
+#: src/declarative/settings/AppearanceSettings.qml:253
 #, kde-format
 msgctxt "@label:slider"
 msgid "Background opacity:"
 msgstr "Nepriehľadnosť pozadia:"
 
-#: src/declarative/settings/AppearanceSettings.qml:262
-#: src/declarative/settings/AppearanceSettings.qml:270
+#: src/declarative/settings/AppearanceSettings.qml:280
+#: src/declarative/settings/AppearanceSettings.qml:288
 #, kde-format
 msgctxt "@label"
 msgid "%1%"
 msgstr "%1 %"
 
-#: src/declarative/settings/AppearanceSettings.qml:278
+#: src/declarative/settings/AppearanceSettings.qml:296
 #, kde-format
 msgctxt "@option:check"
 msgid "Blur"
 msgstr "Rozmazanie"
 
-#: src/declarative/settings/AppearanceSettings.qml:292
+#: src/declarative/settings/AppearanceSettings.qml:310
+#, fuzzy, kde-format
+#| msgctxt "@title:group"
+#| msgid "Scrollback"
+msgctxt "@title:group"
+msgid "Scrollbar"
+msgstr "História posúvania"
+
+#: src/declarative/settings/AppearanceSettings.qml:316
+#, fuzzy, kde-format
+#| msgctxt "@title:group"
+#| msgid "Scrollback"
+msgctxt "@option:check"
+msgid "Show scrollbar"
+msgstr "História posúvania"
+
+#: src/declarative/settings/AppearanceSettings.qml:329
 #, kde-format
 msgctxt "@title:group"
 msgid "Tab Bar"
 msgstr "Panel kariet"
 
-#: src/declarative/settings/AppearanceSettings.qml:295
+#: src/declarative/settings/AppearanceSettings.qml:332
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Position:"
 msgstr "Poloha:"
 
-#: src/declarative/settings/AppearanceSettings.qml:300
+#: src/declarative/settings/AppearanceSettings.qml:337
 #, kde-format
 msgctxt "@item:inlistbox tab bar position"
 msgid "Top"
 msgstr "Hore"
 
-#: src/declarative/settings/AppearanceSettings.qml:300
+#: src/declarative/settings/AppearanceSettings.qml:337
 #, kde-format
 msgctxt "@item:inlistbox tab bar position"
 msgid "Bottom"
 msgstr "Dole"
 
-#: src/declarative/settings/AppearanceSettings.qml:314
+#: src/declarative/settings/AppearanceSettings.qml:351
 #, kde-format
 msgctxt "@option:check"
 msgid "Hide for single tabs"
 msgstr "Skryť pri jednej karte"
 
-#: src/declarative/settings/AppearanceSettings.qml:334
+#: src/declarative/settings/AppearanceSettings.qml:371
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -812,217 +854,321 @@ msgstr ""
 "Skrytú lištu kariet môžete vrátiť pomocou %1 alebo nastavenia aplikácie "
 "otvoriť z kontextovej ponuky."
 
-#: src/declarative/settings/AppearanceSettings.qml:334
+#: src/declarative/settings/AppearanceSettings.qml:371
 #, kde-format
 msgctxt "@info"
 msgid "You can access application settings from the context menu."
 msgstr "Nastavenia aplikácie môžete otvoriť z kontextovej ponuky."
 
-#: src/declarative/settings/AppearanceSettings.qml:342
+#: src/declarative/settings/AppearanceSettings.qml:379
 #, kde-format
 msgctxt "@option:check"
 msgid "Show status icons"
 msgstr "Zobraziť stavové ikony"
 
-#: src/declarative/settings/AppearanceSettings.qml:355
-#, kde-format
-msgctxt "@title:group"
-msgid "Window"
-msgstr "Okno"
-
-#: src/declarative/settings/AppearanceSettings.qml:362
-#, kde-format
-msgctxt "@option:check"
-msgid "Use custom size for new windows"
-msgstr "Použiť vlastnú veľkosť pre nové okná"
-
-#: src/declarative/settings/AppearanceSettings.qml:374
-#, kde-format
-msgctxt "@label:spinbox"
-msgid "Columns:"
-msgstr "Stĺpce:"
-
-#: src/declarative/settings/AppearanceSettings.qml:392
-#, kde-format
-msgctxt "@label:spinbox"
-msgid "Rows:"
-msgstr "Riadky:"
-
-#: src/declarative/settings/AppearanceSettings.qml:433
+#: src/declarative/settings/AppearanceSettings.qml:414
 #, kde-format
 msgctxt "@title:window"
 msgid "Import Color Scheme"
 msgstr "Importovať farebnú schému"
 
-#: src/declarative/settings/AppearanceSettings.qml:434
+#: src/declarative/settings/AppearanceSettings.qml:415
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Konsole Color Schemes (*.colorscheme)"
 msgstr "Farebné schémy Konsole (*.colorscheme)"
 
-#: src/declarative/settings/BehaviorSettings.qml:17
+#: src/declarative/settings/BehaviorSettings.qml:18
 #, kde-format
 msgctxt "@title:window"
 msgid "Behavior"
 msgstr "Správanie"
 
-#: src/declarative/settings/BehaviorSettings.qml:28
+#: src/declarative/settings/BehaviorSettings.qml:29
+#, fuzzy, kde-format
+#| msgctxt "@title:group"
+#| msgid "Window"
+msgctxt "@title:group"
+msgid "Windows"
+msgstr "Okno"
+
+#: src/declarative/settings/BehaviorSettings.qml:33
+#, kde-format
+msgctxt "@label:listbox"
+msgid "When opened by other applications:"
+msgstr ""
+
+#: src/declarative/settings/BehaviorSettings.qml:40
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Open a new window"
+msgstr ""
+
+#: src/declarative/settings/BehaviorSettings.qml:40
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Open a new tab"
+msgstr ""
+
+#: src/declarative/settings/BehaviorSettings.qml:54
+#, kde-format
+msgctxt "@option:check"
+msgid "Use custom size for new windows"
+msgstr "Použiť vlastnú veľkosť pre nové okná"
+
+#: src/declarative/settings/BehaviorSettings.qml:66
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Columns:"
+msgstr "Stĺpce:"
+
+#: src/declarative/settings/BehaviorSettings.qml:84
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Rows:"
+msgstr "Riadky:"
+
+#: src/declarative/settings/BehaviorSettings.qml:103
 #, kde-format
 msgctxt "@title:group"
 msgid "Confirmations"
 msgstr "Potvrdenia"
 
-#: src/declarative/settings/BehaviorSettings.qml:34
+#: src/declarative/settings/BehaviorSettings.qml:109
 #, kde-format
 msgctxt "@option:check"
 msgid "Confirm quit when a command is running"
 msgstr "Potvrdiť ukončenie, keď beží príkaz"
 
-#: src/declarative/settings/BehaviorSettings.qml:49
+#: src/declarative/settings/BehaviorSettings.qml:124
 #, kde-format
 msgctxt "@option:check"
 msgid "Confirm pasting multiple lines"
 msgstr "Potvrdiť vloženie viacerých riadkov"
 
-#: src/declarative/settings/BehaviorSettings.qml:62
+#: src/declarative/settings/BehaviorSettings.qml:137
 #, kde-format
 msgctxt "@title:group"
 msgid "Clipboard"
 msgstr "Schránka"
 
-#: src/declarative/settings/BehaviorSettings.qml:65
+#: src/declarative/settings/BehaviorSettings.qml:140
 #, kde-format
 msgctxt "@info"
 msgid "Middle-click paste also works with this option off."
 msgstr "Vkladanie stredným tlačidlom funguje aj pri vypnutej tejto voľbe."
 
-#: src/declarative/settings/BehaviorSettings.qml:70
+#: src/declarative/settings/BehaviorSettings.qml:145
 #, kde-format
 msgctxt "@option:check"
 msgid "Copy mouse-selected text to clipboard"
 msgstr "Kopírovať text vybraný myšou do schránky"
 
-#: src/declarative/settings/BehaviorSettings.qml:83
+#: src/declarative/settings/BehaviorSettings.qml:158
 #, kde-format
 msgctxt "@title:group"
 msgid "Links"
 msgstr "Odkazy"
 
-#: src/declarative/settings/BehaviorSettings.qml:89
+#: src/declarative/settings/BehaviorSettings.qml:164
 #, kde-format
 msgctxt "@option:check"
 msgid "Require Ctrl when clicking links"
 msgstr "Pri kliknutí na odkaz vyžadovať Ctrl"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:28
+#: src/declarative/settings/ColorSchemeEditor.qml:29
 #, kde-format
 msgctxt "@label:color"
 msgid "Black"
 msgstr "Čierna"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:28
+#: src/declarative/settings/ColorSchemeEditor.qml:29
 #, kde-format
 msgctxt "@label:color"
 msgid "Red"
 msgstr "Červená"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:28
+#: src/declarative/settings/ColorSchemeEditor.qml:29
 #, kde-format
 msgctxt "@label:color"
 msgid "Green"
 msgstr "Zelená"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:28
+#: src/declarative/settings/ColorSchemeEditor.qml:29
 #, kde-format
 msgctxt "@label:color"
 msgid "Yellow"
 msgstr "Žltá"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:28
+#: src/declarative/settings/ColorSchemeEditor.qml:29
 #, kde-format
 msgctxt "@label:color"
 msgid "Blue"
 msgstr "Modrá"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:28
+#: src/declarative/settings/ColorSchemeEditor.qml:29
 #, kde-format
 msgctxt "@label:color"
 msgid "Magenta"
 msgstr "Purpurová"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:28
+#: src/declarative/settings/ColorSchemeEditor.qml:29
 #, kde-format
 msgctxt "@label:color"
 msgid "Cyan"
 msgstr "Azúrová"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:28
+#: src/declarative/settings/ColorSchemeEditor.qml:29
 #, kde-format
 msgctxt "@label:color"
 msgid "White"
 msgstr "Biela"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:29
+#: src/declarative/settings/ColorSchemeEditor.qml:30
 #, kde-format
 msgctxt "@label:color"
 msgid "Bright Black"
 msgstr "Jasná čierna"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:29
+#: src/declarative/settings/ColorSchemeEditor.qml:30
 #, kde-format
 msgctxt "@label:color"
 msgid "Bright Red"
 msgstr "Jasná červená"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:29
+#: src/declarative/settings/ColorSchemeEditor.qml:30
 #, kde-format
 msgctxt "@label:color"
 msgid "Bright Green"
 msgstr "Jasná zelená"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:29
+#: src/declarative/settings/ColorSchemeEditor.qml:30
 #, kde-format
 msgctxt "@label:color"
 msgid "Bright Yellow"
 msgstr "Jasná žltá"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:29
+#: src/declarative/settings/ColorSchemeEditor.qml:30
 #, kde-format
 msgctxt "@label:color"
 msgid "Bright Blue"
 msgstr "Jasná modrá"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:29
+#: src/declarative/settings/ColorSchemeEditor.qml:30
 #, kde-format
 msgctxt "@label:color"
 msgid "Bright Magenta"
 msgstr "Jasná purpurová"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:29
+#: src/declarative/settings/ColorSchemeEditor.qml:30
 #, kde-format
 msgctxt "@label:color"
 msgid "Bright Cyan"
 msgstr "Jasná azúrová"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:29
+#: src/declarative/settings/ColorSchemeEditor.qml:30
 #, kde-format
 msgctxt "@label:color"
 msgid "Bright White"
 msgstr "Jasná biela"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:39
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Black"
+msgctxt "@label:color"
+msgid "Faint Black"
+msgstr "Jasná čierna"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Red"
+msgctxt "@label:color"
+msgid "Faint Red"
+msgstr "Jasná červená"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Green"
+msgctxt "@label:color"
+msgid "Faint Green"
+msgstr "Jasná zelená"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Yellow"
+msgctxt "@label:color"
+msgid "Faint Yellow"
+msgstr "Jasná žltá"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Blue"
+msgctxt "@label:color"
+msgid "Faint Blue"
+msgstr "Jasná modrá"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Magenta"
+msgctxt "@label:color"
+msgid "Faint Magenta"
+msgstr "Jasná purpurová"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Cyan"
+msgctxt "@label:color"
+msgid "Faint Cyan"
+msgstr "Jasná azúrová"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright White"
+msgctxt "@label:color"
+msgid "Faint White"
+msgstr "Jasná biela"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:42
+#, fuzzy, kde-format
+#| msgctxt "@info:accessibility"
+#| msgid "Current color: %1. Opens a color chooser."
+msgctxt "@info:accessibility"
+msgid "Uses the normal color, %1. Opens a color chooser."
+msgstr "Aktuálna farba: %1. Otvorí výber farby."
+
+#: src/declarative/settings/ColorSchemeEditor.qml:43
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Current color: %1. Opens a color chooser."
 msgstr "Aktuálna farba: %1. Otvorí výber farby."
 
-#: src/declarative/settings/ColorSchemeEditor.qml:73
+#: src/declarative/settings/ColorSchemeEditor.qml:89
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Uses the normal color"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:98
+#, kde-format
+msgctxt "@action:button %1 is a color name"
+msgid "Use normal color for %1"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:117
 #, kde-format
 msgctxt "@label:color"
 msgid "%1:"
 msgstr "%1:"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:159
+#: src/declarative/settings/ColorSchemeEditor.qml:221
 #: src/declarative/settings/PresetsSettings.qml:101
 #: src/declarative/settings/PresetsSettings.qml:440
 #, kde-format
@@ -1030,102 +1176,136 @@ msgctxt "@action:button"
 msgid "Save"
 msgstr "Uložiť"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:167
+#: src/declarative/settings/ColorSchemeEditor.qml:229
 #, kde-format
 msgctxt "@title:window"
 msgid "Duplicate Color Scheme"
 msgstr "Duplikovať farebnú schému"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:167
+#: src/declarative/settings/ColorSchemeEditor.qml:229
 #, kde-format
 msgctxt "@title:window"
 msgid "Edit Color Scheme"
 msgstr "Upraviť farebnú schému"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:195
+#: src/declarative/settings/ColorSchemeEditor.qml:257
 #, kde-format
 msgctxt "@title:group"
 msgid "Preview"
 msgstr "Náhľad"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:206
+#: src/declarative/settings/ColorSchemeEditor.qml:268
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Color scheme preview"
 msgstr "Náhľad farebnej schémy"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:217
+#: src/declarative/settings/ColorSchemeEditor.qml:279
 #, kde-format
 msgctxt "@info color scheme preview. Keep the shell command syntax intact."
 msgid "user@host:~/Documents $ echo \"Hello, world\""
 msgstr "user@host:~/Dokumenty $ echo \"Ahoj, svet\""
 
-#: src/declarative/settings/ColorSchemeEditor.qml:235
+#: src/declarative/settings/ColorSchemeEditor.qml:297
 #, kde-format
 msgctxt "@info short color sample"
 msgid "Aa"
 msgstr "Aa"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:259
+#: src/declarative/settings/ColorSchemeEditor.qml:322
 #: src/declarative/settings/PresetsSettings.qml:230
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Name:"
 msgstr "Názov:"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:269
+#: src/declarative/settings/ColorSchemeEditor.qml:332
 #, kde-format
 msgctxt "@label:color"
 msgid "Text:"
 msgstr "Text:"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:272
+#: src/declarative/settings/ColorSchemeEditor.qml:335
 #, kde-format
 msgctxt "@title:window"
 msgid "Text Color"
 msgstr "Farba textu"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:273
+#: src/declarative/settings/ColorSchemeEditor.qml:336
 #, kde-format
 msgctxt "@label:color"
 msgid "Text"
 msgstr "Text"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:280
+#: src/declarative/settings/ColorSchemeEditor.qml:342
+#, kde-format
+msgctxt "@label:color"
+msgid "Faint text:"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:344
+#, kde-format
+msgctxt "@label:color"
+msgid "Faint Text"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:350
 #, kde-format
 msgctxt "@label:color"
 msgid "Background:"
 msgstr "Pozadie:"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:283
+#: src/declarative/settings/ColorSchemeEditor.qml:353
 #, kde-format
 msgctxt "@title:window"
 msgid "Background Color"
 msgstr "Farba pozadia"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:284
+#: src/declarative/settings/ColorSchemeEditor.qml:354
 #, kde-format
 msgctxt "@label:color"
 msgid "Background"
 msgstr "Pozadie"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:290
+#: src/declarative/settings/ColorSchemeEditor.qml:360
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Background:"
+msgctxt "@label:color"
+msgid "Faint background:"
+msgstr "Pozadie:"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:362
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Background"
+msgctxt "@label:color"
+msgid "Faint Background"
+msgstr "Pozadie"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:367
 #, kde-format
 msgctxt "@title:group"
 msgid "Terminal Colors"
 msgstr "Farby terminálu"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:304
+#: src/declarative/settings/ColorSchemeEditor.qml:381
 #, kde-format
 msgctxt "@label:column"
 msgid "Normal"
 msgstr "Normálne"
 
-#: src/declarative/settings/ColorSchemeEditor.qml:312
+#: src/declarative/settings/ColorSchemeEditor.qml:389
 #, kde-format
 msgctxt "@label:column"
 msgid "Bright"
 msgstr "Jasné"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:397
+#, kde-format
+msgctxt "@label:column"
+msgid "Faint"
+msgstr ""
 
 #: src/declarative/settings/PresetsSettings.qml:23
 #, kde-format
@@ -1546,13 +1726,13 @@ msgctxt "@option:check"
 msgid "Blink cursor"
 msgstr "Blikajúci kurzor"
 
-#: src/declarative/TerminalPane.qml:17
+#: src/declarative/TerminalPane.qml:18
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal: %1"
 msgstr "Terminál: %1"
 
-#: src/declarative/TerminalPane.qml:17
+#: src/declarative/TerminalPane.qml:18
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal"
@@ -1655,7 +1835,7 @@ msgctxt "@info:accessibility"
 msgid "%1, needs attention"
 msgstr "%1, vyžaduje pozornosť"
 
-#: src/declarative/TerminalTabButton.qml:67 src/kpart/Part.cpp:440
+#: src/declarative/TerminalTabButton.qml:67 src/kpart/Part.cpp:441
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "%1, new output"
@@ -1747,127 +1927,127 @@ msgstr "Zvonček terminálu"
 msgid "Show Terminal"
 msgstr "Zobraziť terminál"
 
-#: src/kpart/Part.cpp:125 src/kpart/Part.cpp:142
+#: src/kpart/Part.cpp:126 src/kpart/Part.cpp:143
 #, kde-format
 msgid "Kwi Terminal"
 msgstr "Terminál Kwi"
 
-#: src/kpart/Part.cpp:329
+#: src/kpart/Part.cpp:330
 #, kde-format
 msgid "Paste Multiple Lines?"
 msgstr "Vložiť viac riadkov?"
 
-#: src/kpart/Part.cpp:330
+#: src/kpart/Part.cpp:331
 #, kde-format
 msgid "Pasting this text may run commands."
 msgstr "Vloženie tohto textu môže spustiť príkazy."
 
-#: src/kpart/Part.cpp:339
+#: src/kpart/Part.cpp:340
 #, kde-format
 msgid "Paste"
 msgstr "Vložiť"
 
-#: src/kpart/Part.cpp:664
+#: src/kpart/Part.cpp:665
 #, kde-format
 msgid "The supplied terminal descriptor is invalid."
 msgstr "Zadaný deskriptor terminálu je neplatný."
 
-#: src/kpart/Part.cpp:769
+#: src/kpart/Part.cpp:770
 #, kde-format
 msgid "Paste Selection"
 msgstr "Vložiť výber"
 
-#: src/kpart/Part.cpp:834
+#: src/kpart/Part.cpp:835
 #, kde-format
 msgid "Clear Scrollback"
 msgstr "Vyčistiť rolovanie"
 
-#: src/kpart/Part.cpp:858
+#: src/kpart/Part.cpp:859
 #, kde-format
 msgid "Reset Zoom"
 msgstr "Obnoviť priblíženie"
 
-#: src/kpart/Part.cpp:875
+#: src/kpart/Part.cpp:876
 #, kde-format
 msgid "Monitor for Activity"
 msgstr "Sledovať aktivitu"
 
-#: src/kpart/Part.cpp:880
+#: src/kpart/Part.cpp:881
 #, kde-format
 msgid "Monitor for Silence"
 msgstr "Sledovať ticho"
 
-#: src/kpart/Part.cpp:886
+#: src/kpart/Part.cpp:887
 #, kde-format
 msgid "New Tab"
 msgstr "Nová karta"
 
-#: src/kpart/Part.cpp:890
+#: src/kpart/Part.cpp:891
 #, kde-format
 msgid "Rename Tab…"
 msgstr "Premenovať kartu…"
 
-#: src/kpart/Part.cpp:894
+#: src/kpart/Part.cpp:895
 #, kde-format
 msgid "Next Tab"
 msgstr "Ďalšia karta"
 
-#: src/kpart/Part.cpp:902
+#: src/kpart/Part.cpp:903
 #, kde-format
 msgid "Previous Tab"
 msgstr "Predošlá karta"
 
-#: src/kpart/Part.cpp:910
+#: src/kpart/Part.cpp:911
 #, kde-format
 msgid "Close Tab"
 msgstr "Zavrieť kartu"
 
-#: src/kpart/Part.cpp:914
+#: src/kpart/Part.cpp:915
 #, kde-format
 msgid "Configure Kwi…"
 msgstr "Nastaviť Kwi…"
 
-#: src/kpart/Part.cpp:919
+#: src/kpart/Part.cpp:920
 #, kde-format
 msgid "Manage Presets…"
 msgstr "Spravovať predvoľby…"
 
-#: src/kpart/Part.cpp:923
+#: src/kpart/Part.cpp:924
 #, kde-format
 msgid "Edit Current Preset…"
 msgstr "Upraviť aktuálnu predvoľbu…"
 
-#: src/kpart/Part.cpp:990
+#: src/kpart/Part.cpp:991
 #, kde-format
 msgid "Rename Tab"
 msgstr "Premenovať kartu"
 
-#: src/kpart/Part.cpp:991
+#: src/kpart/Part.cpp:992
 #, kde-format
 msgid "Tab name (leave empty to use the automatic title):"
 msgstr "Názov karty (nechajte prázdne pre automatický názov):"
 
-#: src/kpart/Part.cpp:1097
+#: src/kpart/Part.cpp:1098
 #, kde-format
 msgid "Save Terminal Output"
 msgstr "Uložiť výstup terminálu"
 
-#: src/kpart/Part.cpp:1102
+#: src/kpart/Part.cpp:1103
 #, kde-format
 msgid "Text Files (*.txt)"
 msgstr "Textové súbory (*.txt)"
 
-#: src/kpart/Part.cpp:1117
+#: src/kpart/Part.cpp:1118
 #, kde-format
 msgid "Close Running Command?"
 msgstr "Zavrieť bežiaci príkaz?"
 
-#: src/kpart/Part.cpp:1124
+#: src/kpart/Part.cpp:1125
 #, kde-format
 msgid "Closing “%1” will stop its running command."
 msgstr "Zatvorenie „%1“ zastaví jeho bežiaci príkaz."
 
-#: src/kpart/Part.cpp:1125
+#: src/kpart/Part.cpp:1126
 #, kde-format
 msgid "Close Terminal"
 msgstr "Zavrieť terminál"
@@ -2127,7 +2307,7 @@ msgid "This file does not contain a valid terminal color scheme."
 msgstr "Tento súbor neobsahuje platnú farebnú schému terminálu."
 
 #: src/settings/TerminalPaletteModel.cpp:196
-#: src/settings/TerminalPaletteModel.cpp:345
+#: src/settings/TerminalPaletteModel.cpp:370
 #, kde-format
 msgctxt "@info"
 msgid "The color scheme directory could not be created."
@@ -2145,38 +2325,40 @@ msgctxt "@info"
 msgid "Only color schemes imported or created in Kwi can be removed."
 msgstr "Odstrániť možno iba farebné schémy importované alebo vytvorené v Kwi."
 
-#: src/settings/TerminalPaletteModel.cpp:279
+#: src/settings/TerminalPaletteModel.cpp:296
 #, kde-format
 msgctxt "@item color scheme"
 msgid "Copy of %1"
 msgstr "Kópia %1"
 
-#: src/settings/TerminalPaletteModel.cpp:279
+#: src/settings/TerminalPaletteModel.cpp:296
 #, kde-format
 msgctxt "@item color scheme"
 msgid "%1 (Modified)"
 msgstr "%1 (zmenené)"
 
-#: src/settings/TerminalPaletteModel.cpp:322
-#, kde-format
+#: src/settings/TerminalPaletteModel.cpp:348
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Choose an opaque foreground, background, and all 16 terminal colors."
 msgctxt "@info"
-msgid "Choose an opaque foreground, background, and all 16 terminal colors."
+msgid "Choose opaque text, background, and terminal colors."
 msgstr "Zvoľte nepriehľadné popredie, pozadie a všetkých 16 farieb terminálu."
 
-#: src/settings/TerminalPaletteModel.cpp:339
+#: src/settings/TerminalPaletteModel.cpp:364
 #, kde-format
 msgctxt "@info"
 msgid "This color scheme cannot be overwritten. Create a new copy instead."
 msgstr ""
 "Túto farebnú schému nemožno prepísať. Namiesto toho vytvorte novú kópiu."
 
-#: src/settings/TerminalPaletteModel.cpp:368
+#: src/settings/TerminalPaletteModel.cpp:415
 #, kde-format
 msgctxt "@info"
 msgid "The color scheme could not be saved."
 msgstr "Farebnú schému sa nepodarilo uložiť."
 
-#: src/settings/TerminalPaletteModel.cpp:386
+#: src/settings/TerminalPaletteModel.cpp:433
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2184,7 +2366,7 @@ msgid ""
 msgstr ""
 "Zadajte názov farebnej schémy s dĺžkou 1 až 80 znakov bez riadiacich znakov."
 
-#: src/settings/TerminalPaletteModel.cpp:397
+#: src/settings/TerminalPaletteModel.cpp:444
 #, kde-format
 msgctxt "@info"
 msgid "A color scheme with this name already exists. Choose another name."
@@ -2243,7 +2425,7 @@ msgstr "Vyberte miestnu predvoľbu terminálu Kwi."
 msgid "This file is not a valid Kwi launch preset."
 msgstr "Tento súbor nie je platná predvoľba spustenia Kwi."
 
-#: src/settings/TerminalSettings.cpp:162
+#: src/settings/TerminalSettings.cpp:165
 #, kde-format
 msgctxt "@info title format preview"
 msgid "Shell"
@@ -2255,12 +2437,12 @@ msgctxt "@title:window"
 msgid "Configure Kwi Terminal"
 msgstr "Nastaviť terminál Kwi"
 
-#: src/ui/SettingsDialog.cpp:149
+#: src/ui/SettingsDialog.cpp:152
 #, kde-format
 msgid "Save changes before closing?"
 msgstr "Uložiť zmeny pred zatvorením?"
 
-#: src/ui/SettingsDialog.cpp:150
+#: src/ui/SettingsDialog.cpp:153
 #, kde-format
 msgctxt "@title:window"
 msgid "Unsaved Changes"
@@ -2282,12 +2464,12 @@ msgctxt "@title:menu"
 msgid "Search for '%1' with"
 msgstr "Hľadať „%1“ pomocou"
 
-#: src/WindowManager.cpp:331
+#: src/WindowManager.cpp:332
 #, kde-format
 msgid "Could not initialize terminal graphics: %1"
 msgstr "Nepodarilo sa inicializovať grafiku terminálu: %1"
 
-#: src/WindowManager.cpp:554
+#: src/WindowManager.cpp:555
 #, kde-format
 msgid "The terminal preset %1 is not available."
 msgstr "Predvoľba terminálu %1 nie je dostupná."

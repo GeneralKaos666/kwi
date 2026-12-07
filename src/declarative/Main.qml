@@ -1582,8 +1582,11 @@ Kirigami.ApplicationWindow {
         property bool doNotAskAgain: false
 
         parent: Controls.Overlay.overlay
-        anchors.centerIn: parent
+        // Relies on Kirigami.Dialog's own x/y bindings for centering: they round to a whole
+        // pixel, unlike anchors.centerIn, which must not be added here. A half-pixel position
+        // made the preview's 1px native-style border vanish on one edge.
         preferredWidth: Kirigami.Units.gridUnit * 34
+        contentBottomPadding: Kirigami.Units.smallSpacing
         closePolicy: Controls.Popup.CloseOnEscape
         dialogType: Kirigami.PromptDialog.Warning
         title: KI18n.i18nc("@title:window", "Paste Multiple Lines?")
@@ -1627,7 +1630,7 @@ Kirigami.ApplicationWindow {
 
                 Controls.TextArea {
                     objectName: "pastePreview"
-                    text: pasteDialog.pasteContent.slice(0, 2000)
+                    text: TextFormatting.escapeBidiControls(pasteDialog.pasteContent.slice(0, 2000))
                     textFormat: TextEdit.PlainText
                     readOnly: true
                     font.family: root.appSettings.fontFamily

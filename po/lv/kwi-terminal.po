@@ -1,0 +1,248 @@
+# Latvian translation for kwi.
+# This file is distributed under the same license as the kwi package.
+# Rihards Priedītis <rprieditis@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: kwi\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-12-04 15:09+0000\n"
+"PO-Revision-Date: 2026-11-29 16:35+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
+"Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
+"Language: lv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
+"2);\n"
+"X-Generator: Poedit 3.10\n"
+
+#: libs/kwi-terminal/src/declarative/Terminal.qml:88
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Terminal: %1"
+msgstr "Terminālis: %1"
+
+#: libs/kwi-terminal/src/declarative/Terminal.qml:88
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Terminal"
+msgstr "Terminālis"
+
+#: libs/kwi-terminal/src/declarative/Terminal.qml:89
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Terminal output and command input."
+msgstr "Termināļa izvade un komandu ievade."
+
+#: libs/kwi-terminal/src/declarative/Terminal.qml:137
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Terminal bell"
+msgstr "Termināļa zvans"
+
+#: libs/kwi-terminal/src/OutputSaveJob.cpp:105
+#: libs/kwi-terminal/src/OutputSaveJob.cpp:138
+#, kde-format
+msgid "Could not read terminal output."
+msgstr "Neizdevās nolasīt termināļa izvadi."
+
+#: libs/kwi-terminal/src/OutputSaveJob.cpp:132
+#, kde-format
+msgid "This terminal is no longer available."
+msgstr "Šis terminālis vairs nav pieejams."
+
+#: libs/kwi-terminal/src/OutputSaveJob.cpp:135
+#, kde-format
+msgid "The terminal history changed while saving output."
+msgstr "Saglabājot izvadi, termināļa vēsture mainījās."
+
+#: libs/kwi-terminal/src/process/AttachedProcess.cpp:25
+#, kde-format
+msgid "Could not attach to an invalid terminal descriptor."
+msgstr "Neizdevās pievienoties nederīgam termināļa deskriptoram."
+
+#: libs/kwi-terminal/src/process/AttachedProcess.cpp:37
+#: libs/kwi-terminal/src/process/ProcessController.cpp:21
+#, kde-format
+msgid "Could not attach to the terminal: %1"
+msgstr "Neizdevās pievienoties terminālim: %1"
+
+#: libs/kwi-terminal/src/process/HostProcess.cpp:163
+#: libs/kwi-terminal/src/process/NativeProcess.cpp:121
+#, kde-format
+msgid "Could not create a terminal: %1"
+msgstr "Neizdevās izveidot termināli: %1"
+
+#: libs/kwi-terminal/src/process/HostProcess.cpp:303
+#, kde-format
+msgid "Could not start the host terminal query."
+msgstr "Neizdevās sākt resursdatora termināļa vaicājumu."
+
+#: libs/kwi-terminal/src/process/HostProcess.cpp:303
+#, kde-format
+msgid "Could not start a host helper: %1"
+msgstr "Neizdevās palaist resursdatora palīgprogrammu: %1"
+
+#: libs/kwi-terminal/src/process/HostProcess.cpp:309
+#, kde-format
+msgid "Could not find the system shell on the host."
+msgstr "Resursdatorā neizdevās atrast sistēmas čaulu."
+
+#: libs/kwi-terminal/src/process/HostProcess.cpp:310
+#, kde-format
+msgid "Could not find the terminal command on the host: %1"
+msgstr "Resursdatorā neizdevās atrast termināļa komandu: %1"
+
+#: libs/kwi-terminal/src/process/HostProcess.cpp:354
+#, kde-format
+msgid "Could not start the host terminal command: %1"
+msgstr "Neizdevās palaist resursdatora termināļa komandu: %1"
+
+#: libs/kwi-terminal/src/process/NativeProcess.cpp:142
+#, kde-format
+msgid "Could not find executable: %1"
+msgstr "Neizdevās atrast izpildāmo datni: %1"
+
+#: libs/kwi-terminal/src/process/NativeProcess.cpp:183
+#, kde-format
+msgid "Could not run the terminal command: %1"
+msgstr "Neizdevās izpildīt termināļa komandu: %1"
+
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:68
+#, kde-format
+msgid "A terminal process is already running."
+msgstr "Termināļa process jau darbojas."
+
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:169
+#, kde-format
+msgid ""
+"The terminal input queue is full. Wait for the running program before "
+"pasting more text."
+msgstr ""
+"Termināļa ievades rinda ir pilna. Pirms ielīmējat vēl tekstu, pagaidiet, "
+"līdz palaistā programma to apstrādā."
+
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:200
+#, kde-format
+msgid "Could not write to the terminal: %1"
+msgstr "Neizdevās rakstīt terminālī: %1"
+
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:281
+#, kde-format
+msgid "Could not resize the terminal: %1"
+msgstr "Neizdevās mainīt termināļa izmēru: %1"
+
+#: libs/kwi-terminal/src/ProcessLaunch.cpp:41
+#, kde-format
+msgid "A terminal's initial directory must be an absolute path."
+msgstr "Termināļa sākuma mapei jābūt norādītai ar absolūto ceļu."
+
+#: libs/kwi-terminal/src/ProcessLaunch.cpp:47
+#, kde-format
+msgid "The command contains a null character."
+msgstr "Komandā ir nulles rakstzīme."
+
+#: libs/kwi-terminal/src/ProcessLaunch.cpp:59
+#: libs/kwi-terminal/src/ProcessLaunch.cpp:64
+#: libs/kwi-terminal/src/Session.cpp:223
+#, kde-format
+msgid "The terminal environment contains an invalid assignment."
+msgstr "Termināļa vidē ir nederīga piešķire."
+
+#: libs/kwi-terminal/src/Session.cpp:30
+#, kde-format
+msgid "Could not allocate terminal state."
+msgstr "Neizdevās piešķirt atmiņu termināļa stāvoklim."
+
+#: libs/kwi-terminal/src/Session.cpp:32
+#, kde-format
+msgid "Could not capture terminal render state."
+msgstr "Neizdevās iegūt termināļa renderēšanas stāvokli."
+
+#: libs/kwi-terminal/src/Session.cpp:42 libs/kwi-terminal/src/Session.cpp:264
+#: libs/kwi-terminal/src/TerminalAccessible.cpp:146
+#, kde-format
+msgid "Terminal"
+msgstr "Terminālis"
+
+#: libs/kwi-terminal/src/Session.cpp:388
+#, kde-format
+msgid "Program '%1' crashed."
+msgstr "Programma „%1“ avarēja."
+
+#: libs/kwi-terminal/src/Session.cpp:671
+#, kde-format
+msgid "Could not resize the terminal."
+msgstr "Neizdevās mainīt termināļa izmēru."
+
+#: libs/kwi-terminal/src/Session.cpp:694
+#, kde-format
+msgid "The terminal could not process output."
+msgstr "Terminālim neizdevās apstrādāt izvadi."
+
+#: libs/kwi-terminal/src/TerminalAccessible.cpp:144
+#, kde-format
+msgid "Terminal: %1"
+msgstr "Terminālis: %1"
+
+#: libs/kwi-terminal/src/TerminalAccessible.cpp:156
+#, kde-format
+msgid "Terminal output. Use keyboard selection mode to review and copy text."
+msgstr ""
+"Termināļa izvade. Lai pārskatītu un kopētu tekstu, izmantojiet tastatūras "
+"atlases režīmu."
+
+#: libs/kwi-terminal/src/TerminalSearch.cpp:209
+#, kde-format
+msgid "No matches"
+msgstr "Nav atbilstību"
+
+#: libs/kwi-terminal/src/TerminalSearch.cpp:211
+#, kde-format
+msgid "%1 of %2"
+msgstr "%1 no %2"
+
+#: libs/kwi-terminal/src/TerminalSearch.cpp:213
+#, kde-format
+msgid "%1 match"
+msgid_plural "%1 matches"
+msgstr[0] "%1 atbilstība"
+msgstr[1] "%1 atbilstības"
+msgstr[2] "%1 atbilstību"
+
+#: libs/kwi-terminal/src/TerminalSearch.cpp:232
+#, kde-format
+msgid "Could not search terminal history"
+msgstr "Neizdevās meklēt termināļa vēsturē"
+
+#: libs/kwi-terminal/src/TitleFormat.cpp:22
+#, kde-format
+msgid "Enter a title format."
+msgstr "Ievadiet virsraksta formātu."
+
+#: libs/kwi-terminal/src/TitleFormat.cpp:28
+#, kde-format
+msgid "Title formats can contain at most 256 characters."
+msgstr "Virsraksta formātā drīkst būt ne vairāk kā 256 rakstzīmes."
+
+#: libs/kwi-terminal/src/TitleFormat.cpp:41
+#, kde-format
+msgid "Title formats cannot contain control characters."
+msgstr "Virsraksta formātā nedrīkst būt vadības rakstzīmju."
+
+#: libs/kwi-terminal/src/TitleFormat.cpp:56
+#, kde-format
+msgid "Close each placeholder with }. Use {{ and }} for literal braces."
+msgstr ""
+"Katru vietturi aizveriet ar }. Burtiskām figūriekavām izmantojiet {{ un }}."
+
+#: libs/kwi-terminal/src/TitleFormat.cpp:93
+#, kde-format
+msgid "Unknown title placeholder: {%1}"
+msgstr "Nezināms virsraksta vietturis: {%1}"
+
+#: libs/kwi-terminal/src/TitleFormat.cpp:101
+#, kde-format
+msgid "Use }} for a literal closing brace."
+msgstr "Burtiskai aizverošajai figūriekavai izmantojiet }}."

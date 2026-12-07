@@ -15,7 +15,7 @@
 namespace GhosttyQt
 {
 enum CellFlag : quint16 {
-    Bold = 1,
+    BoldFont = 1,
     Italic = 2,
     Underline = 4,
     Strike = 8,

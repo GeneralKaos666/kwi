@@ -17,6 +17,7 @@
 #include <climits>
 #include <cstring>
 #include <sys/ioctl.h>
+#include <termios.h>
 #include <utility>
 
 namespace
@@ -92,6 +93,15 @@ bool PtyProcess::initialize(std::unique_ptr<ProcessController> controller, int m
 
         return false;
     }
+
+#ifdef IUTF8
+    if (masterFd < 0) {
+        if (termios attributes{}; device()->tcGetAttr(&attributes)) {
+            attributes.c_iflag |= IUTF8;
+            device()->tcSetAttr(&attributes);
+        }
+    }
+#endif
 
     connect(device(), &QIODevice::readyRead, this, &PtyProcess::readOutput);
     connect(device(), &QIODevice::bytesWritten, this, &PtyProcess::flushInput);

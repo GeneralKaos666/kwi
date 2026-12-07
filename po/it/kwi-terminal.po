@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-20 19:12+0000\n"
-"PO-Revision-Date: 2026-11-16 04:12+0100\n"
+"POT-Creation-Date: 2026-12-04 15:09+0000\n"
+"PO-Revision-Date: 2026-11-21 08:29+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -17,25 +17,25 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Lokalize 26.08.3\n"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:82
+#: libs/kwi-terminal/src/declarative/Terminal.qml:88
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal: %1"
 msgstr "Terminale: %1"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:82
+#: libs/kwi-terminal/src/declarative/Terminal.qml:88
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal"
 msgstr "Terminale"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:83
+#: libs/kwi-terminal/src/declarative/Terminal.qml:89
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal output and command input."
 msgstr "Output del terminale e input dei comandi."
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:132
+#: libs/kwi-terminal/src/declarative/Terminal.qml:137
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal bell"
@@ -110,12 +110,12 @@ msgstr "Impossibile trovare l'eseguibile : %1"
 msgid "Could not run the terminal command: %1"
 msgstr "Impossibile eseguire il comando del terminale: %1"
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:67
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:68
 #, kde-format
 msgid "A terminal process is already running."
 msgstr "Un processo nel terminale è già in esecuzione."
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:159
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:169
 #, kde-format
 msgid ""
 "The terminal input queue is full. Wait for the running program before "
@@ -124,12 +124,12 @@ msgstr ""
 "La coda di input del terminale è piena. Attendi il completamento del "
 "programma in esecuzione prima di incollare altro testo."
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:190
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:200
 #, kde-format
 msgid "Could not write to the terminal: %1"
 msgstr "Impossibile scrivere sul terminale: %1"
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:271
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:281
 #, kde-format
 msgid "Could not resize the terminal: %1"
 msgstr "Impossibile ridimensionare il terminale: %1"
@@ -170,14 +170,14 @@ msgstr "Terminale"
 #: libs/kwi-terminal/src/Session.cpp:388
 #, kde-format
 msgid "Program '%1' crashed."
-msgstr ""
+msgstr "Il programma «%1» si è arrestato in modo anomalo."
 
-#: libs/kwi-terminal/src/Session.cpp:676
+#: libs/kwi-terminal/src/Session.cpp:671
 #, kde-format
 msgid "Could not resize the terminal."
 msgstr "Impossibile ridimensionare il terminale."
 
-#: libs/kwi-terminal/src/Session.cpp:699
+#: libs/kwi-terminal/src/Session.cpp:694
 #, kde-format
 msgid "The terminal could not process output."
 msgstr "Il terminale non è riuscito a elaborare l'output."

@@ -1,0 +1,2471 @@
+# Copyright (C) 2026 This file is copyright:
+# This file is distributed under the same license as the kwi package.
+#
+# SPDX-FileCopyrightText: 2026 Yaron Shahrabani <sh.yaron@gmail.com>
+msgid ""
+msgstr ""
+"Project-Id-Version: kwi\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-12-07 01:15+0000\n"
+"PO-Revision-Date: 2026-11-27 13:12+0200\n"
+"Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
+"Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && "
+"n % 10 == 0) ? 2 : 3));\n"
+"X-Generator: Lokalize 26.08.3\n"
+
+#: schemas.cpp:1
+#, kde-format
+msgid "Black on Light Yellow"
+msgstr "שחור על גבי צהוב בהיר"
+
+#: schemas.cpp:2
+#, kde-format
+msgid "Black on Random Light"
+msgstr "שחור על גבי צבע בהיר אקראי"
+
+#: schemas.cpp:3
+#, kde-format
+msgid "Black on White"
+msgstr "שחור על גבי לבן"
+
+#: schemas.cpp:4
+#, kde-format
+msgid "Blue on Black"
+msgstr "כחול על גבי שחור"
+
+#: schemas.cpp:5
+#, kde-format
+msgid "Breeze"
+msgstr "בריזה"
+
+#: schemas.cpp:6
+#, kde-format
+msgid "Campbell"
+msgstr "קמפבל"
+
+#: schemas.cpp:7
+#, kde-format
+msgid "Dark Pastels"
+msgstr "פסטלים כהים"
+
+#: schemas.cpp:8
+#, kde-format
+msgid "Green on Black"
+msgstr "ירוק על גבי שחור"
+
+#: schemas.cpp:9
+#, kde-format
+msgid "Linux Colors"
+msgstr "צבעי לינוקס"
+
+#: schemas.cpp:10
+#, kde-format
+msgid "Red on Black"
+msgstr "אדום על גבי שחור"
+
+#: schemas.cpp:11
+#, kde-format
+msgid "Solarized"
+msgstr "זורח"
+
+#: schemas.cpp:12
+#, kde-format
+msgid "Solarized Light"
+msgstr "זורח בהיר"
+
+#: schemas.cpp:13
+#, kde-format
+msgid "White on Black"
+msgstr "לבן על גבי שחור"
+
+#: src/declarative/ActionDefinitions.qml:10
+#, kde-format
+msgctxt "@title:group"
+msgid "Application"
+msgstr "יישום"
+
+#: src/declarative/ActionDefinitions.qml:13
+#, kde-format
+msgctxt "@action"
+msgid "Application Menu"
+msgstr "תפריט היישום"
+
+#: src/declarative/ActionDefinitions.qml:14
+#, kde-format
+msgctxt "@action"
+msgid "Quit"
+msgstr "יציאה"
+
+#: src/declarative/ActionDefinitions.qml:19
+#, kde-format
+msgctxt "@title:group"
+msgid "Windows and Tabs"
+msgstr "חלונות ולשוניות"
+
+#: src/declarative/ActionDefinitions.qml:21
+#, kde-format
+msgctxt "@action"
+msgid "New Window"
+msgstr "חלון חדש"
+
+#: src/declarative/ActionDefinitions.qml:22
+#, kde-format
+msgctxt "@action"
+msgid "Hide Tab Bar for Single Tabs"
+msgstr "הסתרת סרגל הלשוניות כשיש רק לשונית אחת"
+
+#: src/declarative/ActionDefinitions.qml:23
+#, kde-format
+msgctxt "@action"
+msgid "Full Screen"
+msgstr "מסך מלא"
+
+#: src/declarative/ActionDefinitions.qml:24
+#, kde-format
+msgctxt "@action"
+msgid "New Tab"
+msgstr "לשונית חדשה"
+
+#: src/declarative/ActionDefinitions.qml:25
+#, kde-format
+msgctxt "@action"
+msgid "Close Tab"
+msgstr "סגירת לשונית"
+
+#: src/declarative/ActionDefinitions.qml:26
+#, kde-format
+msgctxt "@action"
+msgid "Rename Tab…"
+msgstr "שינוי שם לשונית…"
+
+#: src/declarative/ActionDefinitions.qml:27
+#, kde-format
+msgctxt "@action"
+msgid "Next Tab"
+msgstr "הלשונית הבאה"
+
+#: src/declarative/ActionDefinitions.qml:28
+#, kde-format
+msgctxt "@action"
+msgid "Previous Tab"
+msgstr "הלשונית הקודמת"
+
+#: src/declarative/ActionDefinitions.qml:29
+#, kde-format
+msgctxt "@action"
+msgid "Last Used Tabs"
+msgstr "הלשוניות האחרונות שהיו בשימוש"
+
+#: src/declarative/ActionDefinitions.qml:30
+#, kde-format
+msgctxt "@action"
+msgid "Last Used Tabs (Reverse)"
+msgstr "הלשוניות האחרונות שהיו בשימוש (אחורה)"
+
+#: src/declarative/ActionDefinitions.qml:31 src/kpart/Part.cpp:1021
+#, kde-format
+msgctxt "@action"
+msgid "Move Tab Left"
+msgstr "העברת לשונית שמאלה"
+
+#: src/declarative/ActionDefinitions.qml:32 src/kpart/Part.cpp:1026
+#, kde-format
+msgctxt "@action"
+msgid "Move Tab Right"
+msgstr "העברת לשונית ימינה"
+
+#: src/declarative/ActionDefinitions.qml:33
+#, kde-format
+msgctxt "@action"
+msgid "Detach Tab"
+msgstr "ניתוק לשונית"
+
+#: src/declarative/ActionDefinitions.qml:34
+#, kde-format
+msgctxt "@action"
+msgid "Search Tabs…"
+msgstr "חיפוש לשוניות…"
+
+#: src/declarative/ActionDefinitions.qml:35
+#: src/declarative/ActionDefinitions.qml:36
+#: src/declarative/ActionDefinitions.qml:37
+#: src/declarative/ActionDefinitions.qml:38
+#: src/declarative/ActionDefinitions.qml:39
+#: src/declarative/ActionDefinitions.qml:40
+#: src/declarative/ActionDefinitions.qml:41
+#: src/declarative/ActionDefinitions.qml:42
+#: src/declarative/ActionDefinitions.qml:43
+#, kde-format
+msgctxt "@action"
+msgid "Switch to Tab %1"
+msgstr "מעבר ללשונית %1"
+
+#: src/declarative/ActionDefinitions.qml:48
+#, kde-format
+msgctxt "@title:group"
+msgid "Terminal"
+msgstr "מסוף"
+
+#: src/declarative/ActionDefinitions.qml:50
+#, kde-format
+msgctxt "@action"
+msgid "Copy"
+msgstr "העתקה"
+
+#: src/declarative/ActionDefinitions.qml:51
+#, kde-format
+msgctxt "@action"
+msgid "Paste"
+msgstr "הדבקה"
+
+#: src/declarative/ActionDefinitions.qml:52
+#, kde-format
+msgctxt "@action"
+msgid "Paste Selection"
+msgstr "הדבקת בחירה"
+
+#: src/declarative/ActionDefinitions.qml:53
+#, kde-format
+msgctxt "@action"
+msgid "Select All"
+msgstr "בחירה בהכול"
+
+#: src/declarative/ActionDefinitions.qml:54
+#, kde-format
+msgctxt "@action"
+msgid "Keyboard Selection Mode"
+msgstr "מצב בחירת מקלדת"
+
+#: src/declarative/ActionDefinitions.qml:55 src/kpart/Part.cpp:832
+#, kde-format
+msgctxt "@action"
+msgid "Save Output As…"
+msgstr "שמירת הפלט בתור…"
+
+#: src/declarative/ActionDefinitions.qml:56
+#, kde-format
+msgctxt "@action"
+msgid "Clear Scrollback"
+msgstr "פינוי היסטוריית גלילה"
+
+#: src/declarative/ActionDefinitions.qml:57 src/kpart/Part.cpp:841
+#, kde-format
+msgctxt "@action"
+msgid "Reset Terminal"
+msgstr "איפוס מסוף"
+
+#: src/declarative/ActionDefinitions.qml:58
+#, kde-format
+msgctxt "@action"
+msgid "Find…"
+msgstr "איתור…"
+
+#: src/declarative/ActionDefinitions.qml:63
+#, kde-format
+msgctxt "@action"
+msgid "Reset Zoom"
+msgstr "איפוס רמת תקריב"
+
+#: src/declarative/ActionDefinitions.qml:64 src/kpart/Part.cpp:784
+#, kde-format
+msgctxt "@action"
+msgid "Scroll Up One Line"
+msgstr "גלילה של שורה אחת למעלה"
+
+#: src/declarative/ActionDefinitions.qml:65 src/kpart/Part.cpp:790
+#, kde-format
+msgctxt "@action"
+msgid "Scroll Down One Line"
+msgstr "גלילה של שורה אחת למטה"
+
+#: src/declarative/ActionDefinitions.qml:66 src/kpart/Part.cpp:796
+#, kde-format
+msgctxt "@action"
+msgid "Scroll Up One Page"
+msgstr "גלילה של עמוד אחד למעלה"
+
+#: src/declarative/ActionDefinitions.qml:67 src/kpart/Part.cpp:802
+#, kde-format
+msgctxt "@action"
+msgid "Scroll Down One Page"
+msgstr "גלילה של עמוד אחד למטה"
+
+#: src/declarative/ActionDefinitions.qml:68
+#, kde-format
+msgctxt "@action"
+msgid "Previous Prompt"
+msgstr "הבקשה הקודמת"
+
+#: src/declarative/ActionDefinitions.qml:69
+#, kde-format
+msgctxt "@action"
+msgid "Next Prompt"
+msgstr "הבקשה הבאה"
+
+#: src/declarative/ActionDefinitions.qml:70 src/kpart/Part.cpp:756
+#, kde-format
+msgctxt "@action"
+msgid "Copy Last Command Output"
+msgstr "העתקת פלט הפקודה האחרונה"
+
+#: src/declarative/ActionDefinitions.qml:71 src/kpart/Part.cpp:865
+#, kde-format
+msgctxt "@action"
+msgid "Open Current Directory"
+msgstr "פתיחת התיקייה הנוכחית"
+
+#: src/declarative/ActionDefinitions.qml:72
+#, kde-format
+msgctxt "@action"
+msgid "Open Link…"
+msgstr "פתיחת קישור…"
+
+#: src/declarative/ActionDefinitions.qml:73 src/kpart/Part.cpp:869
+#, kde-format
+msgctxt "@action"
+msgid "Read-Only Terminal"
+msgstr "מסוף לקריאה בלבד"
+
+#: src/declarative/ActionDefinitions.qml:74
+#, kde-format
+msgctxt "@action"
+msgid "Monitor for Activity"
+msgstr "מעקב אחר פעילות"
+
+#: src/declarative/ActionDefinitions.qml:75
+#, kde-format
+msgctxt "@action"
+msgid "Monitor for Silence"
+msgstr "מעקב אחר חוסר פעילות"
+
+#: src/declarative/components/WebShortcutMenu.qml:44
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Configure Web Shortcuts…"
+msgstr "הגדרת קיצורי אינטרנט…"
+
+#: src/declarative/Main.qml:66
+#, kde-format
+msgctxt "@info"
+msgid "The terminal preset is no longer available."
+msgstr "ערכת המסוף לא זמינה יותר."
+
+#: src/declarative/Main.qml:73 src/declarative/Main.qml:790
+#, kde-format
+msgctxt "@title:menu"
+msgid "New Tab with Preset"
+msgstr "לשונית חדשה עם ערכה"
+
+#: src/declarative/Main.qml:96 src/declarative/Main.qml:812
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Manage Presets…"
+msgstr "ניהול ערכות…"
+
+#: src/declarative/Main.qml:552 src/kpart/Part.cpp:758
+#, kde-format
+msgctxt "@info"
+msgid "No command output is marked by the shell in retained history."
+msgstr "אין פלט פקודות שסומן על ידי המעטפת בהיסטוריה שנשמרה."
+
+#: src/declarative/Main.qml:782
+#, kde-format
+msgctxt "@title:menu"
+msgid "File"
+msgstr "קובץ"
+
+#: src/declarative/Main.qml:826 src/declarative/Main.qml:1186
+#, kde-format
+msgctxt "@title:menu"
+msgid "Edit"
+msgstr "עריכה"
+
+#: src/declarative/Main.qml:831 src/declarative/Main.qml:1276
+#, kde-format
+msgctxt "@title:menu"
+msgid "View"
+msgstr "תצוגה"
+
+#: src/declarative/Main.qml:834 src/declarative/Main.qml:1144
+#, kde-format
+msgctxt "@title:menu"
+msgid "Tabs"
+msgstr "לשוניות"
+
+#: src/declarative/Main.qml:839 src/declarative/Main.qml:1228
+#, kde-format
+msgctxt "@title:menu"
+msgid "Output"
+msgstr "פלט"
+
+#: src/declarative/Main.qml:852
+#, kde-format
+msgctxt "@title:menu"
+msgid "Settings"
+msgstr "הגדרות"
+
+#: src/declarative/Main.qml:859
+#, kde-format
+msgctxt "@title:menu"
+msgid "Help"
+msgstr "עזרה"
+
+#: src/declarative/Main.qml:902 src/ui/SettingsDialog.cpp:61
+#, kde-format
+msgctxt "@title"
+msgid "Appearance"
+msgstr "מראה"
+
+#: src/declarative/Main.qml:910 src/ui/SettingsDialog.cpp:67
+#, kde-format
+msgctxt "@title"
+msgid "Behavior"
+msgstr "התנהגות"
+
+#: src/declarative/Main.qml:918 src/declarative/Main.qml:970
+#: src/ui/SettingsDialog.cpp:70
+#, kde-format
+msgctxt "@title"
+msgid "Terminal"
+msgstr "מסוף"
+
+#: src/declarative/Main.qml:926 src/ui/SettingsDialog.cpp:72
+#, kde-format
+msgctxt "@title"
+msgid "Presets"
+msgstr "ערכות"
+
+#: src/declarative/Main.qml:934
+#, kde-format
+msgctxt "@title"
+msgid "Keyboard"
+msgstr "מקלדת"
+
+#: src/declarative/Main.qml:1050
+#, kde-format
+msgctxt "@action:button"
+msgid "New Tab with Preset"
+msgstr "לשונית חדשה עם ערכה"
+
+#: src/declarative/Main.qml:1112
+#, kde-format
+msgctxt "@action:button"
+msgid "Application Menu"
+msgstr "תפריט היישום"
+
+#: src/declarative/Main.qml:1360
+#, kde-format
+msgctxt "@info"
+msgid "Process exited with status %1."
+msgstr "התהליך הסתיים במצב %1."
+
+#: src/declarative/Main.qml:1360
+#, kde-format
+msgctxt "@info"
+msgid "Process finished."
+msgstr "התהליך הסתיים."
+
+#: src/declarative/Main.qml:1419 src/kpart/Part.cpp:1049
+#, kde-format
+msgctxt "@action"
+msgid "Open Link"
+msgstr "פתיחת קישור"
+
+#: src/declarative/Main.qml:1427 src/kpart/Part.cpp:1053
+#, kde-format
+msgctxt "@action"
+msgid "Copy Link"
+msgstr "העתקת קישור"
+
+#: src/declarative/Main.qml:1511
+#, kde-format
+msgctxt "@title:window"
+msgid "Quit Kwi?"
+msgstr "לצאת מ־Kwi?"
+
+#: src/declarative/Main.qml:1511
+#, kde-format
+msgctxt "@title:window"
+msgid "Close All Terminals?"
+msgstr "לסגור את כל המסופים?"
+
+#: src/declarative/Main.qml:1511
+#, kde-format
+msgctxt "@title:window"
+msgid "Close Terminal?"
+msgstr "לסגור את המסוף?"
+
+#: src/declarative/Main.qml:1519
+#, kde-format
+msgctxt "@action:button"
+msgid "Quit Kwi"
+msgstr "יציאה מ־Kwi"
+
+#: src/declarative/Main.qml:1519
+#, kde-format
+msgctxt "@action:button"
+msgid "Close All Terminals"
+msgstr "לסגור את כל המסופים"
+
+#: src/declarative/Main.qml:1519
+#, kde-format
+msgctxt "@action:button"
+msgid "Close Terminal"
+msgstr "לסגור מסוף"
+
+#: src/declarative/Main.qml:1527 src/declarative/Main.qml:1607
+#: src/kpart/Part.cpp:341 src/kpart/Part.cpp:1128
+#, kde-format
+msgctxt "@option:check"
+msgid "Do not ask again"
+msgstr "לא לשאול שוב"
+
+#: src/declarative/Main.qml:1540
+#, kde-format
+msgctxt "@info"
+msgid "Quitting will stop commands in all windows."
+msgstr "יציאה תצעור את כל הפקודות בכל החלונות."
+
+#: src/declarative/Main.qml:1540
+#, kde-format
+msgctxt "@info"
+msgid "Closing this window will stop its running commands."
+msgstr "סגירת החלון הזה תעצור את הפקודות שרצות בו."
+
+#: src/declarative/Main.qml:1540
+#, kde-format
+msgctxt "@info"
+msgid "Closing “%1” will stop its running command."
+msgstr "סגירת „%1” תעצור את הפקודה שרצה בו."
+
+#: src/declarative/Main.qml:1592
+#, kde-format
+msgctxt "@title:window"
+msgid "Paste Multiple Lines?"
+msgstr "להדביק כמה שורות?"
+
+#: src/declarative/Main.qml:1599
+#, kde-format
+msgctxt "@action:button"
+msgid "Paste"
+msgstr "הדבקה"
+
+#: src/declarative/Main.qml:1621
+#, kde-format
+msgctxt "@info"
+msgid "Pasting this text may run commands."
+msgstr "הדבקת הטקסט הזה עלולה להריץ פקודות."
+
+#: src/declarative/Main.qml:1638
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Paste preview"
+msgstr "הדבקת תצוגה מקדימה"
+
+#: src/declarative/Main.qml:1645
+#, kde-format
+msgctxt "@info"
+msgid "Showing the first character."
+msgid_plural "Showing the first %1 characters."
+msgstr[0] "התו הראשון מוצג."
+msgstr[1] "שני התווים הראשונים מוצגים."
+msgstr[2] "%1 התווים הראשונים מוצגים."
+msgstr[3] "%1 התווים הראשונים מוצגים."
+
+#: src/declarative/Main.qml:1751
+#, kde-format
+msgctxt "@title:window"
+msgid "Rename Tab"
+msgstr "שינוי שם לשונית"
+
+#: src/declarative/Main.qml:1756
+#, kde-format
+msgctxt "@action:button"
+msgid "Rename"
+msgstr "שינוי שם"
+
+#: src/declarative/Main.qml:1772
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Automatic title"
+msgstr "כותרת אוטומטית"
+
+#: src/declarative/Main.qml:1773
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Tab title"
+msgstr "כותרת לשונית"
+
+#: src/declarative/Main.qml:1780
+#, kde-format
+msgctxt "@info"
+msgid "Leave empty to use the automatic title."
+msgstr "יש להשאיר ריק כדי להשתמש בכותרת אוטומטית."
+
+#: src/declarative/Main.qml:1812
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Filter links…"
+msgstr "סינון קישורים…"
+
+#: src/declarative/Main.qml:1812
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Filter tabs…"
+msgstr "סינון לשוניות…"
+
+#: src/declarative/Main.qml:1813
+#, kde-format
+msgctxt "@info"
+msgid "No links in the visible terminal output."
+msgstr "אין קישורים בפלט המסוף הגלוי."
+
+#: src/declarative/Main.qml:1813
+#, kde-format
+msgctxt "@info"
+msgid "No matching links."
+msgstr "אין קישורים תואמים."
+
+#: src/declarative/Main.qml:1813
+#, kde-format
+msgctxt "@info"
+msgid "No matching tabs."
+msgstr "אין לשוניות תואמות."
+
+#: src/declarative/Main.qml:1822
+#, kde-format
+msgctxt "@action:button"
+msgid "Copy Link"
+msgstr "העתקת קישור"
+
+#: src/declarative/Main.qml:1871
+#, kde-format
+msgctxt "@title:window"
+msgid "Save Terminal Output"
+msgstr "שמירת פלט מסוף"
+
+#: src/declarative/Main.qml:1874
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Text files (*.txt)"
+msgstr "קובצי טקסט (‎*.txt)"
+
+#: src/declarative/Main.qml:1874
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "All files (*)"
+msgstr "כל הקבצים (*)"
+
+#: src/declarative/settings/AppearanceSettings.qml:24
+#, kde-format
+msgctxt "@title:window"
+msgid "Appearance"
+msgstr "מראה"
+
+#: src/declarative/settings/AppearanceSettings.qml:45
+#, kde-format
+msgctxt "@title:group"
+msgid "Text"
+msgstr "טקסט"
+
+#: src/declarative/settings/AppearanceSettings.qml:51
+#, kde-format
+msgctxt "@option:check"
+msgid "Use system fixed-width font"
+msgstr "להשתמש בגופן ברוחב קבוע של המערכת"
+
+#: src/declarative/settings/AppearanceSettings.qml:63
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Font:"
+msgstr "גופן:"
+
+#: src/declarative/settings/AppearanceSettings.qml:81
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Bold text:"
+msgstr ""
+
+#: src/declarative/settings/AppearanceSettings.qml:86
+#, kde-format
+msgctxt "@item:inlistbox bold text style"
+msgid "Bold font"
+msgstr ""
+
+#: src/declarative/settings/AppearanceSettings.qml:87
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Yellow"
+msgctxt "@item:inlistbox bold text style"
+msgid "Bright colors"
+msgstr "צהוב בוהק"
+
+#: src/declarative/settings/AppearanceSettings.qml:88
+#, kde-format
+msgctxt "@item:inlistbox bold text style"
+msgid "Bold font and bright colors"
+msgstr ""
+
+#: src/declarative/settings/AppearanceSettings.qml:99
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Size (pt):"
+msgstr "גודל (נק׳):"
+
+#: src/declarative/settings/AppearanceSettings.qml:136
+#, kde-format
+msgctxt "@info font preview. Include letters, digits and shell punctuation."
+msgid "Aa Bb 0123456789 — ~/Documents $"
+msgstr "Aa Bb א ב 0123456789 — ~/מסמכים $"
+
+#: src/declarative/settings/AppearanceSettings.qml:141
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Terminal font preview"
+msgstr "תצוגה מקדימה של גופן מסוף"
+
+#: src/declarative/settings/AppearanceSettings.qml:147
+#, kde-format
+msgctxt "@title:group"
+msgid "Colors"
+msgstr "צבעים"
+
+#: src/declarative/settings/AppearanceSettings.qml:150
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Window:"
+msgstr "חלון:"
+
+#: src/declarative/settings/AppearanceSettings.qml:166
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Terminal:"
+msgstr "מסוף:"
+
+#: src/declarative/settings/AppearanceSettings.qml:193
+#, kde-format
+msgctxt "@action:button"
+msgid "Edit Color Scheme…"
+msgstr "עריכת ערכת צבעים…"
+
+#: src/declarative/settings/AppearanceSettings.qml:208
+#, kde-format
+msgctxt "@action:button"
+msgid "More Color Scheme Actions"
+msgstr "פעולות נוספות על ערכת צבעים"
+
+#: src/declarative/settings/AppearanceSettings.qml:225
+#: src/declarative/settings/PresetsSettings.qml:202
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Duplicate…"
+msgstr "שכפול…"
+
+#: src/declarative/settings/AppearanceSettings.qml:232
+#: src/declarative/settings/PresetsSettings.qml:209
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Import…"
+msgstr "ייבוא…"
+
+#: src/declarative/settings/AppearanceSettings.qml:241
+#: src/declarative/settings/PresetsSettings.qml:218
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Remove"
+msgstr "הסרה"
+
+#: src/declarative/settings/AppearanceSettings.qml:253
+#, kde-format
+msgctxt "@label:slider"
+msgid "Background opacity:"
+msgstr "אטימות רקע:"
+
+#: src/declarative/settings/AppearanceSettings.qml:280
+#: src/declarative/settings/AppearanceSettings.qml:288
+#, kde-format
+msgctxt "@label"
+msgid "%1%"
+msgstr "%1%"
+
+#: src/declarative/settings/AppearanceSettings.qml:296
+#, kde-format
+msgctxt "@option:check"
+msgid "Blur"
+msgstr "טשטוש"
+
+#: src/declarative/settings/AppearanceSettings.qml:310
+#, fuzzy, kde-format
+#| msgctxt "@title:group"
+#| msgid "Scrollback"
+msgctxt "@title:group"
+msgid "Scrollbar"
+msgstr "היסטוריה נגללת"
+
+#: src/declarative/settings/AppearanceSettings.qml:316
+#, fuzzy, kde-format
+#| msgctxt "@title:group"
+#| msgid "Scrollback"
+msgctxt "@option:check"
+msgid "Show scrollbar"
+msgstr "היסטוריה נגללת"
+
+#: src/declarative/settings/AppearanceSettings.qml:329
+#, kde-format
+msgctxt "@title:group"
+msgid "Tab Bar"
+msgstr "סרגל לשוניות"
+
+#: src/declarative/settings/AppearanceSettings.qml:332
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Position:"
+msgstr "מקום:"
+
+#: src/declarative/settings/AppearanceSettings.qml:337
+#, kde-format
+msgctxt "@item:inlistbox tab bar position"
+msgid "Top"
+msgstr "למעלה"
+
+#: src/declarative/settings/AppearanceSettings.qml:337
+#, kde-format
+msgctxt "@item:inlistbox tab bar position"
+msgid "Bottom"
+msgstr "למטה"
+
+#: src/declarative/settings/AppearanceSettings.qml:351
+#, kde-format
+msgctxt "@option:check"
+msgid "Hide for single tabs"
+msgstr "להסתיר אם יש רק לשונית אחת"
+
+#: src/declarative/settings/AppearanceSettings.qml:371
+#, kde-format
+msgctxt "@info"
+msgid ""
+"A hidden tab bar can be brought back with %1, or you can access application "
+"settings from the context menu."
+msgstr ""
+"ניתן להחזיר סרגל לשוניות שהוסתר עם %1, או שאפשר לגשת להגדרות היישום דרך "
+"תפריט ההקשר."
+
+#: src/declarative/settings/AppearanceSettings.qml:371
+#, kde-format
+msgctxt "@info"
+msgid "You can access application settings from the context menu."
+msgstr "אפשר לגשת להגדרות היישום דרך תפריט ההקשר."
+
+#: src/declarative/settings/AppearanceSettings.qml:379
+#, kde-format
+msgctxt "@option:check"
+msgid "Show status icons"
+msgstr "הצגת סמלי מצב"
+
+#: src/declarative/settings/AppearanceSettings.qml:414
+#, kde-format
+msgctxt "@title:window"
+msgid "Import Color Scheme"
+msgstr "ייבוא ערכת צבעים"
+
+#: src/declarative/settings/AppearanceSettings.qml:415
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Konsole Color Schemes (*.colorscheme)"
+msgstr "ערכות צבעים של Konsole ‏(‎*.colorscheme)"
+
+#: src/declarative/settings/BehaviorSettings.qml:18
+#, kde-format
+msgctxt "@title:window"
+msgid "Behavior"
+msgstr "התנהגות"
+
+#: src/declarative/settings/BehaviorSettings.qml:29
+#, kde-format
+msgctxt "@title:group"
+msgid "Windows"
+msgstr "חלונות"
+
+#: src/declarative/settings/BehaviorSettings.qml:33
+#, kde-format
+msgctxt "@label:listbox"
+msgid "When opened by other applications:"
+msgstr "כשנפתח על ידי יישומים אחרים:"
+
+#: src/declarative/settings/BehaviorSettings.qml:40
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Open a new window"
+msgstr "לפתוח חלון חדש"
+
+#: src/declarative/settings/BehaviorSettings.qml:40
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Open a new tab"
+msgstr "לפתוח לשונית חדשה"
+
+#: src/declarative/settings/BehaviorSettings.qml:54
+#, kde-format
+msgctxt "@option:check"
+msgid "Use custom size for new windows"
+msgstr "להשתמש בגודל מותאם אישית לחלונות חדשים"
+
+#: src/declarative/settings/BehaviorSettings.qml:66
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Columns:"
+msgstr "עמודות:"
+
+#: src/declarative/settings/BehaviorSettings.qml:84
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Rows:"
+msgstr "שורות:"
+
+#: src/declarative/settings/BehaviorSettings.qml:103
+#, kde-format
+msgctxt "@title:group"
+msgid "Confirmations"
+msgstr "אישורים"
+
+#: src/declarative/settings/BehaviorSettings.qml:109
+#, kde-format
+msgctxt "@option:check"
+msgid "Confirm quit when a command is running"
+msgstr "לאשר יציאה כשפקודה עדיין רצה"
+
+#: src/declarative/settings/BehaviorSettings.qml:124
+#, kde-format
+msgctxt "@option:check"
+msgid "Confirm pasting multiple lines"
+msgstr "אישור הדבקת שורות במרוכז"
+
+#: src/declarative/settings/BehaviorSettings.qml:137
+#, kde-format
+msgctxt "@title:group"
+msgid "Clipboard"
+msgstr "לוח גזירים"
+
+#: src/declarative/settings/BehaviorSettings.qml:140
+#, kde-format
+msgctxt "@info"
+msgid "Middle-click paste also works with this option off."
+msgstr "הדבקה בלחיצה אמצעית עובדת גם כשהאפשרות הזאת כבויה."
+
+#: src/declarative/settings/BehaviorSettings.qml:145
+#, kde-format
+msgctxt "@option:check"
+msgid "Copy mouse-selected text to clipboard"
+msgstr "להעתיק את הטקסט שנבחר עם העכבר ללוח הגזירים"
+
+#: src/declarative/settings/BehaviorSettings.qml:158
+#, kde-format
+msgctxt "@title:group"
+msgid "Links"
+msgstr "קישורים"
+
+#: src/declarative/settings/BehaviorSettings.qml:164
+#, kde-format
+msgctxt "@option:check"
+msgid "Require Ctrl when clicking links"
+msgstr "לדרוש החזקה של Ctrl בלחיצה על קישורים"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Black"
+msgstr "שחור"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Red"
+msgstr "אדום"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Green"
+msgstr "ירוק"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Yellow"
+msgstr "צהוב"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Blue"
+msgstr "כחול"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Magenta"
+msgstr "ארגמן"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "Cyan"
+msgstr "ציאן"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:29
+#, kde-format
+msgctxt "@label:color"
+msgid "White"
+msgstr "לבן"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Black"
+msgstr "שחור בוהק"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Red"
+msgstr "אדום בוהק"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Green"
+msgstr "ירוק בוהק"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Yellow"
+msgstr "צהוב בוהק"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Blue"
+msgstr "כחול בוהק"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Magenta"
+msgstr "ארגמן בוהק"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright Cyan"
+msgstr "ציאן בוהק"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:30
+#, kde-format
+msgctxt "@label:color"
+msgid "Bright White"
+msgstr "לבן בוהק"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Black"
+msgctxt "@label:color"
+msgid "Faint Black"
+msgstr "שחור בוהק"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Red"
+msgctxt "@label:color"
+msgid "Faint Red"
+msgstr "אדום בוהק"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Green"
+msgctxt "@label:color"
+msgid "Faint Green"
+msgstr "ירוק בוהק"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Yellow"
+msgctxt "@label:color"
+msgid "Faint Yellow"
+msgstr "צהוב בוהק"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Blue"
+msgctxt "@label:color"
+msgid "Faint Blue"
+msgstr "כחול בוהק"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Magenta"
+msgctxt "@label:color"
+msgid "Faint Magenta"
+msgstr "ארגמן בוהק"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright Cyan"
+msgctxt "@label:color"
+msgid "Faint Cyan"
+msgstr "ציאן בוהק"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:31
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Bright White"
+msgctxt "@label:color"
+msgid "Faint White"
+msgstr "לבן בוהק"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:42
+#, fuzzy, kde-format
+#| msgctxt "@info:accessibility"
+#| msgid "Current color: %1. Opens a color chooser."
+msgctxt "@info:accessibility"
+msgid "Uses the normal color, %1. Opens a color chooser."
+msgstr "צבע נוכחי: %1. פתיחת בורר צבעים."
+
+#: src/declarative/settings/ColorSchemeEditor.qml:43
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Current color: %1. Opens a color chooser."
+msgstr "צבע נוכחי: %1. פתיחת בורר צבעים."
+
+#: src/declarative/settings/ColorSchemeEditor.qml:89
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Uses the normal color"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:98
+#, kde-format
+msgctxt "@action:button %1 is a color name"
+msgid "Use normal color for %1"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:117
+#, kde-format
+msgctxt "@label:color"
+msgid "%1:"
+msgstr "%1:"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:221
+#: src/declarative/settings/PresetsSettings.qml:101
+#: src/declarative/settings/PresetsSettings.qml:440
+#, kde-format
+msgctxt "@action:button"
+msgid "Save"
+msgstr "שמירה"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:229
+#, kde-format
+msgctxt "@title:window"
+msgid "Duplicate Color Scheme"
+msgstr "שכפול ערכת צבעים"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:229
+#, kde-format
+msgctxt "@title:window"
+msgid "Edit Color Scheme"
+msgstr "עריכת ערכת צבעים"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:257
+#, kde-format
+msgctxt "@title:group"
+msgid "Preview"
+msgstr "תצוגה מקדימה"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:268
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Color scheme preview"
+msgstr "תצוגת ערכת צבע מקדימה"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:279
+#, kde-format
+msgctxt "@info color scheme preview. Keep the shell command syntax intact."
+msgid "user@host:~/Documents $ echo \"Hello, world\""
+msgstr "user@host:~/מסמכים $ echo \"שלום, עולם\""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:297
+#, kde-format
+msgctxt "@info short color sample"
+msgid "Aa"
+msgstr "Aaא"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:322
+#: src/declarative/settings/PresetsSettings.qml:230
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Name:"
+msgstr "שם:"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:332
+#, kde-format
+msgctxt "@label:color"
+msgid "Text:"
+msgstr "טקסט:"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:335
+#, kde-format
+msgctxt "@title:window"
+msgid "Text Color"
+msgstr "צבע כתב"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:336
+#, kde-format
+msgctxt "@label:color"
+msgid "Text"
+msgstr "טקסט"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:342
+#, kde-format
+msgctxt "@label:color"
+msgid "Faint text:"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:344
+#, kde-format
+msgctxt "@label:color"
+msgid "Faint Text"
+msgstr ""
+
+#: src/declarative/settings/ColorSchemeEditor.qml:350
+#, kde-format
+msgctxt "@label:color"
+msgid "Background:"
+msgstr "רקע:"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:353
+#, kde-format
+msgctxt "@title:window"
+msgid "Background Color"
+msgstr "צבע רקע"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:354
+#, kde-format
+msgctxt "@label:color"
+msgid "Background"
+msgstr "רקע"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:360
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Background:"
+msgctxt "@label:color"
+msgid "Faint background:"
+msgstr "רקע:"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:362
+#, fuzzy, kde-format
+#| msgctxt "@label:color"
+#| msgid "Background"
+msgctxt "@label:color"
+msgid "Faint Background"
+msgstr "רקע"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:367
+#, kde-format
+msgctxt "@title:group"
+msgid "Terminal Colors"
+msgstr "צבעי מסוף"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:381
+#, kde-format
+msgctxt "@label:column"
+msgid "Normal"
+msgstr "רגיל"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:389
+#, kde-format
+msgctxt "@label:column"
+msgid "Bright"
+msgstr "בוהק"
+
+#: src/declarative/settings/ColorSchemeEditor.qml:397
+#, kde-format
+msgctxt "@label:column"
+msgid "Faint"
+msgstr ""
+
+#: src/declarative/settings/PresetsSettings.qml:23
+#, kde-format
+msgctxt "@title:window"
+msgid "Presets"
+msgstr "ערכות"
+
+#: src/declarative/settings/PresetsSettings.qml:111
+#, kde-format
+msgctxt "@action:button"
+msgid "Reset"
+msgstr "איפוס"
+
+#: src/declarative/settings/PresetsSettings.qml:123
+#, kde-format
+msgctxt "@title:group"
+msgid "New Sessions"
+msgstr "הפעלות חדשות"
+
+#: src/declarative/settings/PresetsSettings.qml:126
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Default preset:"
+msgstr "ערכת ברירת מחדל:"
+
+#: src/declarative/settings/PresetsSettings.qml:143
+#, kde-format
+msgctxt "@title:group"
+msgid "Manage Presets"
+msgstr "ניהול ערכות"
+
+#: src/declarative/settings/PresetsSettings.qml:146
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Preset:"
+msgstr "ערכה:"
+
+#: src/declarative/settings/PresetsSettings.qml:171
+#, kde-format
+msgctxt "@action:button"
+msgid "Edit Preset"
+msgstr "עריכת ערכה"
+
+#: src/declarative/settings/PresetsSettings.qml:185
+#, kde-format
+msgctxt "@action:button"
+msgid "More Preset Actions"
+msgstr "פעולות ערכה נוספות"
+
+#: src/declarative/settings/PresetsSettings.qml:245
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Command:"
+msgstr "פקודה:"
+
+#: src/declarative/settings/PresetsSettings.qml:251
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "System shell"
+msgstr "מעטפת מערכת"
+
+#: src/declarative/settings/PresetsSettings.qml:258
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Starting folder:"
+msgstr "תיקיית התחלה:"
+
+#: src/declarative/settings/PresetsSettings.qml:263
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Current folder"
+msgstr "התיקייה הנוכחית"
+
+#: src/declarative/settings/PresetsSettings.qml:263
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Home folder"
+msgstr "תיקיית הבית"
+
+#: src/declarative/settings/PresetsSettings.qml:263
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Custom folder"
+msgstr "תיקייה מותאמת אישית"
+
+#: src/declarative/settings/PresetsSettings.qml:271
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Folder:"
+msgstr "תיקייה:"
+
+#: src/declarative/settings/PresetsSettings.qml:289
+#, kde-format
+msgctxt "@action:button"
+msgid "Choose…"
+msgstr "בחירה…"
+
+#: src/declarative/settings/PresetsSettings.qml:291
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Choose starting folder"
+msgstr "בחירת תיקיית ההתחלה"
+
+#: src/declarative/settings/PresetsSettings.qml:301
+#, kde-format
+msgctxt "@label"
+msgid "Environment:"
+msgstr "סביבה:"
+
+#: src/declarative/settings/PresetsSettings.qml:307
+#, kde-format
+msgctxt "@info"
+msgid "No additional variables."
+msgstr "אין משתנים נוספים."
+
+#: src/declarative/settings/PresetsSettings.qml:344
+#, kde-format
+msgctxt "@item environment variable value"
+msgid "(empty)"
+msgstr "(ריק)"
+
+#: src/declarative/settings/PresetsSettings.qml:353
+#, kde-format
+msgctxt "@action:button"
+msgid "Edit %1"
+msgstr "עריכת %1"
+
+#: src/declarative/settings/PresetsSettings.qml:365
+#, kde-format
+msgctxt "@action:button"
+msgid "Remove %1"
+msgstr "הסרת %1"
+
+#: src/declarative/settings/PresetsSettings.qml:385
+#, kde-format
+msgctxt "@action:button"
+msgid "Add Variable…"
+msgstr "הוספת משתנה…"
+
+#: src/declarative/settings/PresetsSettings.qml:400
+#, kde-format
+msgctxt "@title:window"
+msgid "Unsaved Preset Changes"
+msgstr "שינויים שלא נשמרו בערכה"
+
+#: src/declarative/settings/PresetsSettings.qml:401
+#, kde-format
+msgctxt "@info"
+msgid "Save changes before continuing?"
+msgstr "לשמור את השינויים לפני שממשיכים?"
+
+#: src/declarative/settings/PresetsSettings.qml:430
+#, kde-format
+msgctxt "@title:window"
+msgid "Add Environment Variable"
+msgstr "הוספת משתנה סביבה"
+
+#: src/declarative/settings/PresetsSettings.qml:430
+#, kde-format
+msgctxt "@title:window"
+msgid "Edit Environment Variable"
+msgstr "עריכת משתנה סביבה"
+
+#: src/declarative/settings/PresetsSettings.qml:440
+#, kde-format
+msgctxt "@action:button"
+msgid "Add"
+msgstr "הוספה"
+
+#: src/declarative/settings/PresetsSettings.qml:469
+#, kde-format
+msgctxt "@label:textbox environment variable name"
+msgid "Name:"
+msgstr "שם:"
+
+#: src/declarative/settings/PresetsSettings.qml:480
+#, kde-format
+msgctxt "@label:textbox environment variable value"
+msgid "Value:"
+msgstr "ערך:"
+
+#: src/declarative/settings/PresetsSettings.qml:508
+#, kde-format
+msgctxt "@title:window"
+msgid "Remove Preset"
+msgstr "הסרת ערכה"
+
+#: src/declarative/settings/PresetsSettings.qml:522
+#, kde-format
+msgctxt "@action:button"
+msgid "Remove"
+msgstr "הסרה"
+
+#: src/declarative/settings/PresetsSettings.qml:536
+#, kde-format
+msgctxt "@info"
+msgid "Remove preset “%1”? New sessions will use System Shell."
+msgstr "להסיר את הערכה „%1”? הפעלות חדשות תשתמשנה במעטפת המערכת."
+
+#: src/declarative/settings/PresetsSettings.qml:537
+#, kde-format
+msgctxt "@info"
+msgid "Remove preset “%1”?"
+msgstr "להסיר את הערכה „%1”?"
+
+#: src/declarative/settings/PresetsSettings.qml:556
+#, kde-format
+msgctxt "@title:window"
+msgid "Import Terminal Preset"
+msgstr "ייבוא ערכת מסוף"
+
+#: src/declarative/settings/PresetsSettings.qml:557
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Kwi Launch Presets (*.preset)"
+msgstr "ערכות טעינה של Kwi ‏(‎*.preset)"
+
+#: src/declarative/settings/PresetsSettings.qml:565
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose Starting Folder"
+msgstr "בחירת תיקיית ההתחלה"
+
+#: src/declarative/settings/TerminalSettings.qml:20
+#, kde-format
+msgctxt "@title:window"
+msgid "Terminal"
+msgstr "מסוף"
+
+#: src/declarative/settings/TerminalSettings.qml:77
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Application title"
+msgstr "כותרת יישום"
+
+#: src/declarative/settings/TerminalSettings.qml:83
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Command"
+msgstr "פקודה"
+
+#: src/declarative/settings/TerminalSettings.qml:89
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Directory name"
+msgstr "שם תיקייה"
+
+#: src/declarative/settings/TerminalSettings.qml:95
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Directory path"
+msgstr "נתיב תיקייה"
+
+#: src/declarative/settings/TerminalSettings.qml:103
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "User name"
+msgstr "שם משתמש"
+
+#: src/declarative/settings/TerminalSettings.qml:109
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Host name"
+msgstr "שם מארח"
+
+#: src/declarative/settings/TerminalSettings.qml:115
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Host name (short)"
+msgstr "שם מארח (קצר)"
+
+#: src/declarative/settings/TerminalSettings.qml:123
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Opening brace: {"
+msgstr "סוגריים מסולסלים פותחים: {"
+
+#: src/declarative/settings/TerminalSettings.qml:129
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Closing brace: }"
+msgstr "סוגריים מסולסלים סוגרים: }"
+
+#: src/declarative/settings/TerminalSettings.qml:136
+#, kde-format
+msgctxt "@title:group"
+msgid "Session Titles"
+msgstr "כותרות הפעלה"
+
+#: src/declarative/settings/TerminalSettings.qml:139
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Tab title format:"
+msgstr "תבנית שמות הלשוניות:"
+
+#: src/declarative/settings/TerminalSettings.qml:141
+#, kde-format
+msgctxt "@info"
+msgid "Renamed tabs keep their names."
+msgstr "לשוניות ששמן השתנה ישמרו על השם שלהן."
+
+#: src/declarative/settings/TerminalSettings.qml:171
+#: src/declarative/settings/TerminalSettings.qml:241
+#, kde-format
+msgctxt "@action:button"
+msgid "Insert"
+msgstr "הוספה"
+
+#: src/declarative/settings/TerminalSettings.qml:197
+#: src/declarative/settings/TerminalSettings.qml:267
+#, kde-format
+msgctxt "@label"
+msgid "Preview:"
+msgstr "תצוגה מקדימה:"
+
+#: src/declarative/settings/TerminalSettings.qml:210
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Remote tab title format:"
+msgstr "תבנית שם כרטיסייה מרוחקת:"
+
+#: src/declarative/settings/TerminalSettings.qml:282
+#, kde-format
+msgctxt "@option:check"
+msgid "Use application title for the window"
+msgstr "להשתמש בכותרת היישום עבור החלון"
+
+#: src/declarative/settings/TerminalSettings.qml:295
+#, kde-format
+msgctxt "@title:group"
+msgid "Scrollback"
+msgstr "היסטוריה נגללת"
+
+#: src/declarative/settings/TerminalSettings.qml:298
+#, kde-format
+msgctxt "@label:listbox"
+msgid "History:"
+msgstr "היסטוריה:"
+
+#: src/declarative/settings/TerminalSettings.qml:309
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "None"
+msgstr "ללא"
+
+#: src/declarative/settings/TerminalSettings.qml:309
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Limited"
+msgstr "מוגבלת"
+
+#: src/declarative/settings/TerminalSettings.qml:309
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Unlimited"
+msgstr "לא מוגבלת"
+
+#: src/declarative/settings/TerminalSettings.qml:325
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Retained lines"
+msgstr "שורות שנשמרות"
+
+#: src/declarative/settings/TerminalSettings.qml:340
+#, kde-format
+msgctxt "@label unit after the retained-line count"
+msgid "line"
+msgid_plural "lines"
+msgstr[0] "שורה"
+msgstr[1] "שורות"
+msgstr[2] "שורות"
+msgstr[3] "שורות"
+
+#: src/declarative/settings/TerminalSettings.qml:348
+#, kde-format
+msgctxt "@title:group"
+msgid "Monitoring"
+msgstr "מעקב"
+
+#: src/declarative/settings/TerminalSettings.qml:351
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Silence timeout (seconds):"
+msgstr "זמן המתנה לשקט (שניות):"
+
+#: src/declarative/settings/TerminalSettings.qml:370
+#, kde-format
+msgctxt "@title:group"
+msgid "Cursor"
+msgstr "סמן"
+
+#: src/declarative/settings/TerminalSettings.qml:373
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Shape:"
+msgstr "צורה:"
+
+#: src/declarative/settings/TerminalSettings.qml:382
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Block"
+msgstr "מלבן"
+
+#: src/declarative/settings/TerminalSettings.qml:386
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Beam"
+msgstr "קורה בצורת I"
+
+#: src/declarative/settings/TerminalSettings.qml:390
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Underline"
+msgstr "קו תחתון"
+
+#: src/declarative/settings/TerminalSettings.qml:406
+#, kde-format
+msgctxt "@option:check"
+msgid "Blink cursor"
+msgstr "הבהוב הסמן"
+
+#: src/declarative/TerminalPane.qml:18
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Terminal: %1"
+msgstr "מסוף: %1"
+
+#: src/declarative/TerminalPane.qml:18
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Terminal"
+msgstr "מסוף"
+
+#: src/declarative/TerminalSearchBar.qml:70
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Find in terminal…"
+msgstr "איתור במסוף…"
+
+#: src/declarative/TerminalSearchBar.qml:71
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Find in terminal"
+msgstr "איתור במסוף"
+
+#: src/declarative/TerminalSearchBar.qml:135
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Searching terminal output"
+msgstr "חיפוש בפלט המסוף"
+
+#: src/declarative/TerminalSearchBar.qml:152
+#, kde-format
+msgctxt "@action:button"
+msgid "Next Match"
+msgstr "התוצאה הבאה"
+
+#: src/declarative/TerminalSearchBar.qml:166
+#, kde-format
+msgctxt "@action:button"
+msgid "Previous Match"
+msgstr "התוצאה הקודמת"
+
+#: src/declarative/TerminalSearchBar.qml:180
+#, kde-format
+msgctxt "@action:button"
+msgid "Close Find Bar"
+msgstr "סגירת סרגל האיתור"
+
+#: src/declarative/TerminalTabButton.qml:25
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Monitoring activity and silence"
+msgstr "מעקב אחר פעילות ושקט"
+
+#: src/declarative/TerminalTabButton.qml:25
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Monitoring activity"
+msgstr "מעקב אחר פעילות"
+
+#: src/declarative/TerminalTabButton.qml:25
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Monitoring silence"
+msgstr "מעקב אחר שקט"
+
+#: src/declarative/TerminalTabButton.qml:33
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Progress: %1%"
+msgstr "התקדמות: %1%"
+
+#: src/declarative/TerminalTabButton.qml:33
+#: src/declarative/TerminalTabButton.qml:37
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "In progress"
+msgstr "מתרחש כרגע"
+
+#: src/declarative/TerminalTabButton.qml:35
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Error: %1%"
+msgstr "שגיאה: %1%"
+
+#: src/declarative/TerminalTabButton.qml:35
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Error"
+msgstr "שגיאה"
+
+#: src/declarative/TerminalTabButton.qml:39
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Paused: %1%"
+msgstr "מושהה: %1%"
+
+#: src/declarative/TerminalTabButton.qml:39
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Paused"
+msgstr "מושהה"
+
+#: src/declarative/TerminalTabButton.qml:67
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "%1, needs attention"
+msgstr "%1, דורש תשומת לב"
+
+#: src/declarative/TerminalTabButton.qml:67 src/kpart/Part.cpp:441
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "%1, new output"
+msgstr "%1, פלט חדש"
+
+#: src/declarative/TerminalTabButton.qml:120
+#, kde-format
+msgctxt "@action:button"
+msgid "Close %1"
+msgstr "סגירת %1"
+
+#: src/declarative/TerminalTabs.qml:157
+#, kde-format
+msgctxt "@action:button"
+msgid "Scroll Tabs Left"
+msgstr "גלילת הלשוניות שמאלה"
+
+#: src/declarative/TerminalTabs.qml:428
+#, kde-format
+msgctxt "@action:button"
+msgid "Scroll Tabs Right"
+msgstr "גלילת הלשוניות ימינה"
+
+#: src/DesktopIntegration.cpp:77
+#, kde-format
+msgid "Terminal Notification"
+msgstr "התראת מסוף"
+
+#: src/DesktopIntegration.cpp:81
+#, kde-format
+msgid "Terminal Activity"
+msgstr "פעילות מסוף"
+
+#: src/DesktopIntegration.cpp:81
+#, kde-format
+msgid "New output in %1"
+msgstr "פלט חדש ב־%1"
+
+#: src/DesktopIntegration.cpp:87
+#, kde-format
+msgid "Terminal Silence"
+msgstr "שקט במסוף"
+
+#: src/DesktopIntegration.cpp:88
+#, kde-format
+msgid "No output in %2 for %1 second"
+msgid_plural "No output in %2 for %1 seconds"
+msgstr[0] "אין פלט ב־%1 למשך שנייה"
+msgstr[1] "אין פלט ב־%1 למשך שתי שניות"
+msgstr[2] "אין פלט ב־%1 למשך %2 שניות"
+msgstr[3] "אין פלט ב־%1 למשך %2 שניות"
+
+#: src/DesktopIntegration.cpp:174 src/DesktopIntegration.cpp:200
+#, kde-format
+msgid "This terminal is no longer available."
+msgstr "המסוף הזה לא זמין יותר."
+
+#: src/DesktopIntegration.cpp:180
+#, kde-format
+msgid "Choose a local file to save terminal output."
+msgstr "נא לבחור קובץ מקומי לשמירת פלט המסוף."
+
+#: src/DesktopIntegration.cpp:190
+#, kde-format
+msgid "Could not save terminal output: %1"
+msgstr "לא ניתן לשמור את פלט המסוף: %1"
+
+#: src/DesktopIntegration.cpp:208
+#, kde-format
+msgid "The terminal's current folder is no longer available."
+msgstr "התיקייה הנוכחית של המסוף  לא זמינה יותר."
+
+#: src/DesktopIntegration.cpp:239
+#, kde-format
+msgid "Could not launch the desktop application: %1"
+msgstr "לא ניתן להפעיל את יישום שולחן העבודה: %1"
+
+#: src/DesktopIntegration.cpp:274
+#, kde-format
+msgid "Could not open the link: %1"
+msgstr "לא ניתן לפתוח את הקישור: %1"
+
+#: src/DesktopIntegration.cpp:283
+#, kde-format
+msgid "Terminal Bell"
+msgstr "פעמון מסוף"
+
+#: src/DesktopIntegration.cpp:315
+#, kde-format
+msgid "Show Terminal"
+msgstr "הצגת מסוף"
+
+#: src/kpart/Part.cpp:126 src/kpart/Part.cpp:143
+#, kde-format
+msgid "Kwi Terminal"
+msgstr "מסוף Kwi"
+
+#: src/kpart/Part.cpp:330
+#, kde-format
+msgid "Paste Multiple Lines?"
+msgstr "להדביק כמה שורות?"
+
+#: src/kpart/Part.cpp:331
+#, kde-format
+msgid "Pasting this text may run commands."
+msgstr "הדבקת הטקסט הזה עלולה להריץ פקודות."
+
+#: src/kpart/Part.cpp:340
+#, kde-format
+msgid "Paste"
+msgstr "הדבקה"
+
+#: src/kpart/Part.cpp:665
+#, kde-format
+msgid "The supplied terminal descriptor is invalid."
+msgstr "מתאר המסוף שסופק שגוי."
+
+#: src/kpart/Part.cpp:770
+#, kde-format
+msgid "Paste Selection"
+msgstr "הדבקת בחירה"
+
+#: src/kpart/Part.cpp:835
+#, kde-format
+msgid "Clear Scrollback"
+msgstr "פינוי היסטוריית גלילה"
+
+#: src/kpart/Part.cpp:859
+#, kde-format
+msgid "Reset Zoom"
+msgstr "איפוס רמת תקריב"
+
+#: src/kpart/Part.cpp:876
+#, kde-format
+msgid "Monitor for Activity"
+msgstr "מעקב אחר פעילות"
+
+#: src/kpart/Part.cpp:881
+#, kde-format
+msgid "Monitor for Silence"
+msgstr "מעקב אחר חוסר פעילות"
+
+#: src/kpart/Part.cpp:887
+#, kde-format
+msgid "New Tab"
+msgstr "לשונית חדשה"
+
+#: src/kpart/Part.cpp:891
+#, kde-format
+msgid "Rename Tab…"
+msgstr "שינוי שם לשונית…"
+
+#: src/kpart/Part.cpp:895
+#, kde-format
+msgid "Next Tab"
+msgstr "הלשונית הבאה"
+
+#: src/kpart/Part.cpp:903
+#, kde-format
+msgid "Previous Tab"
+msgstr "הלשונית הקודמת"
+
+#: src/kpart/Part.cpp:911
+#, kde-format
+msgid "Close Tab"
+msgstr "סגירת לשונית"
+
+#: src/kpart/Part.cpp:915
+#, kde-format
+msgid "Configure Kwi…"
+msgstr "הגדרת Kwi…"
+
+#: src/kpart/Part.cpp:920
+#, kde-format
+msgid "Manage Presets…"
+msgstr "ניהול ערכות…"
+
+#: src/kpart/Part.cpp:924
+#, kde-format
+msgid "Edit Current Preset…"
+msgstr "עריכת הערכה הנוכחית…"
+
+#: src/kpart/Part.cpp:991
+#, kde-format
+msgid "Rename Tab"
+msgstr "שינוי שם לשונית"
+
+#: src/kpart/Part.cpp:992
+#, kde-format
+msgid "Tab name (leave empty to use the automatic title):"
+msgstr "שם הלשונית (אפשר להשאיר ריק כדי להשתמש בכותרת האוטומטית):"
+
+#: src/kpart/Part.cpp:1098
+#, kde-format
+msgid "Save Terminal Output"
+msgstr "שמירת פלט מסוף"
+
+#: src/kpart/Part.cpp:1103
+#, kde-format
+msgid "Text Files (*.txt)"
+msgstr "קובצי טקסט (‎*.txt)"
+
+#: src/kpart/Part.cpp:1118
+#, kde-format
+msgid "Close Running Command?"
+msgstr "לסגור את התוכנית שרצה?"
+
+#: src/kpart/Part.cpp:1125
+#, kde-format
+msgid "Closing “%1” will stop its running command."
+msgstr "סגירת „%1” תעצור את הפקודה שרצה."
+
+#: src/kpart/Part.cpp:1126
+#, kde-format
+msgid "Close Terminal"
+msgstr "סגירת מסוף"
+
+#: src/main.cpp:33
+#, kde-format
+msgid "-e requires a program."
+msgstr "‏‎-e דורש תוכנית."
+
+#: src/main.cpp:37
+#, kde-format
+msgid "--preset requires a preset name."
+msgstr "‏‎--preset דורש שם של ערכה."
+
+#: src/main.cpp:83
+#, kde-format
+msgid "Kwi"
+msgstr "Kwi"
+
+#: src/main.cpp:85
+#, kde-format
+msgid "A modern and fast terminal"
+msgstr "מסוף עדכני ומהיר"
+
+#: src/main.cpp:87
+#, kde-format
+msgid "© 2026 Kwi contributors"
+msgstr "© 2026 מתנדבי Kwi"
+
+#: src/main.cpp:90
+#, kde-format
+msgid "Ghostty"
+msgstr "Ghostty"
+
+#: src/main.cpp:91
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "צוות התרגום של KDE ישראל"
+
+#: src/main.cpp:91
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "kde-l10n-he@kde.org"
+
+#: src/main.cpp:100
+#, kde-format
+msgid "Start in this directory."
+msgstr "התחלה בתיקייה הזאת."
+
+#: src/main.cpp:100
+#, kde-format
+msgctxt "@info:shell command-line argument"
+msgid "directory"
+msgstr "תיקייה"
+
+#: src/main.cpp:101
+#, kde-format
+msgid "Start with this terminal preset."
+msgstr "התחלה עם ערכת המסוף הזאת."
+
+#: src/main.cpp:101
+#, kde-format
+msgctxt "@info:shell command-line argument"
+msgid "name"
+msgstr "שם"
+
+#: src/main.cpp:102
+#, kde-format
+msgid "Keep the terminal open after its command exits."
+msgstr "להשאיר את המסוף פתוח לאחר שהפקודה שלו מסתיימת."
+
+#: src/main.cpp:103
+#, kde-format
+msgid "Open a tab in the most recently active window."
+msgstr "לפתוח לשונית בחלון האחרון שהיה פעיל."
+
+#: src/main.cpp:104
+#, kde-format
+msgid "Open the window in full screen."
+msgstr "פתיחת החלון במסך מלא."
+
+#: src/main.cpp:106
+#, kde-format
+msgid "Set the initial tab title."
+msgstr "הגדרת הכותרת הראשונית של הלשוניות."
+
+#: src/main.cpp:106
+#, kde-format
+msgctxt "@info:shell command-line argument"
+msgid "title"
+msgstr "כותרת"
+
+#: src/main.cpp:107
+#, kde-format
+msgid "Run the specified program."
+msgstr "הרצת תוכנית מסוימת."
+
+#: src/main.cpp:108
+#, kde-format
+msgctxt "@info:shell command-line argument"
+msgid "program"
+msgstr "תוכנית"
+
+#: src/main.cpp:109
+#, kde-format
+msgid "Optional program and its arguments."
+msgstr "תוכנית והארגומנטים שלה כרשות."
+
+#: src/main.cpp:110
+#, kde-format
+msgctxt "@info:shell command-line syntax"
+msgid "[program [arguments…]]"
+msgstr "[תוכנית [ארגומנטים…]]"
+
+#: src/settings/LaunchSettings.cpp:53
+#, kde-format
+msgid "Too many environment variables."
+msgstr "יותר מדי משתני סביבה."
+
+#: src/settings/LaunchSettings.cpp:63
+#, kde-format
+msgid ""
+"Enter one NAME=value assignment per line. Names may contain letters, digits "
+"and underscores, and must not start with a digit."
+msgstr ""
+"נא למלא הקצאת NAME=value אחת בכל שורה. שמות יכולים להכיל אותיות, ספרות "
+"וקווים תחתיים ואסור שיתחילו במספר."
+
+#: src/settings/LaunchSettings.cpp:77
+#, kde-format
+msgid ""
+"Enter a program followed by its arguments, or leave the command empty to use "
+"the system shell."
+msgstr ""
+"נא למלא תוכנית ואת הארגומנטים שלה אחריה, או להשאיר את הפקודה ריקה כדי להשתמש "
+"במעטפת המערכת."
+
+#: src/settings/LaunchSettings.cpp:86
+#, kde-format
+msgid "The command is too long or contains a null character."
+msgstr "הפקודה ארוכה מדי או שהיא מכילה תו מאופס (null)."
+
+#: src/settings/LaunchSettings.cpp:94
+#, kde-format
+msgid "Only a custom working directory can contain a path."
+msgstr "רק תיקיית עבודה מותאמת אישית יכולה להכיל נתיב."
+
+#: src/settings/LaunchSettings.cpp:100
+#, kde-format
+msgid "Choose an absolute path for the working directory."
+msgstr "יש לבחור נתיב מוחלט כתיקיית עבודה."
+
+#: src/settings/LaunchSettings.cpp:105
+#, kde-format
+msgid "Choose how the working directory is determined."
+msgstr "נא לבחור איך נקבעת תיקיית העבודה."
+
+#: src/settings/PresetEditor.cpp:146
+#, kde-format
+msgid ""
+"Use letters, numbers and underscores. The name must not start with a number."
+msgstr "אפשר להשתמש באותיות, ספרות וקווים תחתיים. השם לא יכול להתחיל במספר."
+
+#: src/settings/PresetEditor.cpp:150
+#, kde-format
+msgid "Enter the value on a single line."
+msgstr "נא למלא ערך בשורה נפרדת."
+
+#: src/settings/PresetEditor.cpp:156
+#, kde-format
+msgid "This variable is no longer available."
+msgstr "המשתנה הזה לא זמין יותר."
+
+#: src/settings/PresetEditor.cpp:163
+#, kde-format
+msgid "A variable with this name already exists."
+msgstr "כבר קיים משתנה בשם הזה."
+
+#: src/settings/PresetEditor.cpp:243
+#, kde-format
+msgid "Save or discard the current preset changes first."
+msgstr "יש לשמור את לסלק את השינויים הנוכחיים בערכה."
+
+#: src/settings/PresetEditor.cpp:247 src/settings/TerminalPresets.cpp:143
+#, kde-format
+msgid "The terminal preset is not available."
+msgstr "ערכת המסוף לא זמינה."
+
+#: src/settings/PresetEditor.cpp:273 src/settings/PresetEditor.cpp:282
+#, kde-format
+msgctxt "@item terminal preset"
+msgid "System Shell"
+msgstr "מעטפת מערכת"
+
+#: src/settings/PresetEditor.cpp:274
+#, kde-format
+msgctxt "@item terminal preset"
+msgid "%1 (Modified)"
+msgstr "%1 (השתנה)"
+
+#: src/settings/PresetEditor.cpp:283
+#, kde-format
+msgctxt "@item terminal preset"
+msgid "Copy of %1"
+msgstr "עותק של %1"
+
+#: src/settings/PresetEditor.cpp:300
+#, kde-format
+msgid ""
+"Enter a program and its arguments. Quote spaces; shell operators and "
+"expansions are not supported."
+msgstr ""
+"נא למלא תוכנית ואת הארגומנטים שלה. רווחים תחומים בסוגריים, פעולות מסוף "
+"והרחבות לא נתמכים."
+
+#: src/settings/PresetEditor.cpp:321 src/settings/TerminalPresets.cpp:352
+#, kde-format
+msgid "A terminal preset named %1 already exists."
+msgstr "כבר קיימת ערכת מסוף בשם %1."
+
+#: src/settings/PresetEditor.cpp:338
+#, kde-format
+msgid "The preset was saved, but could not be made the default: %1"
+msgstr "הערכה נשמרה, אבל לא ניתן להפוך אותה לברירת המחדל: %1"
+
+#: src/settings/PresetEditor.cpp:349 src/settings/TerminalPresets.cpp:321
+#, kde-format
+msgid "Only user-owned terminal presets can be removed."
+msgstr "אפשר להסיר רק ערכות מסוף בבעלות המשתמש."
+
+#: src/settings/TerminalPaletteModel.cpp:108
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "System"
+msgstr "מערכת"
+
+#: src/settings/TerminalPaletteModel.cpp:168
+#, kde-format
+msgctxt "@info"
+msgid "Choose a local Konsole color scheme file."
+msgstr "נא לבחור קובץ מקומי של ערכת צבעים של Konsole."
+
+#: src/settings/TerminalPaletteModel.cpp:176
+#, kde-format
+msgctxt "@info"
+msgid "The color scheme could not be read or is too large."
+msgstr "לא ניתן לקרוא את סכמת הצבעים או שהיא גדולה מדי."
+
+#: src/settings/TerminalPaletteModel.cpp:184
+#, kde-format
+msgctxt "@info"
+msgid "This file does not contain a valid terminal color scheme."
+msgstr "הקובץ הזה לא מכיל ערכת צבעי מסוף תקנית."
+
+#: src/settings/TerminalPaletteModel.cpp:196
+#: src/settings/TerminalPaletteModel.cpp:370
+#, kde-format
+msgctxt "@info"
+msgid "The color scheme directory could not be created."
+msgstr "לא ניתן ליצור את תיקיית ערכות הצבעים."
+
+#: src/settings/TerminalPaletteModel.cpp:206
+#, kde-format
+msgctxt "@info"
+msgid "The imported color scheme could not be saved."
+msgstr "לא ניתן לשמור את ערכת הצבעים שיובאה."
+
+#: src/settings/TerminalPaletteModel.cpp:224
+#, kde-format
+msgctxt "@info"
+msgid "Only color schemes imported or created in Kwi can be removed."
+msgstr "ניתן להסיר רק ערכות צבעים שיובאו או נוצרו ב־Kwi."
+
+#: src/settings/TerminalPaletteModel.cpp:296
+#, kde-format
+msgctxt "@item color scheme"
+msgid "Copy of %1"
+msgstr "עותק של %1"
+
+#: src/settings/TerminalPaletteModel.cpp:296
+#, kde-format
+msgctxt "@item color scheme"
+msgid "%1 (Modified)"
+msgstr "%1 (נערכה)"
+
+#: src/settings/TerminalPaletteModel.cpp:348
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Choose an opaque foreground, background, and all 16 terminal colors."
+msgctxt "@info"
+msgid "Choose opaque text, background, and terminal colors."
+msgstr "נא לבחור חזית ורקע אטומים ואת כל 16 צבעי המסוף."
+
+#: src/settings/TerminalPaletteModel.cpp:364
+#, kde-format
+msgctxt "@info"
+msgid "This color scheme cannot be overwritten. Create a new copy instead."
+msgstr "לא ניתן לדרוש את ערכת הצבעים. אפשר ליצור עותק חדש במקום."
+
+#: src/settings/TerminalPaletteModel.cpp:415
+#, kde-format
+msgctxt "@info"
+msgid "The color scheme could not be saved."
+msgstr "לא ניתן לשמור את ערכת הצבעים."
+
+#: src/settings/TerminalPaletteModel.cpp:433
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Enter a color scheme name of 1 to 80 characters without control characters."
+msgstr "נא למלא שם לערכת הצבעים באורך שבין 1 ל־80 תווים ללא תווי בקרה."
+
+#: src/settings/TerminalPaletteModel.cpp:444
+#, kde-format
+msgctxt "@info"
+msgid "A color scheme with this name already exists. Choose another name."
+msgstr "כבר קיימת ערכת צבעים בשם הזה. נא לבחור שם אחר."
+
+#: src/settings/TerminalPresets.cpp:147
+#, kde-format
+msgid "The default terminal preset is managed by the system."
+msgstr "ערכת המסוף כברירת המחדל מנוהלת על ידי המערכת."
+
+#: src/settings/TerminalPresets.cpp:153
+#, kde-format
+msgid "The default terminal preset could not be saved."
+msgstr "לא ניתן לשמור את ערכת ברירת המחדל של המסוף."
+
+#: src/settings/TerminalPresets.cpp:182
+#, kde-format
+msgctxt "@item:inlistbox terminal preset"
+msgid "System Shell"
+msgstr "מעטפת מערכת"
+
+#. i18n: System Shell is the reserved storage identifier and must remain untranslated.
+#: src/settings/TerminalPresets.cpp:260
+#, kde-format
+msgid "Choose a preset name of 1–80 characters other than System Shell."
+msgstr "נא לבחור שם ערכה באורך של 1-80 תווים למעט מעטפת מערכת."
+
+#: src/settings/TerminalPresets.cpp:266
+#, kde-format
+msgid "Make a copy to customize an installed terminal preset."
+msgstr "יש לשכפל כדי להתאים אישית ערכת מסוף מותקנת."
+
+#: src/settings/TerminalPresets.cpp:276
+#, kde-format
+msgid "The terminal preset directory could not be created."
+msgstr "לא ניתן ליצור את תיקיית ערכות המסוף."
+
+#: src/settings/TerminalPresets.cpp:283 src/settings/TerminalPresets.cpp:307
+#, kde-format
+msgid "The terminal preset could not be saved."
+msgstr "לא ניתן לשמור את ערכת המסוף."
+
+#: src/settings/TerminalPresets.cpp:297
+#, kde-format
+msgid "Choose a unique name for a user-owned terminal preset."
+msgstr "נא לבחור שם ייחודי לערכת מסוף בבעלות המשתמש."
+
+#: src/settings/TerminalPresets.cpp:342
+#, kde-format
+msgid "Choose a local Kwi terminal preset."
+msgstr "בחירת ערכת מסוף Kwi מקומי."
+
+#: src/settings/TerminalPresets.cpp:348
+#, kde-format
+msgid "This file is not a valid Kwi launch preset."
+msgstr "הקובץ הזה הוא לא קובץ ערכת טעינת Kwi תקני."
+
+#: src/settings/TerminalSettings.cpp:165
+#, kde-format
+msgctxt "@info title format preview"
+msgid "Shell"
+msgstr "מעטפת"
+
+#: src/ui/SettingsDialog.cpp:35
+#, kde-format
+msgctxt "@title:window"
+msgid "Configure Kwi Terminal"
+msgstr "הגדרת מסוף Kwi"
+
+#: src/ui/SettingsDialog.cpp:152
+#, kde-format
+msgid "Save changes before closing?"
+msgstr "לשמור את השינויים לפני הסגירה?"
+
+#: src/ui/SettingsDialog.cpp:153
+#, kde-format
+msgctxt "@title:window"
+msgid "Unsaved Changes"
+msgstr "שינויים שלא נשמרו"
+
+#: src/ui/TerminalWidget.cpp:69
+#, kde-format
+msgid "The terminal view is missing from the interface."
+msgstr "תצוגת המסוף חסרה בממשק."
+
+#: src/ui/TerminalWidget.cpp:99
+#, kde-format
+msgid "The terminal interface could not be loaded."
+msgstr "לא ניתן לטעון את ממשק המסוף."
+
+#: src/ui/WebShortcutModel.cpp:94
+#, kde-format
+msgctxt "@title:menu"
+msgid "Search for '%1' with"
+msgstr "חיפוש אחר ‚%1’ עם"
+
+#: src/WindowManager.cpp:332
+#, kde-format
+msgid "Could not initialize terminal graphics: %1"
+msgstr "לא ניתן לאתחל את גרפיקת המסוף: %1"
+
+#: src/WindowManager.cpp:555
+#, kde-format
+msgid "The terminal preset %1 is not available."
+msgstr "ערכת המסוף %1 לא זמינה."

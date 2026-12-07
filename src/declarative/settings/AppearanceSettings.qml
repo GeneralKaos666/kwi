@@ -78,6 +78,24 @@ SettingsPage {
             }
 
             Forms.FormEntry {
+                title: KI18n.i18nc("@label:listbox", "Bold text:")
+
+                contentItem: Controls.ComboBox {
+                    objectName: "boldTextStyleSetting"
+                    enabled: !root.appSettings.isBoldTextStyleImmutable
+                    model: [KI18n.i18nc("@item:inlistbox bold text style", "Bold font"),
+                            KI18n.i18nc("@item:inlistbox bold text style", "Bright colors"),
+                            KI18n.i18nc("@item:inlistbox bold text style", "Bold font and bright colors")]
+                    currentIndex: root.appSettings.boldTextStyle
+
+                    onActivated: index => {
+                        root.appSettings.boldTextStyle = index;
+                        root.appSettings.save();
+                    }
+                }
+            }
+
+            Forms.FormEntry {
                 title: KI18n.i18nc("@label:spinbox", "Size (pt):")
                 enabled: !root.appSettings.useSystemFont && !root.appSettings.isFontPointSizeImmutable
 
@@ -289,6 +307,25 @@ SettingsPage {
         }
 
         Forms.FormGroup {
+            title: KI18n.i18nc("@title:group", "Scrollbar")
+
+            Forms.FormEntry {
+                contentItem: Controls.CheckBox {
+                    objectName: "showScrollBarSetting"
+                    Layout.fillWidth: true
+                    text: KI18n.i18nc("@option:check", "Show scrollbar")
+                    enabled: !root.appSettings.isShowScrollBarImmutable
+                    checked: root.appSettings.showScrollBar
+
+                    onToggled: {
+                        root.appSettings.showScrollBar = checked;
+                        root.appSettings.save();
+                    }
+                }
+            }
+        }
+
+        Forms.FormGroup {
             title: KI18n.i18nc("@title:group", "Tab Bar")
 
             Forms.FormEntry {
@@ -345,62 +382,6 @@ SettingsPage {
 
                     onToggled: {
                         root.appSettings.showTabStatusIcons = checked;
-                        root.appSettings.save();
-                    }
-                }
-            }
-        }
-
-        Forms.FormGroup {
-            title: KI18n.i18nc("@title:group", "Window")
-            visible: root.showWindowSettings
-
-            Forms.FormEntry {
-                contentItem: Controls.CheckBox {
-                    objectName: "useCustomWindowSizeSetting"
-                    Layout.fillWidth: true
-                    text: KI18n.i18nc("@option:check", "Use custom size for new windows")
-                    enabled: !root.appSettings.isUseCustomWindowSizeImmutable
-                    checked: root.appSettings.useCustomWindowSize
-
-                    onToggled: {
-                        root.appSettings.useCustomWindowSize = checked;
-                        root.appSettings.save();
-                    }
-                }
-            }
-
-            Forms.FormEntry {
-                title: KI18n.i18nc("@label:spinbox", "Columns:")
-                enabled: root.appSettings.useCustomWindowSize && !root.appSettings.isWindowColumnsImmutable
-
-                contentItem: Controls.SpinBox {
-                    objectName: "windowColumnsSetting"
-                    editable: true
-                    from: 2
-                    to: 999
-                    value: root.appSettings.windowColumns
-
-                    onValueModified: {
-                        root.appSettings.windowColumns = value;
-                        root.appSettings.save();
-                    }
-                }
-            }
-
-            Forms.FormEntry {
-                title: KI18n.i18nc("@label:spinbox", "Rows:")
-                enabled: root.appSettings.useCustomWindowSize && !root.appSettings.isWindowRowsImmutable
-
-                contentItem: Controls.SpinBox {
-                    objectName: "windowRowsSetting"
-                    editable: true
-                    from: 1
-                    to: 999
-                    value: root.appSettings.windowRows
-
-                    onValueModified: {
-                        root.appSettings.windowRows = value;
                         root.appSettings.save();
                     }
                 }

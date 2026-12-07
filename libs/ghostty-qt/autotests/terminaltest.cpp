@@ -159,7 +159,7 @@ private Q_SLOTS:
         const auto &row = frame.rows.at(0);
         QCOMPARE(row.at(0).foreground, foreground.rgb());
         QCOMPARE(row.at(1).foreground, bold.rgb());
-        QVERIFY(row.at(1).flags & Bold);
+        QVERIFY(row.at(1).flags & BoldFont);
         QCOMPARE(row.at(1).background, background.rgb());
         QVERIFY(row.at(1).defaultBackground);
         QCOMPARE(row.at(2).foreground, palette.at(1)); // Bold does not promote ANSI colors.
@@ -174,7 +174,7 @@ private Q_SLOTS:
         QCOMPARE(row.at(7).foreground, bold.rgb());
         QCOMPARE(row.at(7).underlineColor, qRgb(70, 80, 90));
         QCOMPARE(row.at(8).foreground, foreground.rgb());
-        QVERIFY(!(row.at(8).flags & Bold));
+        QVERIFY(!(row.at(8).flags & BoldFont));
         QCOMPARE(row.at(9).foreground, bold.rgb());
         QCOMPARE(row.at(9).background, qRgb(40, 50, 60));
         QVERIFY(!row.at(9).defaultBackground);
@@ -184,7 +184,7 @@ private Q_SLOTS:
         QCOMPARE(row.at(11).foreground, foreground.rgb());
         QCOMPARE(row.at(11).background, background.rgb());
         QVERIFY(row.at(11).defaultBackground);
-        QVERIFY(!(row.at(11).flags & Bold));
+        QVERIFY(!(row.at(11).flags & BoldFont));
     }
 
     // Terminal output produces replies, title and bell signals, styled Unicode cells and retained primary-screen text.
@@ -206,7 +206,7 @@ private Q_SLOTS:
         QVERIFY(terminal.snapshot(frame));
         QCOMPARE(frame.rows.size(), 4);
         QCOMPARE(frame.rows[0][0].foreground, qRgb(1, 2, 3));
-        QCOMPARE(frame.rows[0][0].flags & (Bold | Italic | Underline), Bold | Italic | Underline);
+        QCOMPARE(frame.rows[0][0].flags & (BoldFont | Italic | Underline), BoldFont | Italic | Underline);
         QCOMPARE(frame.rows[0][1].width, 2);
         QCOMPARE(frame.rows[0][2].width, 0);
         QCOMPARE(frame.rows[0][3].text, QStringLiteral("é"));
@@ -416,6 +416,12 @@ private Q_SLOTS:
         mouse.cellSize = {10, 20};
         mouse.size = {800, 480};
         QCOMPARE(terminal.encodeMouse(mouse), QByteArray("\x1b[<50;3;2M"));
+        // Motion within the same cell is not reported again, but entering another cell is.
+        mouse.position = {28, 38};
+        QCOMPARE(terminal.encodeMouse(mouse), QByteArray());
+        mouse.position = {35, 35};
+        QCOMPARE(terminal.encodeMouse(mouse), QByteArray("\x1b[<50;4;2M"));
+        mouse.position = {25, 35};
         mouse.action = MouseEvent::Action::Press;
         mouse.button = Qt::NoButton;
         mouse.buttons = Qt::NoButton;
@@ -786,7 +792,7 @@ private Q_SLOTS:
         QVERIFY(terminal.snapshot(frame));
         QCOMPARE(frame.rows[0][0].foreground, qRgb(0x12, 0x34, 0x56));
         QCOMPARE(frame.rows[0][1].foreground, frame.rows[0][0].foreground);
-        QVERIFY(frame.rows[0][1].flags & Bold);
+        QVERIFY(frame.rows[0][1].flags & BoldFont);
         QVERIFY(frame.rows[0][2].foreground != frame.rows[0][1].foreground);
         terminal.setDecorations(Qt::yellow, Qt::black, Qt::cyan);
         terminal.feed("\x1b]17;#ff0000\x1b\\\x1b]19;#ffffff\x1b\\");

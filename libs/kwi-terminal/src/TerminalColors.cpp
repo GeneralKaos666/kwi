@@ -181,16 +181,30 @@ std::optional<TerminalPalette> loadTerminalPaletteFile(const QString &path, cons
     result.background = background;
     result.foreground.setAlpha(255);
     result.background.setAlpha(255);
-    const KConfigGroup intenseForeground{&config, QStringLiteral("ForegroundIntense")};
 
-    if (intenseForeground.hasKey("Color")) {
-        result.boldForeground = intenseForeground.readEntry("Color", QColor{});
+    const auto readOptionalColor = [&config](const QString &name, QColor &color) {
+        const auto group = config.group(name);
+        color = group.readEntry("Color", QColor{});
 
-        if (!result.boldForeground.isValid()) {
-            return std::nullopt;
+        if (!color.isValid()) {
+            return !group.hasKey("Color");
         }
 
-        result.boldForeground.setAlpha(255);
+        color.setAlpha(255);
+
+        return true;
+    };
+    auto &faint = result.faint.emplace();
+
+    if (!readOptionalColor(QStringLiteral("ForegroundIntense"), result.boldForeground)
+        || !readOptionalColor(QStringLiteral("ForegroundFaint"), faint.foreground) || !readOptionalColor(QStringLiteral("BackgroundFaint"), faint.background)) {
+        return std::nullopt;
+    }
+
+    for (int index{0}; index < 8; ++index) {
+        if (!readOptionalColor(QStringLiteral("Color%1Faint").arg(index), faint.ansi[index])) {
+            return std::nullopt;
+        }
     }
 
     for (int index{0}; index < 16; ++index) {

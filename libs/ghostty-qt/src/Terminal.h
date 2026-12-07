@@ -18,6 +18,7 @@
 #include <QString>
 #include <QVector>
 #include <Qt>
+#include <array>
 #include <functional>
 #include <memory>
 #include <optional>
@@ -91,6 +92,14 @@ struct Notification {
     QString body;
 };
 
+struct FaintColors {
+    QColor foreground;
+    QColor background;
+    std::array<QColor, 8> ansi;
+
+    bool operator==(const FaintColors &) const = default;
+};
+
 struct MouseEvent {
     enum class Action {
         Press,
@@ -141,7 +150,12 @@ public:
     bool snapshot(Frame &frame);
 
     void setScrollbackLines(qint64 lines);
-    void setColors(QColor foreground, QColor background, const QVector<QRgb> &palette, QColor boldForeground = {});
+    void setColors(QColor foreground,
+                   QColor background,
+                   const QVector<QRgb> &palette,
+                   QColor boldForeground = {},
+                   const std::optional<FaintColors> &faintColors = {});
+    void setBoldRendering(bool useBoldFont, bool useBrightColors);
     void setDecorations(QColor cursor, QColor selectionForeground, QColor selectionBackground);
     void setDefaultCursor(CursorStyle style, bool blinking);
     void setTerminfoName(QByteArrayView name);

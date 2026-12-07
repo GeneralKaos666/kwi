@@ -57,7 +57,7 @@ QVector<PositionedGlyph> GridShaper::shape(const QVector<Cell> &cells, int begin
     QVector<int> columns{0};
     QString key;
     key += QChar(ushort(iconColumns));
-    key += QChar(cells[begin].flags & (Bold | Italic));
+    key += QChar(cells[begin].flags & (BoldFont | Italic));
 
     for (int column{begin}; column < end; ++column) {
         const Cell &cell = cells[column];
@@ -97,7 +97,7 @@ QVector<PositionedGlyph> GridShaper::shape(const QVector<Cell> &cells, int begin
 
     QFont font{m_metrics.pixelFont};
 
-    if (cells[begin].flags & Bold) {
+    if (cells[begin].flags & BoldFont) {
         constexpr std::array weights{QFont::Thin, QFont::Light, QFont::Normal, QFont::Bold, QFont::Black};
         const auto heavier = std::upper_bound(weights.cbegin(), weights.cend(), font.weight());
         const auto weight = heavier != weights.cend() ? *heavier : font.weight();
@@ -180,7 +180,7 @@ QVector<PositionedGlyph> GridShaper::shape(const QVector<Cell> &cells, int begin
             const auto positions = run.positions();
             const auto sources = run.stringIndexes();
             const QRawFont raw{run.rawFont()};
-            const bool fallback{raw.familyName() != primary.familyName()};
+            const bool fallback{raw != primary};
 
             for (qsizetype i{0}; i < indexes.size(); ++i) {
                 const int source{int(sources[i])};
@@ -214,7 +214,7 @@ QVector<PositionedGlyph> GridShaper::shape(const QVector<Cell> &cells, int begin
                 const auto indexes = run.glyphIndexes();
                 const auto positions = run.positions();
                 const QRawFont raw{run.rawFont()};
-                const bool fallback{raw.familyName() != primary.familyName()};
+                const bool fallback{raw != primary};
                 const bool split{run.flags().testFlag(QGlyphRun::SplitLigature)};
 
                 for (qsizetype i{0}; i < indexes.size(); ++i) {

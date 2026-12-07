@@ -253,13 +253,30 @@ QVariantMap TerminalPaletteModel::schemeData(const QString &id) const
         ansi.append(QColor::fromRgb(color));
     }
 
+    QVariantMap faintColors;
+
+    if (const auto &faint = palette->colors.faint) {
+        const auto add = [&faintColors](const QString &group, const QColor &color) {
+            if (color.isValid()) {
+                faintColors.insert(group, color);
+            }
+        };
+        add(QStringLiteral("Foreground"), faint->foreground);
+        add(QStringLiteral("Background"), faint->background);
+
+        for (int index{0}; index < 8; ++index) {
+            add(QStringLiteral("Color%1").arg(index), faint->ansi[index]);
+        }
+    }
+
     return {{QStringLiteral("id"), id},
             {QStringLiteral("name"), entry.value(QStringLiteral("name")).toString()},
             {QStringLiteral("editable"), entry.value(QStringLiteral("editable"))},
             {QStringLiteral("foreground"), palette->colors.foreground},
             {QStringLiteral("boldForeground"), palette->colors.boldForeground},
             {QStringLiteral("background"), palette->colors.background},
-            {QStringLiteral("ansi"), ansi}};
+            {QStringLiteral("ansi"), ansi},
+            {QStringLiteral("faintColors"), faintColors}};
 }
 
 QString TerminalPaletteModel::editingName(const QString &id, bool createCopy) const
@@ -298,16 +315,19 @@ bool TerminalPaletteModel::saveScheme(const QString &id,
                                       const QColor &foreground,
                                       const QColor &background,
                                       const QVariantList &ansi,
-                                      const QColor &boldForeground)
+                                      const QColor &boldForeground,
+                                      bool createCopy,
+                                      const QVariantMap &faintColors)
 {
     const QString trimmedName{name.trimmed()};
+    QString savedId{createCopy ? QString{} : id};
 
-    if (!validateName(id, trimmedName)) {
+    if (!validateName(savedId, trimmedName)) {
         return false;
     }
 
     QList<QColor> colors{foreground, background};
-    colors.reserve(colors.size() + ansi.size());
+    colors.reserve(colors.size() + ansi.size() + faintColors.size());
 
     for (const auto &value : ansi) {
         // Append converted colors directly without transform's lambda and output iterator.
@@ -315,19 +335,24 @@ bool TerminalPaletteModel::saveScheme(const QString &id,
         colors.append(value.value<QColor>());
     }
 
+    for (const auto &value : faintColors) {
+        if (!value.isNull()) {
+            colors.append(value.value<QColor>());
+        }
+    }
+
     if ((boldForeground.isValid() && boldForeground.alpha() != 255) || ansi.size() != 16
         || std::any_of(colors.cbegin(), colors.cend(), [](const QColor &color) {
                return !color.isValid() || color.alpha() != 255;
            })) {
-        setError(i18nc("@info", "Choose an opaque foreground, background, and all 16 terminal colors."));
+        setError(i18nc("@info", "Choose opaque text, background, and terminal colors."));
 
         return false;
     }
 
     QString destination{};
-    QString savedId{id};
 
-    if (id.isEmpty()) {
+    if (savedId.isEmpty()) {
         const QString filename{QUuid::createUuid().toString(QUuid::WithoutBraces) + QStringLiteral(".colorscheme")};
         savedId = QStringLiteral("user:") + filename;
         destination = userDirectory() + QLatin1Char('/') + filename;
@@ -348,15 +373,37 @@ bool TerminalPaletteModel::saveScheme(const QString &id,
     }
 
     KConfig config{destination, KConfig::SimpleConfig};
+    const auto source = createCopy ? loadTerminalPalette(id, QGuiApplication::palette()) : std::nullopt;
+
+    if (source && !source->path.isEmpty()) {
+        const KConfig original{source->path, KConfig::SimpleConfig};
+        const auto groups = original.groupList();
+
+        for (const auto &groupName : groups) {
+            if (groupName.endsWith(QLatin1String("Faint"))) {
+                auto target = config.group(groupName);
+                original.group(groupName).copyTo(&target);
+            }
+        }
+    }
+
     KConfigGroup(&config, QStringLiteral("General")).writeEntry("Description", trimmedName);
     KConfigGroup(&config, QStringLiteral("Foreground")).writeEntry("Color", foreground);
     KConfigGroup(&config, QStringLiteral("Background")).writeEntry("Color", background);
-    KConfigGroup intenseForeground{&config, QStringLiteral("ForegroundIntense")};
 
-    if (boldForeground.isValid()) {
-        intenseForeground.writeEntry("Color", boldForeground);
-    } else {
-        intenseForeground.deleteEntry("Color");
+    const auto writeOptionalColor = [&config](const QString &groupName, const QColor &color) {
+        auto group = config.group(groupName);
+
+        if (color.isValid()) {
+            group.writeEntry("Color", color);
+        } else {
+            group.deleteEntry("Color");
+        }
+    };
+    writeOptionalColor(QStringLiteral("ForegroundIntense"), boldForeground);
+
+    for (const auto &[groupName, value] : faintColors.asKeyValueRange()) {
+        writeOptionalColor(groupName + QStringLiteral("Faint"), value.value<QColor>());
     }
 
     for (int index{0}; index < 16; ++index) {

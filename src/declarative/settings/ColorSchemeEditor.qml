@@ -19,24 +19,28 @@ Controls.Dialog {
 
     objectName: "colorSchemeEditor"
 
-    property string schemeId: ""
+    property var originalScheme
     property bool creatingCopy: false
     property color foregroundColor: "white"
     property var boldForegroundColor
     property color backgroundColor: "black"
     property var ansi: []
+    property var faintColors: ({})
     readonly property var colorNames: [KI18n.i18nc("@label:color", "Black"), KI18n.i18nc("@label:color", "Red"), KI18n.i18nc("@label:color", "Green"), KI18n.i18nc("@label:color", "Yellow"), KI18n.i18nc("@label:color", "Blue"), KI18n.i18nc("@label:color", "Magenta"), KI18n.i18nc("@label:color", "Cyan"), KI18n.i18nc("@label:color", "White")]
     readonly property var brightColorNames: [KI18n.i18nc("@label:color", "Bright Black"), KI18n.i18nc("@label:color", "Bright Red"), KI18n.i18nc("@label:color", "Bright Green"), KI18n.i18nc("@label:color", "Bright Yellow"), KI18n.i18nc("@label:color", "Bright Blue"), KI18n.i18nc("@label:color", "Bright Magenta"), KI18n.i18nc("@label:color", "Bright Cyan"), KI18n.i18nc("@label:color", "Bright White")]
+    readonly property var faintColorNames: [KI18n.i18nc("@label:color", "Faint Black"), KI18n.i18nc("@label:color", "Faint Red"), KI18n.i18nc("@label:color", "Faint Green"), KI18n.i18nc("@label:color", "Faint Yellow"), KI18n.i18nc("@label:color", "Faint Blue"), KI18n.i18nc("@label:color", "Faint Magenta"), KI18n.i18nc("@label:color", "Faint Cyan"), KI18n.i18nc("@label:color", "Faint White")]
 
     component PaletteColorButton: Controls.Button {
         id: button
 
         required property color color
         property string dialogTitle
+        property bool usesNormalColor: false
 
         signal accepted(color color)
 
-        Accessible.description: KI18n.i18nc("@info:accessibility", "Current color: %1. Opens a color chooser.", color)
+        Accessible.description: usesNormalColor ? KI18n.i18nc("@info:accessibility", "Uses the normal color, %1. Opens a color chooser.", color)
+                                                : KI18n.i18nc("@info:accessibility", "Current color: %1. Opens a color chooser.", color)
 
         onActiveFocusChanged: if (activeFocus) root.revealControl(this)
 
@@ -64,7 +68,47 @@ Controls.Dialog {
         }
     }
 
-    component ColorPairRow: RowLayout {
+    component FaintColorControl: RowLayout {
+        id: faintEntry
+
+        required property string group
+        required property string colorName
+        required property color normalColor
+        readonly property bool inherited: root.faintColors[group] == null
+
+        Layout.maximumWidth: implicitWidth
+        spacing: Kirigami.Units.smallSpacing
+
+        PaletteColorButton {
+            objectName: "schemeFaint" + faintEntry.group + "Button"
+            Layout.preferredWidth: colorForm.colorColumnWidth
+            color: root.faintColor(faintEntry.group, faintEntry.normalColor)
+            dialogTitle: faintEntry.colorName
+            usesNormalColor: faintEntry.inherited
+            Accessible.name: dialogTitle
+            Controls.ToolTip.text: KI18n.i18nc("@info:tooltip", "Uses the normal color")
+            Controls.ToolTip.visible: hovered && usesNormalColor
+            Controls.ToolTip.delay: Kirigami.Units.toolTipDelay
+
+            onAccepted: color => root.setFaintColor(faintEntry.group, color)
+        }
+
+        Controls.ToolButton {
+            objectName: "schemeResetFaint" + faintEntry.group + "Button"
+            text: KI18n.i18nc("@action:button %1 is a color name", "Use normal color for %1", faintEntry.colorName)
+            icon.name: "edit-undo"
+            display: Controls.AbstractButton.IconOnly
+            enabled: !faintEntry.inherited
+            Controls.ToolTip.text: text
+            Controls.ToolTip.visible: hovered
+            Controls.ToolTip.delay: Kirigami.Units.toolTipDelay
+
+            onActiveFocusChanged: if (activeFocus) root.revealControl(this)
+            onClicked: root.setFaintColor(faintEntry.group, null)
+        }
+    }
+
+    component AnsiColorRow: RowLayout {
         id: colorEntry
 
         required property int colorIndex
@@ -93,6 +137,12 @@ Controls.Dialog {
 
             onAccepted: color => root.setAnsiColor(colorEntry.colorIndex + 8, color)
         }
+
+        FaintColorControl {
+            group: "Color" + colorEntry.colorIndex
+            colorName: root.faintColorNames[colorEntry.colorIndex]
+            normalColor: root.ansi.length === 16 ? root.ansi[colorEntry.colorIndex] : "black"
+        }
     }
 
     function edit(id: string, createCopy: bool): void {
@@ -101,13 +151,14 @@ Controls.Dialog {
         if (!scheme.id)
             return;
 
-        schemeId = !createCopy && scheme.editable ? scheme.id : "";
+        originalScheme = scheme;
         creatingCopy = createCopy;
         nameField.text = root.terminalPalettes.editingName(id, createCopy);
         foregroundColor = scheme.foreground;
         boldForegroundColor = scheme.boldForeground;
         backgroundColor = scheme.background;
         ansi = scheme.ansi;
+        faintColors = scheme.faintColors;
         root.terminalPalettes.clearError();
         open();
     }
@@ -118,6 +169,16 @@ Controls.Dialog {
         ansi = updated;
     }
 
+    function faintColor(group: string, normalColor: color): color {
+        return faintColors[group] ?? normalColor;
+    }
+
+    function setFaintColor(group: string, value: var): void {
+        const updated = Object.assign({}, faintColors);
+        updated[group] = value;
+        faintColors = updated;
+    }
+
     function revealControl(item: Item): void {
         const position = item.mapToItem(editorContent, 0, 0);
         editorPage.ensureVisible(item,
@@ -126,7 +187,8 @@ Controls.Dialog {
     }
 
     function save(): void {
-        if (root.terminalPalettes.saveScheme(schemeId, nameField.text, foregroundColor, backgroundColor, ansi, boldForegroundColor))
+        const copy = creatingCopy || !originalScheme.editable;
+        if (root.terminalPalettes.saveScheme(originalScheme.id, nameField.text, foregroundColor, backgroundColor, ansi, boldForegroundColor, copy, faintColors))
             accept();
     }
 
@@ -225,18 +287,18 @@ Controls.Dialog {
                         columns: 8
 
                         Repeater {
-                            model: root.ansi
+                            model: root.ansi.length === 16 ? 24 : 0
 
                             Controls.Label {
                                 required property int index
-                                required property color modelData
 
+                                objectName: "schemePreviewSample" + index
                                 Layout.fillWidth: true
                                 text: KI18n.i18nc("@info short color sample", "Aa")
-                                color: modelData
+                                color: index < 16 ? root.ansi[index] : root.faintColor("Color" + (index - 16), root.ansi[index - 16])
                                 font.family: root.appSettings.fontFamily
-                                font.bold: index >= 8
-                                Accessible.name: index < 8 ? root.colorNames[index] : root.brightColorNames[index - 8]
+                                font.bold: index >= 8 && index < 16
+                                Accessible.name: index < 8 ? root.colorNames[index] : index < 16 ? root.brightColorNames[index - 8] : root.faintColorNames[index - 16]
                             }
                         }
                     }
@@ -250,7 +312,8 @@ Controls.Dialog {
 
                 readonly property real colorColumnWidth: Math.max(Kirigami.Units.gridUnit * 3,
                                                                    normalHeading.implicitWidth,
-                                                                   brightHeading.implicitWidth)
+                                                                   brightHeading.implicitWidth,
+                                                                   faintHeading.implicitWidth)
 
                 Controls.TextField {
                     id: nameField
@@ -275,6 +338,13 @@ Controls.Dialog {
                     onAccepted: color => root.foregroundColor = color
                 }
 
+                FaintColorControl {
+                    Kirigami.FormData.label: KI18n.i18nc("@label:color", "Faint text:")
+                    group: "Foreground"
+                    colorName: KI18n.i18nc("@label:color", "Faint Text")
+                    normalColor: root.foregroundColor
+                }
+
                 PaletteColorButton {
                     objectName: "schemeBackgroundButton"
                     Kirigami.FormData.label: KI18n.i18nc("@label:color", "Background:")
@@ -284,6 +354,13 @@ Controls.Dialog {
                     Accessible.name: KI18n.i18nc("@label:color", "Background")
 
                     onAccepted: color => root.backgroundColor = color
+                }
+
+                FaintColorControl {
+                    Kirigami.FormData.label: KI18n.i18nc("@label:color", "Faint background:")
+                    group: "Background"
+                    colorName: KI18n.i18nc("@label:color", "Faint Background")
+                    normalColor: root.backgroundColor
                 }
 
                 Kirigami.Separator {
@@ -311,12 +388,20 @@ Controls.Dialog {
                         horizontalAlignment: Text.AlignHCenter
                         text: KI18n.i18nc("@label:column", "Bright")
                     }
+
+                    Controls.Label {
+                        id: faintHeading
+
+                        Layout.preferredWidth: colorForm.colorColumnWidth
+                        horizontalAlignment: Text.AlignHCenter
+                        text: KI18n.i18nc("@label:column", "Faint")
+                    }
                 }
 
                 Repeater {
                     model: 8
 
-                    ColorPairRow {
+                    AnsiColorRow {
                         required property int index
 
                         colorIndex: index

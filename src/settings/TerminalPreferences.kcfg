@@ -18,6 +18,14 @@
         <entry name="colorScheme" key="ColorScheme" type="String">
             <default>system</default>
         </entry>
+        <entry name="boldTextStyle" key="BoldTextStyle" type="Enum">
+            <choices name="BoldTextStyle">
+                <choice name="BoldFont"/>
+                <choice name="BrightColors"/>
+                <choice name="BoldFontAndBrightColors"/>
+            </choices>
+            <default>BoldFont</default>
+        </entry>
         <entry name="backgroundOpacity" key="BackgroundOpacity" type="Double">
             <default>1.0</default>
             <min>0.0</min>
@@ -39,18 +47,8 @@
         <entry name="showTabStatusIcons" key="ShowTabStatusIcons" type="Bool">
             <default>true</default>
         </entry>
-        <entry name="useCustomWindowSize" key="UseCustomWindowSize" type="Bool">
-            <default>false</default>
-        </entry>
-        <entry name="windowColumns" key="WindowColumns" type="Int">
-            <default>110</default>
-            <min>2</min>
-            <max>999</max>
-        </entry>
-        <entry name="windowRows" key="WindowRows" type="Int">
-            <default>28</default>
-            <min>1</min>
-            <max>999</max>
+        <entry name="showScrollBar" key="ShowScrollBar" type="Bool">
+            <default>true</default>
         </entry>
     </group>
     <group name="Terminal">
@@ -80,6 +78,22 @@
         </entry>
     </group>
     <group name="Behavior">
+        <entry name="openNewInstancesInTabs" key="OpenNewInstancesInTabs" type="Bool">
+            <default>false</default>
+        </entry>
+        <entry name="useCustomWindowSize" key="UseCustomWindowSize" type="Bool">
+            <default>false</default>
+        </entry>
+        <entry name="windowColumns" key="WindowColumns" type="Int">
+            <default>110</default>
+            <min>2</min>
+            <max>999</max>
+        </entry>
+        <entry name="windowRows" key="WindowRows" type="Int">
+            <default>28</default>
+            <min>1</min>
+            <max>999</max>
+        </entry>
         <entry name="confirmCloseRunning" key="ConfirmCloseRunning" type="Bool">
             <default>true</default>
         </entry>

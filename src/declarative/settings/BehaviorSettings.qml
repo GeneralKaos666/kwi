@@ -12,6 +12,7 @@ SettingsPage {
     id: root
 
     required property AppSettings appSettings
+    property bool showWindowSettings: true
 
     objectName: "behaviorSettings"
     title: KI18n.i18nc("@title:window", "Behavior")
@@ -24,6 +25,80 @@ SettingsPage {
     }
 
     Forms.Form {
+        Forms.FormGroup {
+            title: KI18n.i18nc("@title:group", "Windows")
+            visible: root.showWindowSettings
+
+            Forms.FormEntry {
+                title: KI18n.i18nc("@label:listbox", "When opened by other applications:")
+
+                contentItem: Controls.ComboBox {
+                    objectName: "openNewInstancesInTabsSetting"
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: 0
+                    enabled: !root.appSettings.isOpenNewInstancesInTabsImmutable
+                    model: [KI18n.i18nc("@item:inlistbox", "Open a new window"), KI18n.i18nc("@item:inlistbox", "Open a new tab")]
+                    currentIndex: root.appSettings.openNewInstancesInTabs ? 1 : 0
+
+                    onActivated: index => {
+                        root.appSettings.openNewInstancesInTabs = index === 1;
+                        root.appSettings.save();
+                    }
+                }
+            }
+
+            Forms.FormEntry {
+                contentItem: Controls.CheckBox {
+                    objectName: "useCustomWindowSizeSetting"
+                    Layout.fillWidth: true
+                    text: KI18n.i18nc("@option:check", "Use custom size for new windows")
+                    enabled: !root.appSettings.isUseCustomWindowSizeImmutable
+                    checked: root.appSettings.useCustomWindowSize
+
+                    onToggled: {
+                        root.appSettings.useCustomWindowSize = checked;
+                        root.appSettings.save();
+                    }
+                }
+            }
+
+            Forms.FormEntry {
+                title: KI18n.i18nc("@label:spinbox", "Columns:")
+                enabled: root.appSettings.useCustomWindowSize && !root.appSettings.isWindowColumnsImmutable
+
+                contentItem: Controls.SpinBox {
+                    objectName: "windowColumnsSetting"
+                    editable: true
+                    from: 2
+                    to: 999
+                    value: root.appSettings.windowColumns
+
+                    onValueModified: {
+                        root.appSettings.windowColumns = value;
+                        root.appSettings.save();
+                    }
+                }
+            }
+
+            Forms.FormEntry {
+                title: KI18n.i18nc("@label:spinbox", "Rows:")
+                enabled: root.appSettings.useCustomWindowSize && !root.appSettings.isWindowRowsImmutable
+
+                contentItem: Controls.SpinBox {
+                    objectName: "windowRowsSetting"
+                    editable: true
+                    from: 1
+                    to: 999
+                    value: root.appSettings.windowRows
+
+                    onValueModified: {
+                        root.appSettings.windowRows = value;
+                        root.appSettings.save();
+                    }
+                }
+            }
+        }
+
         Forms.FormGroup {
             title: KI18n.i18nc("@title:group", "Confirmations")
 

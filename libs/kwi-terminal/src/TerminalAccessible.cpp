@@ -479,7 +479,7 @@ public:
             .arg(background.red())
             .arg(background.green())
             .arg(background.blue())
-            .arg((native.flags & GhosttyQt::Bold) ? QStringLiteral("bold") : QStringLiteral("normal"),
+            .arg((native.flags & GhosttyQt::BoldFont) ? QStringLiteral("bold") : QStringLiteral("normal"),
                  (native.flags & GhosttyQt::Italic) ? QStringLiteral("italic") : QStringLiteral("normal"),
                  native.underline == 2                       ? QStringLiteral("double")
                      : (native.flags & GhosttyQt::Underline) ? QStringLiteral("single")
