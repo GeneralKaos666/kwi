@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kwi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-07 01:15+0000\n"
-"PO-Revision-Date: 2026-12-05 15:14+0100\n"
+"PO-Revision-Date: 2026-12-07 18:08+0100\n"
 "Last-Translator: freek <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -1428,19 +1428,19 @@ msgstr "Niet opgeslagen wijzigingen in voorinstelling"
 #, kde-format
 msgctxt "@info"
 msgid "Save changes before continuing?"
-msgstr ""
+msgstr "Wijzigingen opslaan voordat u doorgaat?"
 
 #: src/declarative/settings/PresetsSettings.qml:430
 #, kde-format
 msgctxt "@title:window"
 msgid "Add Environment Variable"
-msgstr ""
+msgstr "Voeg omgevingsvariabele toe"
 
 #: src/declarative/settings/PresetsSettings.qml:430
 #, kde-format
 msgctxt "@title:window"
 msgid "Edit Environment Variable"
-msgstr ""
+msgstr "Omgevingsvariabele bewerken"
 
 #: src/declarative/settings/PresetsSettings.qml:440
 #, kde-format
@@ -1477,6 +1477,8 @@ msgstr "Verwijderen"
 msgctxt "@info"
 msgid "Remove preset “%1”? New sessions will use System Shell."
 msgstr ""
+"Voorinstelling “%1” verwijderen?. Nieuwe sessies zullen de systeem-shell "
+"gebruiken."
 
 #: src/declarative/settings/PresetsSettings.qml:537
 #, kde-format
@@ -1488,19 +1490,19 @@ msgstr "Voorinstelling “%1” verwijderen?"
 #, kde-format
 msgctxt "@title:window"
 msgid "Import Terminal Preset"
-msgstr ""
+msgstr "Terminalvoorinstelling importeren"
 
 #: src/declarative/settings/PresetsSettings.qml:557
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Kwi Launch Presets (*.preset)"
-msgstr ""
+msgstr "Kwi opstartvoorinstellingen (*.preset)"
 
 #: src/declarative/settings/PresetsSettings.qml:565
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Starting Folder"
-msgstr ""
+msgstr "Beginmap kiezen"
 
 #: src/declarative/settings/TerminalSettings.qml:20
 #, kde-format
@@ -1512,7 +1514,7 @@ msgstr "Terminal"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Application title"
-msgstr ""
+msgstr "Toepassingstitel"
 
 #: src/declarative/settings/TerminalSettings.qml:83
 #, kde-format
@@ -1530,7 +1532,7 @@ msgstr "Mapnaam"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Directory path"
-msgstr ""
+msgstr "Pad van map"
 
 #: src/declarative/settings/TerminalSettings.qml:103
 #, kde-format
@@ -1548,25 +1550,25 @@ msgstr "Hostnaam"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Host name (short)"
-msgstr ""
+msgstr "Hostnaam (kort)"
 
 #: src/declarative/settings/TerminalSettings.qml:123
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Opening brace: {"
-msgstr ""
+msgstr "Openingsaccolade: {"
 
 #: src/declarative/settings/TerminalSettings.qml:129
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Closing brace: }"
-msgstr ""
+msgstr "Sluitingsaccolade: }"
 
 #: src/declarative/settings/TerminalSettings.qml:136
 #, kde-format
 msgctxt "@title:group"
 msgid "Session Titles"
-msgstr ""
+msgstr "Sessietitels"
 
 #: src/declarative/settings/TerminalSettings.qml:139
 #, kde-format
@@ -1578,7 +1580,7 @@ msgstr "Opmaak tabbladtitels:"
 #, kde-format
 msgctxt "@info"
 msgid "Renamed tabs keep their names."
-msgstr ""
+msgstr "Hernoemde tabbladen behouden hun namen."
 
 #: src/declarative/settings/TerminalSettings.qml:171
 #: src/declarative/settings/TerminalSettings.qml:241
@@ -1604,7 +1606,7 @@ msgstr "Opmaak titel extern tabblad:"
 #, kde-format
 msgctxt "@option:check"
 msgid "Use application title for the window"
-msgstr ""
+msgstr "Toepassingstitel voor het venster gebruiken"
 
 #: src/declarative/settings/TerminalSettings.qml:295
 #, kde-format
@@ -1640,7 +1642,7 @@ msgstr "Onbeperkt"
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Retained lines"
-msgstr ""
+msgstr "Behouden lijnen"
 
 #: src/declarative/settings/TerminalSettings.qml:340
 #, kde-format
@@ -1654,13 +1656,13 @@ msgstr[1] "Regels"
 #, kde-format
 msgctxt "@title:group"
 msgid "Monitoring"
-msgstr ""
+msgstr "Monitoring"
 
 #: src/declarative/settings/TerminalSettings.qml:351
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Silence timeout (seconds):"
-msgstr ""
+msgstr "Tijdslimiet voor stilte (seconden):"
 
 #: src/declarative/settings/TerminalSettings.qml:370
 #, kde-format
@@ -1696,7 +1698,7 @@ msgstr "Onderstrepen"
 #, kde-format
 msgctxt "@option:check"
 msgid "Blink cursor"
-msgstr ""
+msgstr "Cursor laten knipperen"
 
 #: src/declarative/TerminalPane.qml:18
 #, kde-format
@@ -1714,31 +1716,31 @@ msgstr "Terminal"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Find in terminal…"
-msgstr ""
+msgstr "Zoek in terminal…"
 
 #: src/declarative/TerminalSearchBar.qml:71
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Find in terminal"
-msgstr ""
+msgstr "Zoek in terminal"
 
 #: src/declarative/TerminalSearchBar.qml:135
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Searching terminal output"
-msgstr ""
+msgstr "Terminaluitvoer doorzoeken"
 
 #: src/declarative/TerminalSearchBar.qml:152
 #, kde-format
 msgctxt "@action:button"
 msgid "Next Match"
-msgstr ""
+msgstr "Volgende overeenkomst"
 
 #: src/declarative/TerminalSearchBar.qml:166
 #, kde-format
 msgctxt "@action:button"
 msgid "Previous Match"
-msgstr ""
+msgstr "Vorige overeenkomst"
 
 #: src/declarative/TerminalSearchBar.qml:180
 #, kde-format
@@ -1750,19 +1752,19 @@ msgstr "Zoekbalk sluiten"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Monitoring activity and silence"
-msgstr ""
+msgstr "Activiteit en stilte worden gemonitord"
 
 #: src/declarative/TerminalTabButton.qml:25
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Monitoring activity"
-msgstr ""
+msgstr "Activiteit worden gemonitord"
 
 #: src/declarative/TerminalTabButton.qml:25
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Monitoring silence"
-msgstr ""
+msgstr "Stilte worden gemonitord"
 
 #: src/declarative/TerminalTabButton.qml:33
 #, kde-format
@@ -1805,13 +1807,13 @@ msgstr "Gepauzeerd"
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "%1, needs attention"
-msgstr ""
+msgstr "%1, heeft aandacht nodig"
 
 #: src/declarative/TerminalTabButton.qml:67 src/kpart/Part.cpp:441
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "%1, new output"
-msgstr ""
+msgstr "%1, nieuwe uitvoer"
 
 #: src/declarative/TerminalTabButton.qml:120
 #, kde-format
@@ -1823,40 +1825,40 @@ msgstr "%1 sluiten"
 #, kde-format
 msgctxt "@action:button"
 msgid "Scroll Tabs Left"
-msgstr ""
+msgstr "Tabbladen naar links schuiven"
 
 #: src/declarative/TerminalTabs.qml:428
 #, kde-format
 msgctxt "@action:button"
 msgid "Scroll Tabs Right"
-msgstr ""
+msgstr "Tabbladen naar rechts schuiven"
 
 #: src/DesktopIntegration.cpp:77
 #, kde-format
 msgid "Terminal Notification"
-msgstr ""
+msgstr "Terminalmelding"
 
 #: src/DesktopIntegration.cpp:81
 #, kde-format
 msgid "Terminal Activity"
-msgstr ""
+msgstr "Terminalactiviteit"
 
 #: src/DesktopIntegration.cpp:81
 #, kde-format
 msgid "New output in %1"
-msgstr ""
+msgstr "Nieuwe uitvoer in %1"
 
 #: src/DesktopIntegration.cpp:87
 #, kde-format
 msgid "Terminal Silence"
-msgstr ""
+msgstr "Terminalstilte"
 
 #: src/DesktopIntegration.cpp:88
 #, kde-format
 msgid "No output in %2 for %1 second"
 msgid_plural "No output in %2 for %1 seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Geen uitvoer in %2 gedurende %1 seconde"
+msgstr[1] "Geen uitvoer in %2 gedurende %1 seconden"
 
 #: src/DesktopIntegration.cpp:174 src/DesktopIntegration.cpp:200
 #, kde-format
@@ -1866,27 +1868,27 @@ msgstr "Deze terminal is niet langer beschikbaar."
 #: src/DesktopIntegration.cpp:180
 #, kde-format
 msgid "Choose a local file to save terminal output."
-msgstr ""
+msgstr "Kies een lokaal bestand om terminaluitvoer op te slaan."
 
 #: src/DesktopIntegration.cpp:190
 #, kde-format
 msgid "Could not save terminal output: %1"
-msgstr ""
+msgstr "Kon terminaluitvoer niet opslaan: %1"
 
 #: src/DesktopIntegration.cpp:208
 #, kde-format
 msgid "The terminal's current folder is no longer available."
-msgstr ""
+msgstr "De huidige map van de terminal is niet langer beschikbaar."
 
 #: src/DesktopIntegration.cpp:239
 #, kde-format
 msgid "Could not launch the desktop application: %1"
-msgstr ""
+msgstr "Kon de bureaubladtoepassing niet starten: %1"
 
 #: src/DesktopIntegration.cpp:274
 #, kde-format
 msgid "Could not open the link: %1"
-msgstr ""
+msgstr "Kan de koppeling niet openen: %1"
 
 #: src/DesktopIntegration.cpp:283
 #, kde-format
@@ -1921,7 +1923,7 @@ msgstr "Plakken"
 #: src/kpart/Part.cpp:665
 #, kde-format
 msgid "The supplied terminal descriptor is invalid."
-msgstr ""
+msgstr "De opgegeven terminaldescriptor is ongeldig."
 
 #: src/kpart/Part.cpp:770
 #, kde-format
@@ -1976,7 +1978,7 @@ msgstr "Tabblad sluiten"
 #: src/kpart/Part.cpp:915
 #, kde-format
 msgid "Configure Kwi…"
-msgstr ""
+msgstr "Kwi configureren…"
 
 #: src/kpart/Part.cpp:920
 #, kde-format
@@ -1986,7 +1988,7 @@ msgstr "Voorinstellingen beheren…"
 #: src/kpart/Part.cpp:924
 #, kde-format
 msgid "Edit Current Preset…"
-msgstr ""
+msgstr "Huidige voorinstelling bewerken…"
 
 #: src/kpart/Part.cpp:991
 #, kde-format
@@ -1996,12 +1998,12 @@ msgstr "Tabblad hernoemen"
 #: src/kpart/Part.cpp:992
 #, kde-format
 msgid "Tab name (leave empty to use the automatic title):"
-msgstr ""
+msgstr "Tabbladnaam (laat leeg om de automatische titel te gebruiken):"
 
 #: src/kpart/Part.cpp:1098
 #, kde-format
 msgid "Save Terminal Output"
-msgstr ""
+msgstr "Terminaluitvoer opslaan"
 
 #: src/kpart/Part.cpp:1103
 #, kde-format
@@ -2011,7 +2013,7 @@ msgstr "Tekstbestanden (*.txt)"
 #: src/kpart/Part.cpp:1118
 #, kde-format
 msgid "Close Running Command?"
-msgstr ""
+msgstr "Actieve commando sluiten?"
 
 #: src/kpart/Part.cpp:1125
 #, kde-format
@@ -2026,12 +2028,12 @@ msgstr "Terminal sluiten"
 #: src/main.cpp:33
 #, kde-format
 msgid "-e requires a program."
-msgstr ""
+msgstr "-e vereist een programma."
 
 #: src/main.cpp:37
 #, kde-format
 msgid "--preset requires a preset name."
-msgstr ""
+msgstr "--preset vereist een voorinstellingsnaam."
 
 #: src/main.cpp:83
 #, kde-format
@@ -2046,7 +2048,7 @@ msgstr "Een moderne en snelle terminal"
 #: src/main.cpp:87
 #, kde-format
 msgid "© 2026 Kwi contributors"
-msgstr ""
+msgstr "© 2026 medewerkers aan Kwi"
 
 #: src/main.cpp:90
 #, kde-format
