@@ -83,8 +83,8 @@ freebsd150_qt611:
           module["sources"] = [source for source in module["sources"] if source.get("dest") != "zig"]
           module["sources"].append({
               "type": "archive",
-              "url": "https://ziglang.org/download/0.17.0/zig-x86_64-freebsd-0.17.0.tar.xz",
-              "sha256": "a314f1cc92d098bd39caf9e5607a0de2a8fd0d00064776cb3fd5b3bee38a67c9",
+              "url": "https://ziglang.org/download/0.17.1/zig-x86_64-freebsd-0.17.1.tar.xz",
+              "sha256": "fd8b9728f05db2a9942fc1f18087c0e0d6dfccb7a51557b06cf026d3e4c78542",
               "dest": "zig",
           })
 
