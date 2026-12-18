@@ -14,9 +14,6 @@
 #include <QTest>
 
 #include <optional>
-#include <qcolor.h>
-#include <qpalette.h>
-#include <qtestcase.h>
 
 class TerminalColorsTest : public QObject
 {

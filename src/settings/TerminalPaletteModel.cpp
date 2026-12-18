@@ -21,13 +21,8 @@
 #include <QUuid>
 #include <QVariant>
 #include <algorithm>
-#include <kconfiggroup.h>
 #include <memory>
 #include <optional>
-#include <qcolor.h>
-#include <qhashfunctions.h>
-#include <qlist.h>
-#include <qlogging.h>
 
 namespace Kwi
 {

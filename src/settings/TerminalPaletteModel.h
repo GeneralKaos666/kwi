@@ -11,7 +11,6 @@
 #include <QVariantList>
 #include <QVariantMap>
 #include <QtQmlIntegration/qqmlintegration.h>
-#include <qcolor.h>
 
 namespace Kwi
 {
