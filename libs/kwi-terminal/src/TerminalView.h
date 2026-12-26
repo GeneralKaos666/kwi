@@ -352,7 +352,7 @@ public:
 
     /*!
      * \qmlmethod list<var> TerminalView::links()
-     * Returns the links in the visible viewport, with duplicate URLs removed.
+     * Returns visible links in screen order. For repeated URLs, the first label is used.
      * Each entry has a \c url and a \c label string. This includes both explicit
      * terminal hyperlinks and links detected in text.
      */
@@ -571,11 +571,6 @@ private:
     bool handleSelectionKey(QKeyEvent *event);
     [[nodiscard]] QPoint cellAt(QPointF position) const;
     [[nodiscard]] QPointF terminalPosition(QPointF position) const;
-    enum class LinkPurpose {
-        Activation,
-        Selection,
-    };
-    QUrl linkAtCell(const GhosttyQt::Frame &frame, QPoint cell, QRegion *cells, LinkPurpose purpose) const;
     [[nodiscard]] QUrl linkAtPosition(QPointF position, QRegion *cells = nullptr) const;
     bool reportMouse(QMouseEvent *event, bool release, bool motion);
     bool shouldReportMouse(Qt::KeyboardModifiers modifiers) const;

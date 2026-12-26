@@ -74,6 +74,7 @@ struct Frame {
     quint64 terminalId{0}; // Producer identity. Generations are local to this terminal.
     QVector<QVector<Cell>> rows;
     QVector<bool> rowWrapped;
+    QVector<bool> rowHasLinks;
     bool firstRowContinuation{false};
     QVector<quint64> rowVersions;
     QVector<std::array<quint64, 2>> rowIdentities;

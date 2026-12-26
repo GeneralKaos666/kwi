@@ -42,6 +42,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 #include <QUrl>
+#include <QVariantMap>
 #include <QWheelEvent>
 #include <QtMath>
 #include <QtQuickTest/quicktest.h>
@@ -179,6 +180,8 @@ private Q_SLOTS:
     void linkHoverAndActivation();
     void markdownLinks_data();
     void markdownLinks();
+    void adjacentLinks();
+    void linksInsidePaths();
     void dragBackToLink();
     void wordSelectionAfterRedraw();
     void wordSelectionWhileScrolling();
@@ -664,6 +667,51 @@ void TerminalInputTest::markdownLinks()
     QCOMPARE(opened.at(0).first().toUrl(), first);
     QCOMPARE(opened.at(1).first().toUrl(), second);
     QCOMPARE(fixture.view.links().size(), first == second ? 1 : 2);
+}
+
+// A wrapped hyperlink stays separate from the URLs on either side.
+void TerminalInputTest::adjacentLinks()
+{
+    InputFixture fixture;
+    fixture.view.setSize(fixture.view.sizeForGrid(20, 4));
+    QVERIFY(QTest::qWaitForWindowExposed(&fixture.window));
+    QVERIFY(QQuickTest::qWaitForPolish(&fixture.view));
+
+    fixture.session.feed(
+        "https://kde.org/\x1b]8;;https://qt.io/\x07"
+        "Documentation\x1b]8;;\x07https://kde.org/");
+    const auto links = fixture.view.links();
+    const QUrl kde{QStringLiteral("https://kde.org/")};
+    const QUrl qt{QStringLiteral("https://qt.io/")};
+    QCOMPARE(links.size(), 2);
+    QCOMPARE(links.first().toMap().value(QStringLiteral("url")).toUrl(), kde);
+    QCOMPARE(links.last().toMap().value(QStringLiteral("url")).toUrl(), qt);
+    QCOMPARE(links.last().toMap().value(QStringLiteral("label")).toString(), QStringLiteral("Documentation"));
+
+    QVERIFY(QQuickTest::qWaitForPolish(&fixture.view));
+    QCOMPARE(fixture.hoveredLinkAt(fixture.position()), kde);
+    QCOMPARE(fixture.hoveredLinkAt(fixture.position(0.5, 1.5)), qt);
+    QCOMPARE(fixture.hoveredLinkAt(fixture.position(10.5, 1.5)), kde);
+
+    QTest::mouseDClick(&fixture.window, Qt::LeftButton, Qt::NoModifier, fixture.position().toPoint());
+    QCOMPARE(fixture.view.selectedText(), QStringLiteral("https://kde.org/"));
+}
+
+// A link inside a path takes precedence over the path.
+void TerminalInputTest::linksInsidePaths()
+{
+    InputFixture fixture;
+    QVERIFY(QTest::qWaitForWindowExposed(&fixture.window));
+    fixture.session.feed(
+        "'/tmp/one \x1b]8;;https://qt.io/\x07link\x1b]8;;\x07 two'\r\n"
+        "/tmp/https://kde.org/");
+    QVERIFY(QQuickTest::qWaitForPolish(&fixture.view));
+
+    QCOMPARE(fixture.view.links().size(), 2);
+    QVERIFY(fixture.hoveredLinkAt(fixture.position(2.5)).isEmpty());
+    QCOMPARE(fixture.hoveredLinkAt(fixture.position(11.5)), QUrl(QStringLiteral("https://qt.io/")));
+    QVERIFY(fixture.hoveredLinkAt(fixture.position(1.5, 1.5)).isEmpty());
+    QCOMPARE(fixture.hoveredLinkAt(fixture.position(6.5, 1.5)), QUrl(QStringLiteral("https://kde.org/")));
 }
 
 // Dragging back to the start of a selection doesn't open a link.

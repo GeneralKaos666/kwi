@@ -717,6 +717,7 @@ public:
         frame.cellPixels = cellPixels;
         frame.rows.resize(height);
         frame.rowWrapped.resize(height);
+        frame.rowHasLinks.resize(height);
         frame.rowVersions.resize(height);
         frame.rowIdentities.resize(height);
         frame.background = QColor::fromRgb(rgb(colors.background));
@@ -789,9 +790,8 @@ public:
             cells.reserve(cols);
             GhosttyRow rawRow{0};
             ghostty_render_state_row_get(rowIterator, GHOSTTY_RENDER_STATE_ROW_DATA_RAW, &rawRow);
-            bool wrap{false};
-            ghostty_row_get(rawRow, GHOSTTY_ROW_DATA_WRAP, &wrap);
-            frame.rowWrapped[y] = wrap;
+            ghostty_row_get(rawRow, GHOSTTY_ROW_DATA_WRAP, &frame.rowWrapped[y]);
+            ghostty_row_get(rawRow, GHOSTTY_ROW_DATA_HYPERLINK, &frame.rowHasLinks[y]);
             GhosttyRowSemanticPrompt prompt{};
             ghostty_row_get(rawRow, GHOSTTY_ROW_DATA_SEMANTIC_PROMPT, &prompt);
 
