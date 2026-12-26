@@ -177,6 +177,8 @@ private Q_SLOTS:
     void alternateScrollHonorsMode();
     void readOnlyBlocksWheelInput();
     void linkHoverAndActivation();
+    void markdownLinks_data();
+    void markdownLinks();
     void dragBackToLink();
     void wordSelectionAfterRedraw();
     void wordSelectionWhileScrolling();
@@ -621,6 +623,47 @@ void TerminalInputTest::linkHoverAndActivation()
     QCoreApplication::sendEvent(&fixture.view, &leave);
     QVERIFY(fixture.view.hoveredLink().isEmpty());
     QVERIFY(!fixture.session.isActive());
+}
+
+void TerminalInputTest::markdownLinks_data()
+{
+    QTest::addColumn<QByteArray>("text");
+    QTest::addColumn<QUrl>("first");
+    QTest::addColumn<QUrl>("second");
+
+    const QUrl kde{QStringLiteral("https://kde.org/")};
+    QTest::newRow("same-url") << QByteArray("[https://kde.org/](https://kde.org/)") << kde << kde;
+    QTest::newRow("different-urls") << QByteArray("[https://kde.org](https://[::1]/a_(b))") << QUrl(QStringLiteral("https://kde.org"))
+                                    << QUrl(QStringLiteral("https://[::1]/a_(b)"));
+    QTest::newRow("adjacent-links") << QByteArray("[KDE](https://kde.org/)[Qt](https://qt.io/)") << kde << QUrl(QStringLiteral("https://qt.io/"));
+}
+
+// Each URL in raw Markdown can be opened separately.
+void TerminalInputTest::markdownLinks()
+{
+    QFETCH(QByteArray, text);
+    QFETCH(QUrl, first);
+    QFETCH(QUrl, second);
+
+    InputFixture fixture;
+    constexpr int columns = 20;
+    fixture.view.setSize(fixture.view.sizeForGrid(columns, 4));
+    QVERIFY(QTest::qWaitForWindowExposed(&fixture.window));
+    QVERIFY(QQuickTest::qWaitForPolish(&fixture.view));
+    fixture.session.feed(text);
+    QVERIFY(QQuickTest::qWaitForPolish(&fixture.view));
+
+    QSignalSpy opened{&fixture.view, &TerminalView::linkActivated};
+
+    for (const auto offset : {text.indexOf("https://"), text.lastIndexOf("https://")}) {
+        const auto point = fixture.position(offset % columns + 0.5, offset / columns + 0.5);
+        QTest::mouseClick(&fixture.window, Qt::LeftButton, Qt::ControlModifier, point.toPoint());
+    }
+
+    QCOMPARE(opened.size(), 2);
+    QCOMPARE(opened.at(0).first().toUrl(), first);
+    QCOMPARE(opened.at(1).first().toUrl(), second);
+    QCOMPARE(fixture.view.links().size(), first == second ? 1 : 2);
 }
 
 // Dragging back to the start of a selection doesn't open a link.

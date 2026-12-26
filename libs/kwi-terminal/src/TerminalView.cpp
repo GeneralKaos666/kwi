@@ -37,6 +37,7 @@
 #include <QQuickWindow>
 #include <QRegularExpression>
 #include <QScopedValueRollback>
+#include <QStringView>
 #include <QStyleHints>
 #include <QVector>
 #include <QWheelEvent>
@@ -105,6 +106,31 @@ QString trimLinkPunctuation(QString text)
     return text;
 }
 
+qsizetype urlEnd(QStringView line, qsizetype start)
+{
+    QString closingBrackets;
+
+    for (qsizetype i{start}; i < line.size(); ++i) {
+        const QChar ch{line.at(i)};
+
+        if (ch.isSpace() || QStringLiteral("<>\"'").contains(ch)) {
+            return i;
+        }
+
+        if (QStringLiteral("([{").contains(ch)) {
+            closingBrackets.append(ch.mirroredChar());
+        } else if (QStringLiteral(")]}").contains(ch)) {
+            if (!closingBrackets.endsWith(ch)) {
+                return i;
+            }
+
+            closingBrackets.chop(1);
+        }
+    }
+
+    return line.size();
+}
+
 QVector<TextLink> textLinks(const QString &line, const QString &directory, bool clippedStart, bool clippedEnd, std::optional<qsizetype> position = std::nullopt)
 {
     // A clipped quoted path can look like several complete paths.
@@ -114,20 +140,34 @@ QVector<TextLink> textLinks(const QString &line, const QString &directory, bool 
     QVector<TextLink> result;
     static const QRegularExpression urls(
         QStringLiteral(
-            R"(\b(?:[a-z][a-z0-9+.-]*://|www\.)[^\s<>"']+|mailto:[^\s<>"']+|[a-z0-9.!#$%&*+/=?^_{}|~-]+@[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,63})"),
+            R"((\b(?:[a-z][a-z0-9+.-]*://|www\.)|mailto:)[^\s<>"'()\[\]{}]*|[a-z0-9.!#$%&*+/=?^_{}|~-]+@[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,63})"),
         QRegularExpression::CaseInsensitiveOption);
+
     auto matches = urls.globalMatch(line);
+    qsizetype end{0};
 
     while (matches.hasNext()) {
         const auto match = matches.next();
+        const qsizetype start{match.capturedStart()};
 
-        if ((clippedStart && match.capturedStart() == 0) || (clippedEnd && match.capturedEnd() == line.size())) {
+        if (start < end) {
             continue;
         }
 
-        const QString label{trimLinkPunctuation(match.captured())};
+        if (position && *position < start) {
+            break;
+        }
 
-        if (position && (*position < match.capturedStart() || *position >= match.capturedStart() + label.size())) {
+        const qsizetype prefixLength{match.capturedLength(1)};
+        end = prefixLength > 0 ? urlEnd(line, match.capturedEnd()) : match.capturedEnd();
+
+        if ((position && *position >= end) || (clippedStart && start == 0) || (clippedEnd && end == line.size())) {
+            continue;
+        }
+
+        const QString label{trimLinkPunctuation(line.mid(start, end - start))};
+
+        if (label.size() <= prefixLength || (position && *position >= start + label.size())) {
             continue;
         }
 
@@ -137,7 +177,11 @@ QVector<TextLink> textLinks(const QString &line, const QString &directory, bool 
                        QUrl::StrictMode};
 
         if (url.isValid() && !url.scheme().isEmpty()) {
-            result.append({match.capturedStart(), label.size(), url, label});
+            result.append({start, label.size(), url, label});
+
+            if (position) {
+                return result;
+            }
         }
     }
 
