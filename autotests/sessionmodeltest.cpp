@@ -14,6 +14,7 @@
 #include <QAbstractItemModelTester>
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QGuiApplication>
 #include <QLatin1String>
 #include <QObject>
@@ -51,6 +52,7 @@ private Q_SLOTS:
     void removesNaturallyExitedSession_data();
     void removesNaturallyExitedSession();
     void inheritsWorkingDirectory();
+    void removedWorkingDirectory();
     void moveAndLastUsedPreserveIdentity();
     void closesMixedPaneStates_data();
     void closesMixedPaneStates();
@@ -337,6 +339,53 @@ void TabModelTest::inheritsWorkingDirectory()
     QSignalSpy closed{&model, &TabModel::allClosed};
     model.closeAll(true);
     QTRY_COMPARE_WITH_TIMEOUT(closed.size(), 1, 5000);
+}
+
+// New tabs and panes start at home after the shell's directory is removed, even if its name is reused.
+void TabModelTest::removedWorkingDirectory()
+{
+    QTemporaryDir directory{QDir{QDir::tempPath()}.canonicalPath() + QStringLiteral("/sessionmodeltest-XXXXXX")};
+    QVERIFY(directory.isValid());
+    const auto path = directory.filePath(QStringLiteral("project (deleted)"));
+    QVERIFY(QDir().mkdir(path));
+    QVERIFY(QDir().mkdir(path + QStringLiteral(" (deleted)")));
+    const auto home = QDir::home().canonicalPath();
+
+    TerminalSettings settings;
+    settings.setDefaultPreset(m_shellPreset);
+    TerminalPresets presets{&settings};
+    TabModel model{&settings, &presets};
+    QVERIFY(model.launchTab({.directory = path}));
+    auto *first = model.currentSession();
+    QTRY_COMPARE(first->state(), Session::State::Running);
+    QSignalSpy refreshed{first, &Session::processInfoRefreshed};
+    first->refreshProcessInfo();
+    QTRY_COMPARE(refreshed.size(), 1);
+    QCOMPARE(first->workingDirectory(), path);
+
+    QVERIFY(QDir().rmdir(path));
+    model.newTab();
+    auto *second = model.currentSession();
+    QVERIFY(second != first);
+    QTRY_COMPARE(second->state(), Session::State::Running);
+    QTRY_COMPARE(QFileInfo(second->workingDirectory()).canonicalFilePath(), home);
+
+    QVERIFY(QDir().mkdir(path));
+    model.activateSession(first);
+    first->refreshProcessInfo();
+    QTRY_COMPARE(refreshed.size(), 2);
+    QVERIFY(first->workingDirectory().isEmpty());
+
+    QVERIFY(model.splitPane(Qt::RightEdge));
+    auto *pane = model.currentSession();
+    QVERIFY(pane != first);
+    QTRY_COMPARE(pane->state(), Session::State::Running);
+    QTRY_COMPARE(QFileInfo(pane->workingDirectory()).canonicalFilePath(), home);
+    QCOMPARE(first->state(), Session::State::Running);
+
+    QSignalSpy closed{&model, &TabModel::allClosed};
+    model.closeAll(true);
+    QTRY_COMPARE(closed.size(), 1);
 }
 
 // Reordering tabs preserves the active session and the identity of the last-used tab.
