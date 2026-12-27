@@ -8,14 +8,11 @@ import QtQml.Models
 import QtQuick.Window
 import QtQuick.Controls as Controls
 import QtQuick.Layouts
-import QtQuick.Dialogs as Dialogs
 import Qt.labs.platform as Platform
 import org.kde.ki18n
 import org.kde.notification as KNotification
 import org.kde.kirigami as Kirigami
-import org.kde.kirigami.dialogs as KirigamiDialogs
 import org.kde.kirigami.actioncollection as AC
-import org.kde.kirigami.delegates as KirigamiDelegates
 import org.kde.kirigamiaddons.settings as Settings
 import org.kde.kwi
 import org.kde.kwi.terminal as TerminalComponents
@@ -119,24 +116,7 @@ Kirigami.ApplicationWindow {
 
     function showRename(tab: TerminalTab): void {
         renameDialog.targetTab = tab;
-        renameField.text = tab ? tab.customTitle : "";
         renameDialog.open();
-    }
-
-    function showChooser(links: bool): void {
-        chooserDialog.choosingLinks = links;
-        chooserDialog.entries = links ? terminal.links() : root.sessionModel.entries();
-        chooserDialog.open();
-    }
-
-    function chooseEntry(entry): void {
-        chooserDialog.close();
-
-        if (chooserDialog.choosingLinks) {
-            root.desktopIntegration.openUrl(entry.url);
-        } else {
-            root.sessionModel.currentIndex = root.sessionModel.indexOfTab(entry.tab);
-        }
     }
 
     function initialWindowSize(): size {
@@ -208,17 +188,11 @@ Kirigami.ApplicationWindow {
                 chooserDialog.reject();
             }
 
-            closeDialog.requestId = requestId;
-            closeDialog.scope = scope;
-            closeDialog.sessionTitle = title;
-            closeDialog.open();
+            closeDialog.prompt(requestId, scope, title);
         }
 
         function onCloseConfirmationCancelled(requestId: double): void {
-            if (closeDialog.requestId === requestId) {
-                closeDialog.requestId = 0;
-                closeDialog.close();
-            }
+            closeDialog.cancel(requestId);
         }
     }
 
@@ -371,7 +345,7 @@ Kirigami.ApplicationWindow {
         AC.ActionCollection.action: "search_tabs"
         enabled: root.terminalActionsEnabled
 
-        onTriggered: root.showChooser(false)
+        onTriggered: chooserDialog.showTabs()
     }
 
     Kirigami.Action {
@@ -602,7 +576,7 @@ Kirigami.ApplicationWindow {
         AC.ActionCollection.action: "open_link_chooser"
         enabled: root.terminalActionsEnabled
 
-        onTriggered: root.showChooser(true)
+        onTriggered: chooserDialog.showLinks()
     }
 
     Kirigami.Action {
@@ -1465,11 +1439,7 @@ Kirigami.ApplicationWindow {
 
                 onClosePaneRequested: session => root.sessionModel.closePane(session)
                 onPaneMenuRequested: position => paneMenu.popup(position.x, position.y)
-                onMultilinePasteRequested: (origin, text) => {
-                    pasteDialog.targetSession = origin;
-                    pasteDialog.pasteContent = text;
-                    pasteDialog.open();
-                }
+                onMultilinePasteRequested: (origin, text) => pasteDialog.prompt(origin, text)
 
                 onContextMenuRequested: (view, position) => {
                     terminalMenu.linkUrl = view.hoveredLink;
@@ -1618,178 +1588,6 @@ Kirigami.ApplicationWindow {
         }
     }
 
-    Kirigami.PromptDialog {
-        id: closeDialog
-
-        objectName: "closeConfirmation"
-
-        property double requestId: 0
-        property int scope: TabModel.Session
-        property string sessionTitle
-        property bool doNotAskAgain: false
-
-        parent: Controls.Overlay.overlay
-        preferredWidth: Kirigami.Units.gridUnit * 28
-        maximumWidth: Math.min(preferredWidth, absoluteMaximumWidth)
-        closePolicy: Controls.Popup.CloseOnEscape
-        dialogType: Kirigami.PromptDialog.Warning
-        title: scope === TabModel.Application ? KI18n.i18nc("@title:window", "Quit Kwi?") : scope === TabModel.Window ? KI18n.i18nc("@title:window", "Close All Terminals?") : scope === TabModel.Tab ? KI18n.i18nc("@title:window", "Close Tab?") : KI18n.i18nc("@title:window", "Close Pane?")
-        footer: PromptDialogFooter {
-            id: closeDialogFooter
-
-            actionRole: Controls.DialogButtonBox.DestructiveRole
-            onRejected: closeDialog.reject()
-
-            action: Kirigami.Action {
-                text: closeDialog.scope === TabModel.Application ? KI18n.i18nc("@action:button", "Quit Kwi") : closeDialog.scope === TabModel.Window ? KI18n.i18nc("@action:button", "Close All Terminals") : closeDialog.scope === TabModel.Tab ? KI18n.i18nc("@action:button", "Close Tab") : KI18n.i18nc("@action:button", "Close Pane")
-                icon.name: "window-close"
-
-                onTriggered: closeDialog.accept()
-            }
-
-            leadingComponent: Controls.CheckBox {
-                objectName: "closeDoNotAskAgain"
-                text: KI18n.i18nc("@option:check", "Do not ask again")
-                enabled: !root.appSettings.isConfirmCloseRunningImmutable
-                checked: closeDialog.doNotAskAgain
-
-                onToggled: closeDialog.doNotAskAgain = checked
-            }
-        }
-
-        Controls.Label {
-            id: closeMessage
-
-            objectName: "closeConfirmationMessage"
-            Layout.fillWidth: true
-            text: closeDialog.scope === TabModel.Application ? KI18n.i18nc("@info", "Quitting will stop commands in all windows.") : closeDialog.scope === TabModel.Window ? KI18n.i18nc("@info", "Closing this window will stop its running commands.") : closeDialog.scope === TabModel.Tab ? KI18n.i18nc("@info", "Closing “%1” will stop its running commands.", closeTitleMetrics.elidedText) : KI18n.i18nc("@info", "Closing “%1” will stop its running command.", closeTitleMetrics.elidedText)
-            textFormat: Text.PlainText
-            wrapMode: Text.Wrap
-
-            TextMetrics {
-                id: closeTitleMetrics
-
-                font: closeMessage.font
-                text: closeDialog.sessionTitle
-                elide: Text.ElideMiddle
-                elideWidth: closeMessage.width
-            }
-        }
-
-        onAboutToShow: doNotAskAgain = false
-        onOpened: closeDialogFooter.focusCancel()
-        onClosed: root.focusTerminal()
-        onAccepted: {
-            const acceptedRequest = requestId;
-            requestId = 0;
-            root.sessionModel.confirmClose(acceptedRequest, doNotAskAgain);
-        }
-
-        onRejected: {
-            const rejectedRequest = requestId;
-            requestId = 0;
-
-            if (rejectedRequest) {
-                root.sessionModel.cancelClose(rejectedRequest);
-            }
-        }
-    }
-
-    Kirigami.PromptDialog {
-        id: pasteDialog
-
-        objectName: "pasteConfirmation"
-
-        property string pasteContent
-        property var targetSession: null
-        property bool doNotAskAgain: false
-
-        parent: Controls.Overlay.overlay
-        preferredWidth: Kirigami.Units.gridUnit * 34
-        contentBottomPadding: Kirigami.Units.smallSpacing
-        closePolicy: Controls.Popup.CloseOnEscape
-        dialogType: Kirigami.PromptDialog.Warning
-        title: KI18n.i18nc("@title:window", "Paste Multiple Lines?")
-        footer: PromptDialogFooter {
-            id: pasteDialogFooter
-
-            onRejected: pasteDialog.reject()
-
-            action: Kirigami.Action {
-                text: KI18n.i18nc("@action:button", "Paste")
-                icon.name: "edit-paste"
-
-                onTriggered: pasteDialog.accept()
-            }
-
-            leadingComponent: Controls.CheckBox {
-                objectName: "pasteDoNotAskAgain"
-                text: KI18n.i18nc("@option:check", "Do not ask again")
-                enabled: !root.appSettings.isConfirmMultilinePasteImmutable
-                checked: pasteDialog.doNotAskAgain
-
-                onToggled: pasteDialog.doNotAskAgain = checked
-            }
-        }
-
-        ColumnLayout {
-            Layout.fillWidth: true
-            spacing: Kirigami.Units.largeSpacing
-
-            Controls.Label {
-                Layout.fillWidth: true
-                text: KI18n.i18nc("@info", "Pasting this text may run commands.")
-                wrapMode: Text.WordWrap
-            }
-
-            Controls.ScrollView {
-                Layout.fillWidth: true
-                Layout.preferredHeight: Math.min(Kirigami.Units.gridUnit * 12, root.height / 3)
-                contentWidth: availableWidth
-                Controls.ScrollBar.horizontal.policy: Controls.ScrollBar.AlwaysOff
-
-                Controls.TextArea {
-                    objectName: "pastePreview"
-                    text: TextFormatting.escapeBidiControls(pasteDialog.pasteContent.slice(0, 2000))
-                    textFormat: TextEdit.PlainText
-                    readOnly: true
-                    font.family: root.appSettings.fontFamily
-                    wrapMode: TextEdit.Wrap
-                    Accessible.name: KI18n.i18nc("@info:accessibility", "Paste preview")
-                }
-            }
-
-            Controls.Label {
-                Layout.fillWidth: true
-                visible: pasteDialog.pasteContent.length > 2000
-                text: KI18n.i18ncp("@info", "Showing the first character.", "Showing the first %1 characters.", 2000)
-                wrapMode: Text.WordWrap
-            }
-        }
-
-        onAboutToShow: doNotAskAgain = false
-        onOpened: pasteDialogFooter.focusCancel()
-        onClosed: root.focusTerminal()
-        onAccepted: {
-            if (targetSession && root.terminal && targetSession === root.terminal.session) {
-                if (doNotAskAgain) {
-                    root.appSettings.confirmMultilinePaste = false;
-                    root.appSettings.save();
-                }
-
-                targetSession.pasteApprovedText(pasteContent);
-            }
-
-            pasteContent = "";
-            targetSession = null;
-        }
-
-        onRejected: {
-            pasteContent = "";
-            targetSession = null;
-        }
-    }
-
     Controls.Menu {
         id: tabMenu
 
@@ -1856,153 +1654,48 @@ Kirigami.ApplicationWindow {
         }
     }
 
-    Kirigami.PromptDialog {
-        id: renameDialog
+    CloseDialog {
+        id: closeDialog
 
-        objectName: "renameDialog"
-
-        property TerminalTab targetTab: null
-
-        parent: Controls.Overlay.overlay
-        preferredWidth: Kirigami.Units.gridUnit * 26
-        closePolicy: Controls.Popup.CloseOnEscape
-        title: KI18n.i18nc("@title:window", "Rename Tab")
-        footer: PromptDialogFooter {
-            onRejected: renameDialog.reject()
-
-            action: Kirigami.Action {
-                text: KI18n.i18nc("@action:button", "Rename")
-                icon.name: "edit-rename"
-
-                onTriggered: renameDialog.accept()
-            }
-        }
-
-        ColumnLayout {
-            Layout.fillWidth: true
-
-            Controls.TextField {
-                id: renameField
-
-                objectName: "renameField"
-                Layout.fillWidth: true
-                maximumLength: 128
-                placeholderText: KI18n.i18nc("@info:placeholder", "Automatic title")
-                Accessible.name: KI18n.i18nc("@label:textbox", "Tab title")
-
-                onAccepted: renameDialog.accept()
-            }
-
-            Controls.Label {
-                Layout.fillWidth: true
-                text: KI18n.i18nc("@info", "Leave empty to use the automatic title.")
-                wrapMode: Text.WordWrap
-            }
-        }
-
-        onOpened: {
-            renameField.forceActiveFocus();
-            renameField.selectAll();
-        }
-
-        onAccepted: {
-            if (root.sessionModel.indexOfTab(targetTab) >= 0)
-                targetTab.customTitle = renameField.text;
-        }
-
-        onClosed: {
-            targetTab = null;
-            root.focusTerminal();
-        }
-    }
-
-    KirigamiDialogs.SearchDialog {
-        id: chooserDialog
-
-        objectName: "chooserDialog"
-
-        property bool choosingLinks: false
-        property var entries: []
-
-        parent: Controls.Overlay.overlay
-        height: Math.min(Kirigami.Units.gridUnit * 20, parent.height - topMargin - bottomMargin)
-        model: entries.filter(entry => (entry.label + (choosingLinks ? " " + entry.url : "")).toLocaleLowerCase().includes(text.toLocaleLowerCase()))
-        searchFieldPlaceholderText: choosingLinks ? KI18n.i18nc("@info:placeholder", "Filter links…") : KI18n.i18nc("@info:placeholder", "Filter tabs…")
-        emptyText: choosingLinks ? (entries.length === 0 ? KI18n.i18nc("@info", "No links in the visible terminal output.") : KI18n.i18nc("@info", "No matching links.")) : KI18n.i18nc("@info", "No matching tabs.")
-
-        footer: Controls.DialogButtonBox {
-            visible: chooserDialog.choosingLinks
-
-            Controls.Button {
-                objectName: "copyLinkButton"
-                Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.ActionRole
-                enabled: chooserDialog.currentItem !== null
-                text: KI18n.i18nc("@action:button", "Copy Link")
-                icon.name: "edit-copy"
-
-                onClicked: {
-                    root.terminal.copyLink((chooserDialog.currentItem as ChooserDelegate).modelData.url);
-                    chooserDialog.close();
-                }
-            }
-        }
-
-        component ChooserDelegate: Controls.ItemDelegate {
-            id: chooserDelegate
-
-            required property int index
-            required property var modelData
-
-            width: ListView.view.width
-            text: modelData.label
-            Accessible.description: entryTitle.subtitle
-            highlighted: ListView.isCurrentItem
-
-            contentItem: KirigamiDelegates.TitleSubtitle {
-                id: entryTitle
-
-                title: chooserDelegate.text
-                subtitle: chooserDialog.choosingLinks ? (chooserDelegate.modelData.url?.toString() ?? "") : (chooserDelegate.modelData.tab?.statusSummary ?? "")
-                selected: chooserDelegate.highlighted || chooserDelegate.down
-                font: chooserDelegate.font
-                subtitleFont: chooserDelegate.font
-                textFormat: Text.PlainText
-            }
-
-            onClicked: root.chooseEntry(modelData)
-        }
-
-        delegate: ChooserDelegate {}
-
-        onAccepted: {
-            if (currentItem)
-                (currentItem as ChooserDelegate).clicked();
-        }
+        appSettings: root.appSettings
+        sessionModel: root.sessionModel
 
         onClosed: root.focusTerminal()
     }
 
-    Dialogs.FileDialog {
+    PasteDialog {
+        id: pasteDialog
+
+        appSettings: root.appSettings
+        currentSession: root.terminal?.session ?? null
+
+        onClosed: root.focusTerminal()
+    }
+
+    RenameTabDialog {
+        id: renameDialog
+
+        sessionModel: root.sessionModel
+
+        onClosed: root.focusTerminal()
+    }
+
+    EntryChooser {
+        id: chooserDialog
+
+        sessionModel: root.sessionModel
+        terminal: root.terminal
+
+        onLinkActivated: link => root.desktopIntegration.openUrl(link)
+        onClosed: root.focusTerminal()
+    }
+
+    SaveOutputDialog {
         id: saveDialog
 
-        objectName: "saveOutputDialog"
+        desktopIntegration: root.desktopIntegration
 
-        property var targetSession: null
-
-        title: KI18n.i18nc("@title:window", "Save Terminal Output")
-        fileMode: Dialogs.FileDialog.SaveFile
-        defaultSuffix: "txt"
-        nameFilters: [KI18n.i18nc("@item:inlistbox", "Text files (*.txt)"), KI18n.i18nc("@item:inlistbox", "All files (*)")]
-
-        onAccepted: {
-            root.desktopIntegration.saveOutput(selectedFile, targetSession);
-            targetSession = null;
-            root.focusTerminal();
-        }
-
-        onRejected: {
-            targetSession = null;
-            root.focusTerminal();
-        }
+        onAccepted: root.focusTerminal()
+        onRejected: root.focusTerminal()
     }
 }

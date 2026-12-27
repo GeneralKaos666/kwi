@@ -71,6 +71,11 @@ if(BUILD_APP)
         declarative/components/NativeMenu.qml
         declarative/components/NativeMenuItem.qml
         declarative/components/LinkMenuItems.qml
+        declarative/dialogs/CloseDialog.qml
+        declarative/dialogs/EntryChooser.qml
+        declarative/dialogs/PasteDialog.qml
+        declarative/dialogs/RenameTabDialog.qml
+        declarative/dialogs/SaveOutputDialog.qml
         declarative/settings/KeyboardSettings.qml)
     list(APPEND kwi_ui_sources
         WindowManager.h WindowManager.cpp
