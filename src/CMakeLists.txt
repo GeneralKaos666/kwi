@@ -54,6 +54,7 @@ if(BUILD_APP)
     list(APPEND kwi_qml_files
         declarative/ActionDefinitions.qml
         declarative/Main.qml
+        declarative/TerminalDropArea.qml
         declarative/TerminalWorkspace.qml
         declarative/PaneContent.qml
         declarative/PaneDrag.qml

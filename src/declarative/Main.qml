@@ -971,21 +971,21 @@ Kirigami.ApplicationWindow {
         Accessible.ignored: true
 
         // Append tab drops not handled by a child drop area.
-        background: DropArea {
+        background: TerminalDropArea {
             objectName: "terminalWindowDropArea"
             enabled: root.terminalActionsEnabled && root.windowManager !== null
             keys: ["application/x-kwi-terminal-tab"]
 
             onEntered: event => {
                 event.accepted = root.windowManager !== null
-                    && root.windowManager.acceptsDrag(event.getDataAsString("application/x-kwi-terminal-tab"))
+                    && root.windowManager.acceptsDrag(dragToken(event))
                     && root.sessionModel.indexOfTab(root.windowManager.draggedTab) < 0;
             }
 
             onDropped: event => {
                 event.accepted = false;
 
-                if (root.windowManager !== null && root.windowManager.dropTab(event.getDataAsString("application/x-kwi-terminal-tab"), root.sessionModel, root.sessionModel.count))
+                if (root.windowManager !== null && root.windowManager.dropTab(dragToken(event), root.sessionModel, root.sessionModel.count))
                     event.accept(Qt.MoveAction);
             }
         }

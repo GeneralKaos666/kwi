@@ -282,7 +282,7 @@ RowLayout {
             }
         }
 
-        DropArea {
+        TerminalDropArea {
             id: tabDrop
 
             objectName: "terminalTabDropArea"
@@ -291,7 +291,6 @@ RowLayout {
             parent: root.view
             anchors.fill: parent
             z: 2
-            keys: ["application/x-kwi-terminal-tab", "application/x-kwi-terminal-pane"]
 
             readonly property real pointerX: tabDrag.local ? tabDrag.pointerPosition.x : drag.x
             readonly property bool reordering: containsDrag || tabDrag.local
@@ -345,16 +344,13 @@ RowLayout {
             readonly property int scrollDirection: !reordering || !root.overflowing ? 0 : pointerX < Kirigami.Units.gridUnit ? -1 : pointerX > width - Kirigami.Units.gridUnit ? 1 : 0
 
             onEntered: event => {
-                const token = event.getDataAsString(event.formats.includes("application/x-kwi-terminal-pane") ? "application/x-kwi-terminal-pane" : "application/x-kwi-terminal-tab");
-                event.accepted = root.dragController !== null && root.dragController.acceptsDrag(token);
+                event.accepted = root.dragController !== null && root.dragController.acceptsDrag(dragToken(event));
             }
 
             onDropped: event => {
                 event.accepted = false;
 
-                const token = event.getDataAsString(event.formats.includes("application/x-kwi-terminal-pane") ? "application/x-kwi-terminal-pane" : "application/x-kwi-terminal-tab");
-
-                if (root.dragController !== null && root.dragController.dropTab(token, root.sessions, insertionAt(event.x)))
+                if (root.dragController !== null && root.dragController.dropTab(dragToken(event), root.sessions, insertionAt(event.x)))
                     event.accept(Qt.MoveAction);
             }
 

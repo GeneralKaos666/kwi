@@ -7,7 +7,7 @@ import QtQuick
 import org.kde.kirigami as Kirigami
 import org.kde.kwi
 
-DropArea {
+TerminalDropArea {
     id: root
 
     required property WindowManager windowManager
@@ -16,7 +16,6 @@ DropArea {
     readonly property int edge: edgeAt(drag.x, drag.y)
 
     objectName: "paneDropArea"
-    keys: ["application/x-kwi-terminal-pane", "application/x-kwi-terminal-tab"]
 
     function edgeAt(x: real, y: real): int {
         const horizontal = x / width;
@@ -30,17 +29,15 @@ DropArea {
 
     onEntered: event => {
         event.accepted = false;
-        const token = event.getDataAsString(event.formats.includes("application/x-kwi-terminal-pane") ? "application/x-kwi-terminal-pane" : "application/x-kwi-terminal-tab");
 
-        if ((event.supportedActions & Qt.MoveAction) !== 0 && windowManager && windowManager.acceptsPaneDrop(token, sessions, session))
+        if ((event.supportedActions & Qt.MoveAction) !== 0 && windowManager && windowManager.acceptsPaneDrop(dragToken(event), sessions, session))
             event.accept(Qt.MoveAction);
     }
 
     onDropped: event => {
         event.accepted = false;
-        const token = event.getDataAsString(event.formats.includes("application/x-kwi-terminal-pane") ? "application/x-kwi-terminal-pane" : "application/x-kwi-terminal-tab");
 
-        if (windowManager && windowManager.dropPane(token, sessions, session, edgeAt(event.x, event.y)))
+        if (windowManager && windowManager.dropPane(dragToken(event), sessions, session, edgeAt(event.x, event.y)))
             event.accept(Qt.MoveAction);
     }
 
