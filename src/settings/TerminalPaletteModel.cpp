@@ -13,7 +13,6 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QGuiApplication>
-#include <QList>
 #include <QPalette>
 #include <QSet>
 #include <QStandardPaths>
@@ -21,6 +20,7 @@
 #include <QUuid>
 #include <QVariant>
 #include <algorithm>
+#include <array>
 #include <memory>
 #include <optional>
 
@@ -124,7 +124,7 @@ QVariantList TerminalPaletteModel::entries() const
                 continue;
             }
 
-            const auto palette = loadTerminalPaletteFile(file.filePath(), QGuiApplication::palette());
+            const auto palette = loadTerminalPaletteFile(file.filePath());
 
             if (!palette) {
                 continue;
@@ -182,7 +182,7 @@ bool TerminalPaletteModel::importScheme(const QUrl &url)
         return false;
     }
 
-    const auto palette = loadTerminalPaletteFile(source.filePath(), QGuiApplication::palette());
+    const auto palette = loadTerminalPaletteFile(source.filePath());
 
     if (!palette) {
         setError(i18nc("@info", "This file does not contain a valid terminal color scheme."));
@@ -278,8 +278,8 @@ QVariantMap TerminalPaletteModel::schemeData(const QString &id) const
             {QStringLiteral("editable"), entry.value(QStringLiteral("editable"))},
             {QStringLiteral("foreground"), palette->colors.foreground},
             {QStringLiteral("boldForeground"), palette->colors.boldForeground},
-            {QStringLiteral("selectionForeground"), palette->colors.selectionForeground},
             {QStringLiteral("background"), palette->colors.background},
+            {QStringLiteral("selectionForeground"), palette->colors.selectionForeground},
             {QStringLiteral("selectionBackground"), palette->colors.selectionBackground},
             {QStringLiteral("cursor"), palette->colors.cursor},
             {QStringLiteral("cursorText"), palette->colors.cursorText},
@@ -323,14 +323,14 @@ bool TerminalPaletteModel::saveScheme(const QString &id,
                                       const QString &name,
                                       const QColor &foreground,
                                       const QColor &background,
-                                      const QColor &selectionForeground,
-                                      const QColor &selectionBackground,
                                       const QVariantList &ansi,
                                       const QColor &boldForeground,
                                       bool createCopy,
                                       const QVariantMap &faintColors,
                                       const QColor &cursor,
-                                      const QColor &cursorText)
+                                      const QColor &cursorText,
+                                      const QColor &selectionForeground,
+                                      const QColor &selectionBackground)
 {
     const QString trimmedName{name.trimmed()};
     QString savedId{createCopy ? QString{} : id};
@@ -339,25 +339,21 @@ bool TerminalPaletteModel::saveScheme(const QString &id,
         return false;
     }
 
-    QList<QColor> colors{foreground, background, selectionForeground, selectionBackground};
-    colors.reserve(colors.size() + ansi.size() + faintColors.size());
+    const auto opaque = [](const QColor &color) {
+        return color.isValid() && color.alpha() == 255;
+    };
+    const std::array optionalColors{boldForeground, cursor, cursorText, selectionForeground, selectionBackground};
+    const bool validOverrides = std::ranges::all_of(optionalColors, [opaque](const QColor &color) {
+        return !color.isValid() || opaque(color);
+    });
+    const bool validAnsi = std::ranges::all_of(ansi, [opaque](const QVariant &value) {
+        return opaque(value.value<QColor>());
+    });
+    const bool validFaint = std::ranges::all_of(faintColors, [opaque](const QVariant &value) {
+        return value.isNull() || opaque(value.value<QColor>());
+    });
 
-    for (const auto &value : ansi) {
-        // Append converted colors directly without transform's lambda and output iterator.
-        // cppcheck-suppress useStlAlgorithm
-        colors.append(value.value<QColor>());
-    }
-
-    for (const auto &value : faintColors) {
-        if (!value.isNull()) {
-            colors.append(value.value<QColor>());
-        }
-    }
-
-    if ((boldForeground.isValid() && boldForeground.alpha() != 255) || ansi.size() != 16 || (cursor.isValid() && cursor.alpha() != 255)
-        || (cursorText.isValid() && cursorText.alpha() != 255) || std::any_of(colors.cbegin(), colors.cend(), [](const QColor &color) {
-               return !color.isValid() || color.alpha() != 255;
-           })) {
+    if (!opaque(foreground) || !opaque(background) || ansi.size() != 16 || !validAnsi || !validFaint || !validOverrides) {
         setError(i18nc("@info", "Choose opaque text, background, and terminal colors."));
 
         return false;
@@ -403,8 +399,6 @@ bool TerminalPaletteModel::saveScheme(const QString &id,
     KConfigGroup(&config, QStringLiteral("General")).writeEntry("Description", trimmedName);
     KConfigGroup(&config, QStringLiteral("Foreground")).writeEntry("Color", foreground);
     KConfigGroup(&config, QStringLiteral("Background")).writeEntry("Color", background);
-    KConfigGroup(&config, QStringLiteral("SelectionForeground")).writeEntry("Color", selectionForeground);
-    KConfigGroup(&config, QStringLiteral("SelectionBackground")).writeEntry("Color", selectionBackground);
 
     const auto writeOptionalColor = [&config](const QString &groupName, const QColor &color) {
         auto group = config.group(groupName);
@@ -416,6 +410,8 @@ bool TerminalPaletteModel::saveScheme(const QString &id,
         }
     };
     writeOptionalColor(QStringLiteral("ForegroundIntense"), boldForeground);
+    writeOptionalColor(QStringLiteral("SelectionForeground"), selectionForeground);
+    writeOptionalColor(QStringLiteral("SelectionBackground"), selectionBackground);
     writeOptionalColor(QStringLiteral("Cursor"), cursor);
     writeOptionalColor(QStringLiteral("CursorText"), cursorText);
 
@@ -425,7 +421,7 @@ bool TerminalPaletteModel::saveScheme(const QString &id,
 
     for (int index{0}; index < 16; ++index) {
         KConfigGroup(&config, QStringLiteral("Color%1%2").arg(index % 8).arg(index >= 8 ? QStringLiteral("Intense") : QString{}))
-            .writeEntry("Color", colors[index + 4]);
+            .writeEntry("Color", ansi.at(index).value<QColor>());
     }
 
     if (!config.sync()) {

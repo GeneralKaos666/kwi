@@ -121,13 +121,11 @@ QVector<QRgb> defaultAnsiColors(const QColor &background)
     return {colors.begin(), colors.end()};
 }
 
-TerminalColors defaultTerminalColors(const QPalette &palette, const QColor &foreground, const QColor &background)
+TerminalColors defaultTerminalColors(const QColor &foreground, const QColor &background)
 {
     TerminalColors result{};
     result.foreground = foreground;
     result.background = background;
-    result.selectionBackground = palette.color(QPalette::Active, QPalette::Highlight);
-    result.selectionForeground = palette.color(QPalette::Active, QPalette::HighlightedText);
     result.ansi = defaultAnsiColors(background);
 
     return result;
@@ -135,17 +133,29 @@ TerminalColors defaultTerminalColors(const QPalette &palette, const QColor &fore
 
 TerminalColors systemColors(const QPalette &palette)
 {
-    return defaultTerminalColors(palette, palette.color(QPalette::Active, QPalette::Text), palette.color(QPalette::Active, QPalette::Base));
+    return defaultTerminalColors(palette.color(QPalette::Active, QPalette::Text), palette.color(QPalette::Active, QPalette::Base));
 }
 }
 
-TerminalColors terminalColors(QStringView scheme, const QPalette &applicationPalette)
+TerminalColors terminalColors(QStringView scheme, const QPalette &applicationPalette, QString *path)
 {
-    if (const auto palette = loadTerminalPalette(scheme, applicationPalette)) {
-        return palette->colors;
+    const auto palette = loadTerminalPalette(scheme, applicationPalette);
+
+    if (path) {
+        *path = palette ? palette->path : ownedTerminalPalettePath(scheme);
     }
 
-    return systemColors(applicationPalette);
+    auto colors = palette ? palette->colors : systemColors(applicationPalette);
+
+    if (!colors.selectionForeground.isValid()) {
+        colors.selectionForeground = applicationPalette.color(QPalette::Active, QPalette::HighlightedText);
+    }
+
+    if (!colors.selectionBackground.isValid()) {
+        colors.selectionBackground = applicationPalette.color(QPalette::Active, QPalette::Highlight);
+    }
+
+    return colors;
 }
 
 QString canonicalTerminalPaletteId(QStringView id)
@@ -177,7 +187,7 @@ std::optional<TerminalPalette> loadTerminalPalette(QStringView id, const QPalett
     for (const auto &path : paths) {
         // Return the loaded palette; any_of would need separate result storage.
         // cppcheck-suppress useStlAlgorithm
-        if (auto palette = loadTerminalPaletteFile(path, applicationPalette)) {
+        if (auto palette = loadTerminalPaletteFile(path)) {
             return palette;
         }
     }
@@ -190,7 +200,7 @@ bool isValidTerminalPalette(QStringView id)
     return id == u"system" || id == u"dark" || id == u"light" || loadTerminalPalette(id, QPalette{}).has_value();
 }
 
-std::optional<TerminalPalette> loadTerminalPaletteFile(const QString &path, const QPalette &applicationPalette)
+std::optional<TerminalPalette> loadTerminalPaletteFile(const QString &path)
 {
     const QFileInfo file{path};
 
@@ -206,7 +216,7 @@ std::optional<TerminalPalette> loadTerminalPaletteFile(const QString &path, cons
         return std::nullopt;
     }
 
-    auto result = defaultTerminalColors(applicationPalette, foreground, background);
+    auto result = defaultTerminalColors(foreground, background);
     result.foreground.setAlpha(255);
     result.background.setAlpha(255);
 
@@ -235,26 +245,9 @@ std::optional<TerminalPalette> loadTerminalPaletteFile(const QString &path, cons
         }
     }
 
-    if (!readOptionalColor(QStringLiteral("Cursor"), result.cursor) || !readOptionalColor(QStringLiteral("CursorText"), result.cursorText)) {
-        return std::nullopt;
-    }
-
-    const auto readSelectionColor = [&config](const QString &name, QColor &color) {
-        const auto group = config.group(name);
-        QColor config_color = group.readEntry("Color", QColor{});
-
-        if (!config_color.isValid()) {
-            return !group.hasKey("Color");
-        }
-
-        color = config_color;
-        color.setAlpha(255);
-
-        return true;
-    };
-
-    if (!readSelectionColor(QStringLiteral("SelectionForeground"), result.selectionForeground)
-        || !readSelectionColor(QStringLiteral("SelectionBackground"), result.selectionBackground)) {
+    if (!readOptionalColor(QStringLiteral("Cursor"), result.cursor) || !readOptionalColor(QStringLiteral("CursorText"), result.cursorText)
+        || !readOptionalColor(QStringLiteral("SelectionForeground"), result.selectionForeground)
+        || !readOptionalColor(QStringLiteral("SelectionBackground"), result.selectionBackground)) {
         return std::nullopt;
     }
 

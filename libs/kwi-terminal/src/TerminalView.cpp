@@ -677,15 +677,13 @@ void TerminalView::setColorScheme(const QString &scheme)
         m_paletteWatch->removeFile(m_palettePath);
     }
 
-    const QPalette applicationPalette{QGuiApplication::palette()};
-    const auto palette = loadTerminalPalette(scheme, applicationPalette);
-    m_palettePath = palette ? palette->path : ownedTerminalPalettePath(scheme);
+    const auto colors = terminalColors(scheme, QGuiApplication::palette(), &m_palettePath);
 
     if (!m_palettePath.isEmpty()) {
         m_paletteWatch->addFile(m_palettePath);
     }
 
-    applyColors(palette ? palette->colors : terminalColors(u"system", applicationPalette));
+    applyColors(colors);
 
     Q_EMIT appearanceChanged();
 }

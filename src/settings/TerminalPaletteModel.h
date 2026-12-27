@@ -46,14 +46,14 @@ public:
                                 const QString &name,
                                 const QColor &foreground,
                                 const QColor &background,
-                                const QColor &selectionForeground,
-                                const QColor &selectionBackground,
                                 const QVariantList &ansi,
                                 const QColor &boldForeground = {},
                                 bool createCopy = false,
                                 const QVariantMap &faintColors = {},
                                 const QColor &cursor = {},
-                                const QColor &cursorText = {});
+                                const QColor &cursorText = {},
+                                const QColor &selectionForeground = {},
+                                const QColor &selectionBackground = {});
 
     Q_INVOKABLE void clearError();
 
