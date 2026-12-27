@@ -619,12 +619,10 @@ msgid "Close Tab?"
 msgstr "关闭标签页？"
 
 #: src/declarative/Main.qml:1636
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Close Pane"
+#, kde-format
 msgctxt "@title:window"
 msgid "Close Pane?"
-msgstr "关闭窗格"
+msgstr "关闭窗格？"
 
 #: src/declarative/Main.qml:1644
 #, kde-format
@@ -1510,17 +1508,13 @@ msgid "Faint Background"
 msgstr "淡色背景"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:407
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Cursor"
+#, kde-format
 msgctxt "@label:color"
 msgid "Cursor:"
-msgstr "光标"
+msgstr "光标："
 
 #: src/declarative/settings/ColorSchemeEditor.qml:409
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Cursor"
+#, kde-format
 msgctxt "@label:color"
 msgid "Cursor"
 msgstr "光标"
@@ -1529,13 +1523,13 @@ msgstr "光标"
 #, kde-format
 msgctxt "@label:color"
 msgid "Text under cursor:"
-msgstr ""
+msgstr "光标悬停的文本："
 
 #: src/declarative/settings/ColorSchemeEditor.qml:419
 #, kde-format
 msgctxt "@label:color"
 msgid "Text Under Cursor"
-msgstr ""
+msgstr "光标悬停的文本"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:427
 #, kde-format
@@ -2760,17 +2754,3 @@ msgstr "终端预设 %1 不可用。"
 #, kde-format
 msgid "The target terminal pane is no longer available."
 msgstr "目标终端窗格已不可用。"
-
-#~ msgctxt "@title:window"
-#~ msgid "Close Terminal?"
-#~ msgstr "关闭终端？"
-
-#~ msgctxt "@action:button"
-#~ msgid "Close Terminal"
-#~ msgstr "关闭终端"
-
-#~ msgid "Close Running Command?"
-#~ msgstr "关闭运行命令？"
-
-#~ msgid "Close Terminal"
-#~ msgstr "关闭终端"
