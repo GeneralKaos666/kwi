@@ -24,6 +24,13 @@ namespace Kwi
 {
 namespace
 {
+QList<QPointer<TerminalSession>> tabSnapshot(const TerminalTab *tab)
+{
+    const auto sessions = tab->sessions();
+
+    return {sessions.cbegin(), sessions.cend()};
+}
+
 std::unique_ptr<TerminalSession>
 makeSession(TerminalSettings *settings, TerminalPresets *presets, const LaunchRequest &request, const QString &presetName, bool hold = false)
 {
@@ -241,6 +248,11 @@ void TabModel::adoptTab(TerminalTab *tab, int index)
 
 void TabModel::watchSession(TerminalSession &session)
 {
+    if (m_pendingClose
+        && (m_pendingClose->scope == CloseScope::Window || (m_pendingClose->scope == CloseScope::Tab && m_pendingClose->tab == tabForSession(&session)))) {
+        cancelClose();
+    }
+
     connect(&session, &TerminalSession::exited, this, [this, &session] {
         if (!session.holdOpen() && session.state() != Session::State::Failed) {
             removeSession(&session);
@@ -563,17 +575,13 @@ void TabModel::closeTab(TerminalTab *tab, bool force)
     if (!force && m_settings->confirmCloseRunning()) {
         const auto serial = m_closeRequestSerial;
         const QPointer<TerminalTab> target{tab};
-        const auto sessions = tab->sessions();
-        const QList<QPointer<TerminalSession>> snapshot{sessions.cbegin(), sessions.cend()};
+        const auto snapshot = tabSnapshot(tab);
         checkRunningCommands(snapshot, this, [this, target, snapshot, serial](bool running) {
             if (serial != m_closeRequestSerial || !target || indexOfTab(target) < 0) {
                 return;
             }
 
-            const auto sessions = target->sessions();
-            const QList<QPointer<TerminalSession>> current{sessions.cbegin(), sessions.cend()};
-
-            if (snapshot != current) {
+            if (snapshot != tabSnapshot(target)) {
                 closeTab(target, false);
             } else if (m_settings->confirmCloseRunning() && running) {
                 requestCloseConfirmation(CloseScope::Tab, target->currentSession());

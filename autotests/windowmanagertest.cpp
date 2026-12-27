@@ -128,6 +128,8 @@ private Q_SLOTS:
     void splitLaunchOptions();
     void missingSplitTargets();
     void splitPreservesDialogFocus();
+    void staleCloseConfirmation_data();
+    void staleCloseConfirmation();
 };
 
 // Rearranging panes within a tab keeps the original terminal view.
@@ -653,6 +655,56 @@ void WindowManagerTest::splitPreservesDialogFocus()
     QTest::keyClick(window, Qt::Key_R);
     QCOMPARE(focused->property("text").toString(), QStringLiteral("r"));
     QVERIFY(QMetaObject::invokeMethod(dialog, "reject"));
+}
+
+// A close confirmation doesn't apply to terminals opened later.
+void WindowManagerTest::staleCloseConfirmation_data()
+{
+    QTest::addColumn<TabModel::CloseScope>("scope");
+    QTest::newRow("new-pane") << TabModel::CloseScope::Tab;
+    QTest::newRow("new-tab") << TabModel::CloseScope::Window;
+    QTest::newRow("new-window") << TabModel::CloseScope::Application;
+}
+
+void WindowManagerTest::staleCloseConfirmation()
+{
+    QFETCH(TabModel::CloseScope, scope);
+    Windows fixture;
+    fixture.settings.setConfirmCloseRunning(true);
+    auto *window = fixture.open();
+    QVERIFY(window);
+    auto *model = fixture.manager.sessions(window);
+    QSignalSpy asked{model, &TabModel::closeConfirmationRequested};
+    QSignalSpy cancelled{model, &TabModel::closeConfirmationCancelled};
+
+    if (scope == TabModel::CloseScope::Tab) {
+        model->closeTab(0);
+    } else if (scope == TabModel::CloseScope::Window) {
+        model->closeAll();
+    } else {
+        model->closeApplication();
+    }
+
+    QTRY_COMPARE(asked.size(), 1);
+    QCOMPARE(asked.constFirst().at(1).value<TabModel::CloseScope>(), scope);
+    const auto request = asked.constFirst().constFirst().toULongLong();
+
+    if (scope == TabModel::CloseScope::Tab) {
+        QVERIFY(model->splitPane(Qt::RightEdge));
+    } else if (scope == TabModel::CloseScope::Window) {
+        model->newTab();
+    } else {
+        window = fixture.open();
+        QVERIFY(window);
+    }
+
+    QPointer<TerminalSession> added{fixture.manager.sessions(window)->currentSession()};
+    QTRY_VERIFY(added && added->state() == Session::State::Running);
+    QCOMPARE(cancelled.size(), 1);
+    QCOMPARE(cancelled.constFirst().constFirst().toULongLong(), request);
+    model->confirmClose(request, true);
+    QVERIFY(fixture.settings.confirmCloseRunning());
+    QVERIFY(added && added->isActive());
 }
 
 int main(int argc, char **argv)

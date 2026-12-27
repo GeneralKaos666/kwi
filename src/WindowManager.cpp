@@ -533,6 +533,12 @@ WindowManager::WindowContext *WindowManager::createWindow()
         detach(context, tab);
     });
 
+    connect(context->sessions, &TabModel::sessionAdded, this, [this] {
+        if (m_quitRequester) {
+            m_quitRequester->cancelClose();
+        }
+    });
+
     connect(context->sessions, &TabModel::quitRequested, this, [this, context](bool force) {
         requestQuit(context, force);
     });
@@ -660,7 +666,6 @@ void WindowManager::requestQuit(WindowContext *context, bool force)
     const auto serial = ++m_quitRequestSerial;
 
     if (!force && m_settings->confirmCloseRunning()) {
-        m_quitRequester = context->sessions;
         const auto snapshot = sessionSnapshot();
         const QPointer<WindowContext> requester{context};
         checkRunningCommands(snapshot, this, [this, snapshot, requester, serial](bool running) {
@@ -671,6 +676,7 @@ void WindowManager::requestQuit(WindowContext *context, bool force)
             if (snapshot != sessionSnapshot()) {
                 requestQuit(requester, false);
             } else if (m_settings->confirmCloseRunning() && running) {
+                m_quitRequester = requester->sessions;
                 requester->sessions->requestCloseConfirmation(TabModel::CloseScope::Application);
             } else {
                 requestQuit(requester, true);

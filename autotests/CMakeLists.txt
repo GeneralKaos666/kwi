@@ -52,6 +52,7 @@ if(BUILD_APP)
         splitLaunchOptions
         missingSplitTargets
         splitPreservesDialogFocus
+        staleCloseConfirmation
     )
 
     kwi_add_application_test(clitest KF6::ConfigCore)
