@@ -43,6 +43,7 @@ if(BUILD_APP)
         movesPaneWithinTab
         movesPaneBetweenTabs
         movesPaneToTabBar
+        tabClosesDuringReorder
         mergesWholeTab
         rejectsInvalidDrags
         sourcePaneCloses

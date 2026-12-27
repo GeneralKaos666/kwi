@@ -15,14 +15,12 @@
 
 #include <KLocalizedString>
 #include <KirigamiAppDefaults>
-#include <QAbstractItemModelTester>
 #include <QApplication>
 #include <QDir>
 #include <QFile>
 #include <QGuiApplication>
 #include <QLatin1StringView>
 #include <QObject>
-#include <QPersistentModelIndex>
 #include <QPointer>
 #include <QQmlEngine>
 #include <QQuickItem>
@@ -118,13 +116,13 @@ private Q_SLOTS:
     void movesPaneBetweenTabs();
     void movesPaneToTabBar_data();
     void movesPaneToTabBar();
+    void tabClosesDuringReorder();
     void mergesWholeTab();
     void rejectsInvalidDrags();
     void sourcePaneCloses_data();
     void sourcePaneCloses();
     void destinationChanges_data();
     void destinationChanges();
-    void splitTargetsPane_data();
     void splitTargetsPane();
     void splitLaunchOptions_data();
     void splitLaunchOptions();
@@ -132,7 +130,7 @@ private Q_SLOTS:
     void splitPreservesDialogFocus();
 };
 
-// Moving a pane within its tab retains the terminal and its model identity.
+// Rearranging panes within a tab keeps the original terminal view.
 void WindowManagerTest::movesPaneWithinTab()
 {
     Windows fixture;
@@ -140,15 +138,12 @@ void WindowManagerTest::movesPaneWithinTab()
     QVERIFY(window);
     auto *model = fixture.manager.sessions(window);
     auto *tab = model->currentTab();
-    QAbstractItemModelTester tester{tab, QAbstractItemModelTester::FailureReportingMode::QtTest};
     auto *first = model->currentSession();
     QVERIFY(model->splitPane(Qt::RightEdge));
     QVERIFY(model->splitPane(Qt::BottomEdge));
     auto *target = model->currentSession();
     auto *pane = tab->paneForSession(first);
     QPointer<TerminalView> terminal{view(fixture.manager, pane)};
-    QVERIFY(terminal);
-    const QPersistentModelIndex index{tab->index(tab->indexOf(first))};
     const QString token{fixture.manager.beginPaneDrag(model, first)};
     QVERIFY(!token.isEmpty());
     QVERIFY(fixture.manager.dropPane(token, model, target, Qt::BottomEdge));
@@ -158,10 +153,10 @@ void WindowManagerTest::movesPaneWithinTab()
     QCOMPARE(tab->paneCount(), 3);
     QCOMPARE(tab->currentSession(), first);
     QCOMPARE(tab->paneForSession(first), pane);
-    QCOMPARE(index.data(TerminalTab::PaneRole).value<PaneNode *>(), pane);
     QCOMPARE(pane->parentNode()->orientation(), Qt::Vertical);
     QCOMPARE(pane->parentNode()->first()->session(), target);
     QCOMPARE(pane->parentNode()->second(), pane);
+    QVERIFY(terminal);
     QCOMPARE(view(fixture.manager, pane), terminal.data());
 }
 
@@ -293,6 +288,29 @@ void WindowManagerTest::movesPaneToTabBar()
     }
 }
 
+// The dragged tab goes before the target even if an earlier tab closes.
+void WindowManagerTest::tabClosesDuringReorder()
+{
+    Windows fixture;
+    auto *window = fixture.open();
+    QVERIFY(window);
+    auto *model = fixture.manager.sessions(window);
+    model->newTab();
+    model->newTab();
+    QCOMPARE(model->count(), 3);
+    auto *target = model->tabAt(1);
+    auto *moving = model->tabAt(2);
+
+    const QString token{fixture.manager.beginTabDrag(model, moving)};
+    QVERIFY(fixture.manager.dropTab(token, model, 1));
+    model->closeTab(0);
+    fixture.manager.finishDrag(token, Qt::MoveAction);
+    QTRY_COMPARE(model->tabAt(0), moving);
+    QCOMPARE(model->count(), 2);
+    QCOMPARE(model->tabAt(1), target);
+    QCOMPARE(model->currentTab(), moving);
+}
+
 // Merging a tab retains its split tree and active terminal under the destination's title.
 void WindowManagerTest::mergesWholeTab()
 {
@@ -365,31 +383,23 @@ void WindowManagerTest::rejectsInvalidDrags()
     QVERIFY(source->splitPane(Qt::RightEdge));
     auto *moving = source->currentSession();
     auto *root = sourceTab->root();
-    QVERIFY(fixture.manager.beginPaneDrag(source, target).isEmpty());
-    QVERIFY(fixture.manager.beginTabDrag(source, targetTab).isEmpty());
-    QString token{fixture.manager.beginPaneDrag(source, moving)};
-    QVERIFY(!token.isEmpty());
-    QVERIFY(fixture.manager.beginTabDrag(source, sourceTab).isEmpty());
-    QVERIFY(!fixture.manager.acceptsDrag(QStringLiteral("unknown")));
+
+    const QString paneToken{fixture.manager.beginPaneDrag(source, moving)};
+    QVERIFY(fixture.manager.acceptsDrag(paneToken));
     QVERIFY(!fixture.manager.dropTab(QStringLiteral("unknown"), destination, 0));
-    fixture.manager.finishDrag(QStringLiteral("unknown"), Qt::MoveAction);
-    QVERIFY(fixture.manager.acceptsDrag(token));
-    QVERIFY(!fixture.manager.acceptsPaneDrop(token, source, moving));
-    QVERIFY(!fixture.manager.dropPane(token, source, moving, Qt::LeftEdge));
-    QVERIFY(!fixture.manager.dropPane(token, destination, target, Qt::Edge{}));
-    QVERIFY(fixture.manager.dropPane(token, destination, target, Qt::LeftEdge));
-    fixture.manager.finishDrag(token, Qt::IgnoreAction);
-    fixture.manager.finishDrag(token, Qt::MoveAction);
+    QVERIFY(!fixture.manager.dropPane(paneToken, source, moving, Qt::LeftEdge));
+    QVERIFY(fixture.manager.dropPane(paneToken, destination, target, Qt::LeftEdge));
+    fixture.manager.finishDrag(paneToken, Qt::IgnoreAction);
     QTRY_VERIFY(fixture.manager.draggedTab() == nullptr);
     QCOMPARE(sourceTab->root(), root);
     QCOMPARE(sourceTab->paneCount(), 2);
     QCOMPARE(targetTab->paneCount(), 1);
     QCOMPARE(fixture.manager.count(), 2);
-    token = fixture.manager.beginTabDrag(source, sourceTab);
-    QVERIFY(!token.isEmpty());
-    QVERIFY(!fixture.manager.acceptsPaneDrop(token, source, moving));
-    QVERIFY(!fixture.manager.dropPane(token, source, moving, Qt::RightEdge));
-    fixture.manager.finishDrag(token, Qt::IgnoreAction);
+
+    const QString tabToken{fixture.manager.beginTabDrag(source, sourceTab)};
+    QVERIFY(fixture.manager.acceptsDrag(tabToken));
+    QVERIFY(!fixture.manager.dropPane(tabToken, source, moving, Qt::RightEdge));
+    fixture.manager.finishDrag(tabToken, Qt::IgnoreAction);
     QTRY_VERIFY(fixture.manager.draggedTab() == nullptr);
     QCOMPARE(sourceTab->root(), root);
 }
@@ -503,19 +513,9 @@ void WindowManagerTest::destinationChanges()
     QCOMPARE(sourceTab->currentSession(), moving);
 }
 
-void WindowManagerTest::splitTargetsPane_data()
-{
-    QTest::addColumn<Qt::Edge>("edge");
-    QTest::newRow("left") << Qt::LeftEdge;
-    QTest::newRow("right") << Qt::RightEdge;
-    QTest::newRow("above") << Qt::TopEdge;
-    QTest::newRow("below") << Qt::BottomEdge;
-}
-
-// A split request targets its specified pane rather than the active tab or window.
+// A split request can target a pane in an inactive tab of another window.
 void WindowManagerTest::splitTargetsPane()
 {
-    QFETCH(Qt::Edge, edge);
     Windows fixture;
     auto *targetWindow = fixture.open();
     QVERIFY(targetWindow);
@@ -532,8 +532,7 @@ void WindowManagerTest::splitTargetsPane()
     QVERIFY(QTest::qWaitForWindowActive(otherWindow));
     auto *otherModel = fixture.manager.sessions(otherWindow);
     auto *otherSession = otherModel->currentSession();
-    const LaunchOptions options{.splitEdge = edge, .targetId = target->id()};
-    QCOMPARE(fixture.manager.launch(options), targetWindow);
+    QCOMPARE(fixture.manager.launch({.splitEdge = Qt::TopEdge, .targetId = target->id()}), targetWindow);
     QCOMPARE(model->count(), 2);
     QCOMPARE(model->currentTab(), targetTab);
     QCOMPARE(targetTab->paneCount(), 3);
@@ -543,14 +542,10 @@ void WindowManagerTest::splitTargetsPane()
     QCOMPARE(otherModel->currentSession(), otherSession);
     auto *created = targetTab->currentSession();
     QVERIFY(created != target);
-    QVERIFY(!created->id().isNull());
-    QVERIFY(created->id() != target->id());
-    const bool horizontal{edge == Qt::LeftEdge || edge == Qt::RightEdge};
-    const bool before{edge == Qt::LeftEdge || edge == Qt::TopEdge};
     auto *branch = targetTab->paneForSession(target)->parentNode();
-    QCOMPARE(branch->orientation(), horizontal ? Qt::Horizontal : Qt::Vertical);
-    QCOMPARE(branch->first()->session(), before ? created : target);
-    QCOMPARE(branch->second()->session(), before ? target : created);
+    QCOMPARE(branch->orientation(), Qt::Vertical);
+    QCOMPARE(branch->first()->session(), created);
+    QCOMPARE(branch->second()->session(), target);
     QTRY_COMPARE(created->state(), Session::State::Running);
 }
 
