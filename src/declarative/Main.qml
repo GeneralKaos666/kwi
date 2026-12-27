@@ -1955,14 +1955,17 @@ Kirigami.ApplicationWindow {
 
             width: ListView.view.width
             text: modelData.label
-            Accessible.description: chooserDialog.choosingLinks ? (modelData.url?.toString() ?? "") : ""
+            Accessible.description: entryTitle.subtitle
             highlighted: ListView.isCurrentItem
 
             contentItem: KirigamiDelegates.TitleSubtitle {
+                id: entryTitle
+
                 title: chooserDelegate.text
-                subtitle: chooserDialog.choosingLinks ? (chooserDelegate.modelData.url?.toString() ?? "") : ""
+                subtitle: chooserDialog.choosingLinks ? (chooserDelegate.modelData.url?.toString() ?? "") : (chooserDelegate.modelData.tab?.statusSummary ?? "")
                 selected: chooserDelegate.highlighted || chooserDelegate.down
                 font: chooserDelegate.font
+                subtitleFont: chooserDelegate.font
                 textFormat: Text.PlainText
             }
 

@@ -520,15 +520,7 @@ WindowManager::WindowContext *WindowManager::createWindow()
         disposeWindow(context);
     });
 
-    connect(context->sessions, &TabModel::currentSessionChanged, this, &WindowManager::updateProgress);
-    connect(context->sessions, &TabModel::sessionAdded, context, [this, context](TerminalSession *session) {
-        connect(session, &TerminalSession::progressChanged, context, [this] {
-            updateProgress();
-        });
-    });
-    connect(context->sessions, &TabModel::sessionRemoved, context, [context](TerminalSession *session) {
-        disconnect(session, nullptr, context, nullptr);
-    });
+    connect(context->sessions, &TabModel::currentTabStatusChanged, this, &WindowManager::updateProgress);
 
     connect(context->sessions, &TabModel::newWindowRequested, this, [this](const QString &presetName, const QString &contextDirectory) {
         LaunchOptions options{};
@@ -615,9 +607,10 @@ void WindowManager::updateProgress()
         }
     }
 
-    const auto *session = model ? model->currentSession() : nullptr;
-    const auto state = session ? session->progressState() : Session::ProgressState::None;
-    const int percent = session ? session->progressPercent() : -1;
+    const auto *tab = model ? model->currentTab() : nullptr;
+    const auto *session = tab ? tab->statusSession() : nullptr;
+    const auto state = session ? session->displayProgressState() : Session::ProgressState::None;
+    const int percent = session ? session->displayProgressPercent() : -1;
     // The Unity launcher protocol cannot display indeterminate progress.
     const bool visible =
         session && !session->isFinished() && state != Session::ProgressState::None && state != Session::ProgressState::Indeterminate && percent >= 0;

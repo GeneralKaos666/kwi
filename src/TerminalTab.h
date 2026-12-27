@@ -27,6 +27,10 @@ class TerminalTab final : public QAbstractListModel
     QML_UNCREATABLE("Tabs are owned by their tab model.")
     Q_PROPERTY(Kwi::PaneNode *root READ root NOTIFY rootChanged)
     Q_PROPERTY(Kwi::TerminalSession *currentSession READ currentSession WRITE setCurrentSession NOTIFY currentSessionChanged)
+    Q_PROPERTY(Kwi::TerminalSession *statusSession READ statusSession NOTIFY statusChanged)
+    Q_PROPERTY(QString iconName READ iconName NOTIFY iconNameChanged)
+    Q_PROPERTY(QString statusSummary READ statusSummary NOTIFY statusChanged)
+    Q_PROPERTY(QString statusDescription READ statusDescription NOTIFY statusChanged)
     Q_PROPERTY(int paneCount READ paneCount NOTIFY paneCountChanged)
     Q_PROPERTY(bool maximized READ maximized WRITE setMaximized NOTIFY maximizedChanged)
     Q_PROPERTY(QString title READ title NOTIFY titleChanged)
@@ -49,6 +53,10 @@ public:
     [[nodiscard]] PaneNode *root() const;
     [[nodiscard]] TerminalSession *currentSession() const;
     void setCurrentSession(TerminalSession *session);
+    [[nodiscard]] TerminalSession *statusSession() const;
+    [[nodiscard]] QString iconName() const;
+    [[nodiscard]] QString statusSummary() const;
+    [[nodiscard]] QString statusDescription() const;
     [[nodiscard]] int paneCount() const;
     [[nodiscard]] bool maximized() const;
     void setMaximized(bool enabled);
@@ -79,12 +87,15 @@ Q_SIGNALS:
     void rootChanged();
     void currentSessionChanged();
     void paneCountChanged();
+    void statusChanged();
+    void iconNameChanged();
     void maximizedChanged();
     void titleChanged();
     void attentionChanged();
     void unreadOutputChanged();
 
 private:
+    [[nodiscard]] QString statusText(bool detailed) const;
     void connectSession(TerminalSession *session);
     void replaceNode(const PaneNode *node, PaneNode *replacement, PaneNode *parent);
     void detachNode(PaneNode *node);

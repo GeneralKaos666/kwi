@@ -6,41 +6,27 @@
 
 import QtQuick
 import QtQuick.Templates as T
-import org.kde.ki18n
 import org.kde.kirigami as Kirigami
+import org.kde.kwi
 import org.kde.kwi.terminal as Terminal
 
 T.ProgressBar {
     id: root
 
-    required property Terminal.Session session
-    readonly property bool hasProgress: session && !session.finished && session.progressState !== Terminal.Session.None
-    readonly property string description: {
-        if (!hasProgress)
-            return "";
-
-        switch (session.progressState) {
-        case Terminal.Session.Normal:
-            return session.progressPercent >= 0 ? KI18n.i18nc("@info:tooltip", "Progress: %1%", session.progressPercent) : KI18n.i18nc("@info:tooltip", "In progress");
-        case Terminal.Session.Error:
-            return session.progressPercent >= 0 ? KI18n.i18nc("@info:tooltip", "Error: %1%", session.progressPercent) : KI18n.i18nc("@info:tooltip", "Error");
-        case Terminal.Session.Indeterminate:
-            return KI18n.i18nc("@info:tooltip", "In progress");
-        case Terminal.Session.Paused:
-            return session.progressPercent >= 0 ? KI18n.i18nc("@info:tooltip", "Paused: %1%", session.progressPercent) : KI18n.i18nc("@info:tooltip", "Paused");
-        default:
-            return "";
-        }
-    }
+    required property TerminalSession session
+    readonly property int progressState: session?.displayProgressState ?? Terminal.Session.None
+    readonly property int percent: session?.displayProgressPercent ?? -1
+    readonly property bool hasProgress: session && !session.finished && progressState !== Terminal.Session.None
+    readonly property string description: session?.statusDescription ?? ""
 
     implicitHeight: Kirigami.Units.smallSpacing
     visible: hasProgress
     from: 0
     to: 100
-    value: Math.max(0, session ? session.progressPercent : -1)
-    indeterminate: hasProgress && (session.progressState === Terminal.Session.Indeterminate || (session.progressPercent < 0 && session.progressState !== Terminal.Session.Paused))
+    value: Math.max(0, percent)
+    indeterminate: hasProgress && (progressState === Terminal.Session.Indeterminate || (percent < 0 && progressState !== Terminal.Session.Paused))
     Accessible.description: description
-    palette.highlight: session && session.progressState === Terminal.Session.Error ? Kirigami.Theme.negativeTextColor : session && session.progressState === Terminal.Session.Paused ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.highlightColor
+    palette.highlight: progressState === Terminal.Session.Error ? Kirigami.Theme.negativeTextColor : progressState === Terminal.Session.Paused ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.highlightColor
 
     background: Rectangle {
         color: root.palette.highlight

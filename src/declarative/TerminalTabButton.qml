@@ -18,14 +18,14 @@ Controls.TabButton {
     required property TerminalTab tab
     readonly property TerminalSession session: tab?.currentSession ?? null
     readonly property string title: tab?.title ?? ""
-    readonly property string statusIcon: tab?.attention ? "notifications" : (session?.iconName ?? "")
+    readonly property string statusIcon: tab?.iconName ?? ""
     property real outerPadding: 0
     property bool showStatusIcons: true
     property bool draggable: false
     property bool dragging: false
     readonly property bool dragGestureActive: tabDrag.active
     readonly property string monitoringDescription: !session ? "" : session.monitorActivity && session.monitorSilence ? KI18n.i18nc("@info:tooltip", "Monitoring activity and silence") : session.monitorActivity ? KI18n.i18nc("@info:tooltip", "Monitoring activity") : session.monitorSilence ? KI18n.i18nc("@info:tooltip", "Monitoring silence") : ""
-    readonly property alias progressDescription: progress.description
+    readonly property string progressDescription: tab?.statusDescription ?? ""
 
     signal closeRequested
     signal contextRequested
@@ -53,7 +53,7 @@ Controls.TabButton {
     implicitHeight: Math.max(implicitBackgroundHeight, implicitContentHeight + topPadding + bottomPadding, titleLabel.implicitHeight + 2 * (progress.height + progress.frameMargin) + Kirigami.Units.smallSpacing / 2) + outerPadding
     Accessible.role: Accessible.PageTab
     Accessible.name: tab?.attention ? KI18n.i18nc("@info:accessibility", "%1, needs attention", title) : tab?.hasUnreadOutput ? KI18n.i18nc("@info:accessibility", "%1, new output", title) : title
-    Accessible.description: progressDescription
+    Accessible.description: statusToolTip.description
     Accessible.selected: checked
 
     Keys.onPressed: event => {
@@ -145,7 +145,7 @@ Controls.TabButton {
         anchors.leftMargin: control.leftPadding
         anchors.rightMargin: control.rightPadding
         height: Kirigami.Units.smallSpacing
-        session: control.session
+        session: control.tab?.statusSession ?? null
         Accessible.name: control.title
     }
 
@@ -195,10 +195,13 @@ Controls.TabButton {
 
     opacity: dragging ? 0.6 : 1
 
-    Controls.ToolTip {
+    SessionToolTip {
+        id: statusToolTip
+
         objectName: "terminalTabToolTip" + control.index
-        text: TextFormatting.plainTextToHtml(control.title + (control.progressDescription.length > 0 ? "\n" + control.progressDescription : "") + (control.monitoringDescription.length > 0 ? "\n" + control.monitoringDescription : ""))
-        visible: control.hovered && !closeButton.hovered && (titleLabel.truncated || control.progressDescription.length > 0 || control.monitoringDescription.length > 0)
-        delay: Kirigami.Units.toolTipDelay
+        title: control.title
+        description: [control.progressDescription, control.monitoringDescription].filter(line => line.length > 0).join("\n")
+        visible: (control.hovered || control.pressed || (control.visualFocus && !control.Controls.TabBar.tabBar?.hovered))
+            && !closeButton.hovered && !control.dragGestureActive && (titleLabel.truncated || description.length > 0)
     }
 }

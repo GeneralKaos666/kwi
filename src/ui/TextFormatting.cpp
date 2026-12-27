@@ -12,7 +12,7 @@ namespace Kwi
 // TODO upstream: add qmltypes for KCoreAddons' dynamically registered KTextToHTML
 // singleton. This downstream wrapper avoids qmllint's unresolved-type and
 // missing-property errors. Call the public QML API directly once it has metadata.
-QString TextFormatting::plainTextToHtml(const QString &text) const
+QString TextFormatting::plainTextToHtml(const QString &text)
 {
     if (text.isEmpty()) {
         return {};
@@ -20,6 +20,15 @@ QString TextFormatting::plainTextToHtml(const QString &text) const
 
     // Preserve literal spacing and force AutoText to decode escaped entities.
     return QStringLiteral("<span>") + KTextToHTML::convertToHtml(text, KTextToHTML::PreserveSpaces | KTextToHTML::IgnoreUrls) + QStringLiteral("</span>");
+}
+
+QString TextFormatting::sessionToolTip(const QString &title, const QString &description)
+{
+    if (title.isEmpty() || description.isEmpty()) {
+        return plainTextToHtml(title.isEmpty() ? description : title);
+    }
+
+    return QStringLiteral("<b>%1</b><br>%2").arg(plainTextToHtml(title), plainTextToHtml(description));
 }
 
 QString TextFormatting::escapeBidiControls(const QString &text)

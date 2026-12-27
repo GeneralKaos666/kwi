@@ -91,11 +91,15 @@ Controls.ToolBar {
                 cursorShape: Qt.OpenHandCursor
             }
 
-            Controls.ToolTip.text: TextFormatting.plainTextToHtml(root.session ? root.session.title : "")
-            Controls.ToolTip.visible: titleHover.hovered && titleLabel.truncated
-            Controls.ToolTip.delay: Kirigami.Units.toolTipDelay
+            SessionToolTip {
+                title: titleLabel.text
+                description: progress.description
+                visible: (titleHover.hovered || titleTap.pressed) && !root.dragGestureActive && (titleLabel.truncated || description.length > 0)
+            }
 
             TapHandler {
+                id: titleTap
+
                 onPressedChanged: {
                     if (pressed)
                         root.focusRequested();

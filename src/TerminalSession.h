@@ -11,6 +11,7 @@
 #include <QtQmlIntegration/qqmlintegration.h>
 #include <Session.h>
 #include <SessionTitleFormatter.h>
+#include <Terminal.h>
 #include <optional>
 
 Q_MOC_INCLUDE("settings/TerminalSettings.h")
@@ -26,6 +27,9 @@ class TerminalSession final : public Session
     QML_UNCREATABLE("Sessions are owned by their session model.")
     Q_PROPERTY(QString title READ title NOTIFY titleChanged)
     Q_PROPERTY(QString iconName READ iconName NOTIFY iconNameChanged)
+    Q_PROPERTY(Kwi::Session::ProgressState displayProgressState READ displayProgressState NOTIFY statusChanged)
+    Q_PROPERTY(int displayProgressPercent READ displayProgressPercent NOTIFY statusChanged)
+    Q_PROPERTY(QString statusDescription READ statusDescription NOTIFY statusChanged)
     Q_PROPERTY(Kwi::TerminalSettings *settings READ settings CONSTANT)
     Q_PROPERTY(QString currentPresetName READ currentPresetName WRITE setCurrentPreset NOTIFY currentPresetChanged)
     Q_PROPERTY(QString customTitle READ customTitle WRITE setCustomTitle NOTIFY titleChanged)
@@ -33,6 +37,15 @@ class TerminalSession final : public Session
     Q_PROPERTY(bool hasUnreadOutput READ hasUnreadOutput NOTIFY unreadOutputChanged)
 
 public:
+    enum class StatusPriority {
+        Idle,
+        Working,
+        Progress,
+        Done,
+        Error,
+        Blocked
+    };
+
     explicit TerminalSession(TerminalSettings *settings, TerminalPresets *presets, QObject *parent = nullptr);
 
     [[nodiscard]] QUuid id() const;
@@ -44,6 +57,12 @@ public:
     [[nodiscard]] QString title() const;
     void setInitialTitle(const QString &initialTitle);
     [[nodiscard]] QString iconName() const;
+    [[nodiscard]] QString iconNameForStatus(const TerminalSession &source) const;
+    [[nodiscard]] ProgressState displayProgressState() const;
+    [[nodiscard]] int displayProgressPercent() const;
+    [[nodiscard]] StatusPriority statusPriority() const;
+    [[nodiscard]] QString statusSummary() const;
+    [[nodiscard]] QString statusDescription() const;
     [[nodiscard]] QString customTitle() const;
     void setCustomTitle(const QString &newTitle);
     [[nodiscard]] bool attention() const;
@@ -56,6 +75,7 @@ public:
 Q_SIGNALS:
     void titleChanged();
     void iconNameChanged();
+    void statusChanged();
     void attentionChanged();
     void unreadOutputChanged();
     void currentPresetChanged();
@@ -71,6 +91,7 @@ private:
     TerminalPresets *m_presets;
     TerminalPreset m_preset{};
     SessionTitleFormatter m_titleFormatter;
+    GhosttyQt::ProgramStatus m_status;
     QString m_customTitle;
     std::optional<QString> m_pendingTitle;
     bool m_attention{false};

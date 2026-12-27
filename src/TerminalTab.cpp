@@ -5,6 +5,7 @@
 #include "PaneNode.h"
 #include "TerminalSession.h"
 
+#include <KLocalizedString>
 #include <QPointF>
 
 #include <cmath>
@@ -47,6 +48,15 @@ bool anySession(const PaneNode *node, bool (TerminalSession::*predicate)() const
     }
 
     return node->session() ? (node->session()->*predicate)() : anySession(node->first(), predicate) || anySession(node->second(), predicate);
+}
+
+TerminalSession *highestPriority(const PaneNode *node, TerminalSession *current)
+{
+    if (auto *session = node->session()) {
+        return session->statusPriority() > current->statusPriority() ? session : current;
+    }
+
+    return highestPriority(node->second(), highestPriority(node->first(), current));
 }
 
 bool validEdge(Qt::Edge edge)
@@ -92,6 +102,11 @@ namespace Kwi
 TerminalTab::TerminalTab(TerminalSession *session, QObject *parent)
     : QAbstractListModel{parent}
 {
+    connect(this, &TerminalTab::currentSessionChanged, this, &TerminalTab::iconNameChanged);
+    connect(this, &TerminalTab::rootChanged, this, &TerminalTab::iconNameChanged);
+    connect(this, &TerminalTab::currentSessionChanged, this, &TerminalTab::statusChanged);
+    connect(this, &TerminalTab::rootChanged, this, &TerminalTab::statusChanged);
+
     if (session) {
         m_root = new PaneNode(session);
         m_root->setParent(this);
@@ -153,6 +168,47 @@ void TerminalTab::setCurrentSession(TerminalSession *session)
 
     Q_EMIT currentSessionChanged();
     Q_EMIT titleChanged();
+}
+
+TerminalSession *TerminalTab::statusSession() const
+{
+    return m_root && m_currentSession ? highestPriority(m_root, m_currentSession) : m_currentSession;
+}
+
+QString TerminalTab::iconName() const
+{
+    if (attention()) {
+        return QStringLiteral("notifications");
+    }
+
+    return m_currentSession ? m_currentSession->iconNameForStatus(*statusSession()) : QString{};
+}
+
+QString TerminalTab::statusSummary() const
+{
+    return statusText(false);
+}
+
+QString TerminalTab::statusDescription() const
+{
+    return statusText(true);
+}
+
+QString TerminalTab::statusText(bool detailed) const
+{
+    auto *session = statusSession();
+
+    if (!session) {
+        return {};
+    }
+
+    const QString text = detailed ? session->statusDescription() : session->statusSummary();
+
+    if (session != m_currentSession) {
+        return i18nc("@info:tooltip %1 is the pane number and %2 the program status", "Pane %1: %2", indexOf(session) + 1, text);
+    }
+
+    return text;
 }
 
 int TerminalTab::paneCount() const
@@ -500,6 +556,8 @@ void TerminalTab::connectSession(TerminalSession *session)
             Q_EMIT titleChanged();
         }
     });
+    connect(session, &TerminalSession::iconNameChanged, this, &TerminalTab::iconNameChanged);
+    connect(session, &TerminalSession::statusChanged, this, &TerminalTab::statusChanged);
     connect(session, &TerminalSession::attentionChanged, this, &TerminalTab::attentionChanged);
     connect(session, &TerminalSession::unreadOutputChanged, this, &TerminalTab::unreadOutputChanged);
 }

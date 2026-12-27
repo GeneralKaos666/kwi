@@ -458,6 +458,17 @@ void Part::updateTabAppearance(TerminalSession *session)
     }
 
     const int index{m_tabs->indexOf(m_pages.value(session))};
+    const auto description = session->statusDescription();
+
+    if (!description.isEmpty()) {
+        if (accessibleName.isEmpty()) {
+            accessibleName = session->title();
+        }
+
+        accessibleName += QLatin1Char('\n') + description;
+    }
+
+    m_tabs->setTabToolTip(index, description.isEmpty() ? QString{} : TextFormatting::sessionToolTip(session->title(), description));
     m_tabs->setTabIcon(index, icon);
     m_tabs->tabBar()->setTabTextColor(index, color);
     m_tabs->tabBar()->setAccessibleTabName(index, accessibleName);

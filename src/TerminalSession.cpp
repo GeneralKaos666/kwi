@@ -4,10 +4,54 @@
 #include "TerminalSession.h"
 #include "settings/TerminalSettings.h"
 
+#include <KLocalizedString>
+#include <QChar>
+#include <algorithm>
 #include <utility>
 
 namespace Kwi
 {
+namespace
+{
+using Report = GhosttyQt::ProgramStatus;
+using Priority = TerminalSession::StatusPriority;
+
+Priority priority(const Report &report)
+{
+    switch (report.state) {
+    case Report::State::Blocked:
+        return Priority::Blocked;
+    case Report::State::Error:
+        return Priority::Error;
+    case Report::State::Done:
+        return Priority::Done;
+    case Report::State::Working:
+        return Priority::Working;
+    case Report::State::Idle:
+        return Priority::Idle;
+    }
+
+    Q_UNREACHABLE();
+}
+
+QString statusText(QString text)
+{
+    text.removeIf([](QChar character) {
+        return character.category() == QChar::Other_Format;
+    });
+
+    text = text.simplified();
+    constexpr qsizetype limit{96};
+
+    if (text.size() > limit) {
+        text.truncate(text.at(limit).isLowSurrogate() ? limit - 1 : limit);
+        text.append(u'…');
+    }
+
+    return text;
+}
+}
+
 TerminalSession::TerminalSession(TerminalSettings *settings, TerminalPresets *presets, QObject *parent)
     : Session{parent}
     , m_settings{settings}
@@ -29,7 +73,14 @@ TerminalSession::TerminalSession(TerminalSettings *settings, TerminalPresets *pr
     connect(presets, &TerminalPresets::changed, this, &TerminalSession::refreshPreset);
     connect(this, &Session::sshInfoChanged, this, &TerminalSession::updateTitleFormat);
     connect(this, &Session::exitStatusChanged, this, &TerminalSession::iconNameChanged);
-    connect(this, &Session::progressChanged, this, &TerminalSession::iconNameChanged);
+    connect(events(), &SessionEvents::statusChanged, this, [this] {
+        const auto &records = programStatuses();
+        const auto it = std::ranges::max_element(records.crbegin(), records.crend(), {}, priority);
+        m_status = it == records.crend() ? Report{} : *it;
+
+        Q_EMIT statusChanged();
+    });
+    connect(this, &TerminalSession::statusChanged, this, &TerminalSession::iconNameChanged);
     connect(this, &Session::readOnlyChanged, this, &TerminalSession::iconNameChanged);
     connect(this, &Session::monitoringChanged, this, &TerminalSession::iconNameChanged);
     connect(this, &TerminalSession::attentionChanged, this, &TerminalSession::iconNameChanged);
@@ -137,15 +188,28 @@ void TerminalSession::finishPendingTitle()
 
 QString TerminalSession::iconName() const
 {
+    return iconNameForStatus(*this);
+}
+
+QString TerminalSession::iconNameForStatus(const TerminalSession &source) const
+{
     if (m_attention) {
         return QStringLiteral("notifications");
     }
 
-    if (state() == State::Failed || (!isFinished() && progressState() == ProgressState::Error)) {
+    if (source.m_status.state == Report::State::Blocked) {
+        return QStringLiteral("dialog-question");
+    }
+
+    if (state() == State::Failed || source.m_status.state == Report::State::Error || source.progressState() == ProgressState::Error) {
         return QStringLiteral("dialog-error");
     }
 
-    if (!isFinished() && progressState() == ProgressState::Paused) {
+    if (source.m_status.state == Report::State::Done) {
+        return QStringLiteral("dialog-ok-apply");
+    }
+
+    if (source.progressState() == ProgressState::Paused) {
         return QStringLiteral("media-playback-pause");
     }
 
@@ -157,7 +221,112 @@ QString TerminalSession::iconName() const
         return QStringLiteral("notifications-symbolic");
     }
 
+    if (source.m_status.state == Report::State::Working && source.displayProgressState() == ProgressState::None) {
+        return QStringLiteral("process-working-symbolic");
+    }
+
     return isFinished() ? QStringLiteral("dialog-ok-apply") : QString{};
+}
+
+TerminalSession::StatusPriority TerminalSession::statusPriority() const
+{
+    const auto reported = priority(m_status);
+    const auto progress = displayProgressState();
+
+    if (progress == ProgressState::None) {
+        return reported;
+    }
+
+    if (progress == ProgressState::Error) {
+        return std::max(reported, Priority::Error);
+    }
+
+    const bool determinate = progress != ProgressState::Indeterminate && displayProgressPercent() >= 0;
+
+    return std::max(reported, determinate ? Priority::Progress : Priority::Working);
+}
+
+Session::ProgressState TerminalSession::displayProgressState() const
+{
+    if (progressState() != ProgressState::None || m_status.percent < 0) {
+        return progressState();
+    }
+
+    return m_status.state == Report::State::Blocked ? ProgressState::Paused : ProgressState::Normal;
+}
+
+int TerminalSession::displayProgressPercent() const
+{
+    return progressState() == ProgressState::None ? m_status.percent : progressPercent();
+}
+
+QString TerminalSession::statusSummary() const
+{
+    switch (m_status.state) {
+    case Report::State::Blocked:
+        switch (m_status.kind) {
+        case Report::Kind::Permission:
+            return i18nc("@info:status", "Waiting for approval");
+        case Report::Kind::Question:
+            return i18nc("@info:status", "Waiting for an answer");
+        case Report::Kind::Auth:
+            return i18nc("@info:status", "Authentication required");
+        case Report::Kind::None:
+            return i18nc("@info:status", "Waiting for input");
+        }
+        Q_UNREACHABLE();
+    case Report::State::Done:
+        return i18nc("@info:status", "Finished");
+    case Report::State::Error:
+        return i18nc("@info:status", "Failed");
+    case Report::State::Working:
+    case Report::State::Idle:
+        break;
+    }
+
+    const int percent{displayProgressPercent()};
+
+    switch (displayProgressState()) {
+    case ProgressState::Normal:
+        return percent >= 0 ? i18nc("@info:tooltip", "Progress: %1%", percent) : i18nc("@info:tooltip", "In progress");
+    case ProgressState::Error:
+        return percent >= 0 ? i18nc("@info:tooltip", "Error: %1%", percent) : i18nc("@info:tooltip", "Error");
+    case ProgressState::Indeterminate:
+        return i18nc("@info:tooltip", "In progress");
+    case ProgressState::Paused:
+        return percent >= 0 ? i18nc("@info:tooltip", "Paused: %1%", percent) : i18nc("@info:tooltip", "Paused");
+    case ProgressState::None:
+        return m_status.state == Report::State::Working ? i18nc("@info:tooltip", "In progress") : QString{};
+    }
+
+    Q_UNREACHABLE();
+}
+
+QString TerminalSession::statusDescription() const
+{
+    QString description{statusSummary()};
+
+    if (m_status.state == Report::State::Blocked && displayProgressPercent() >= 0) {
+        description = i18nc("@info:tooltip %1 is the program status and %2 the percentage", "%1 (%2%)", description, displayProgressPercent());
+    }
+
+    if (m_status.state == Report::State::Idle) {
+        return description;
+    }
+
+    const QString task{m_status.id.isEmpty() ? QString{} : statusText(m_status.title)};
+    QString message{statusText(m_status.message)};
+
+    if (!task.isEmpty()) {
+        message = message.isEmpty() ? i18nc("@info:tooltip", "Task: %1", task)
+                                    : i18nc("@info:tooltip %1 is the task name and %2 its message", "%1: %2", task, message);
+    }
+
+    if (!message.isEmpty()) {
+        description += QLatin1Char('\n') + message;
+    }
+
+    return description;
 }
 
 void TerminalSession::updateTitleFormat()

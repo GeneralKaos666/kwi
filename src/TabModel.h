@@ -97,6 +97,7 @@ Q_SIGNALS:
     void countChanged();
     void currentIndexChanged();
     void currentSessionChanged();
+    void currentTabStatusChanged();
     void closeConfirmationRequested(quint64 requestId, Kwi::TabModel::CloseScope scope, const QString &title);
     void closeConfirmationCancelled(quint64 requestId);
     void closeRequestCancelled();

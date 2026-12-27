@@ -56,6 +56,8 @@ private Q_SLOTS:
     void equalizingRespectsOrientation();
     void navigationAndResizing();
     void titlesStatusAndMaximization();
+    void programStatusAcrossPanes();
+    void progressAcrossPanes();
 };
 
 void TerminalTabTest::splitDirections_data()
@@ -283,6 +285,65 @@ void TerminalTabTest::titlesStatusAndMaximization()
     tab.setCurrentSession(second);
     QVERIFY(!tab.maximized());
     QCOMPARE(tab.root(), root);
+}
+
+// Tabs indicate when a background pane needs input.
+void TerminalTabTest::programStatusAcrossPanes()
+{
+    Sessions sessions;
+    auto *first = sessions.create();
+    auto *second = sessions.create();
+    TerminalTab tab{first};
+    QVERIFY(tab.splitPane(first, second, Qt::RightEdge));
+    tab.setMaximized(true);
+    second->feed("\033]7501;state=working:progress=42\a");
+    QCOMPARE(second->displayProgressPercent(), 42);
+    second->feed("\033]9;4;1;80\a");
+    QCOMPARE(second->displayProgressPercent(), 80);
+    second->feed("\033]9;4;0\a");
+    QCOMPARE(second->displayProgressPercent(), 42);
+
+    first->feed("\033]7501;state=idle\a\033]7501;state=blocked:id=build/test:kind=auth:progress=15\a");
+    QCOMPARE(first->programStatus(), Session::ProgramStatus::ProgramIdle);
+    QCOMPARE(tab.statusSession(), first);
+    QCOMPARE(first->displayProgressState(), Session::ProgressState::Paused);
+    QCOMPARE(first->displayProgressPercent(), 15);
+    QVERIFY(!first->iconName().isEmpty());
+    QCOMPARE(tab.currentSession(), second);
+    QVERIFY(tab.maximized());
+
+    first->feed("\033]7501;state=clear:id=build\a");
+    QCOMPARE(tab.statusSession(), second);
+    first->feed("\033]7501;state=error\a");
+    QCOMPARE(tab.statusSession(), first);
+    second->feed("\033]7501;state=blocked:kind=permission\a");
+    QCOMPARE(tab.statusSession(), second);
+}
+
+// If both panes report a percentage, the tab shows the focused pane's progress.
+void TerminalTabTest::progressAcrossPanes()
+{
+    Sessions sessions;
+    auto *first = sessions.create();
+    auto *second = sessions.create();
+    TerminalTab tab{first};
+    QVERIFY(tab.splitPane(first, second, Qt::RightEdge));
+
+    first->feed("\033]7501;state=working\a");
+    QCOMPARE(tab.statusSession(), first);
+    second->feed("\033]9;4;1;92\a");
+    QCOMPARE(tab.statusSession(), second);
+    first->feed("\033]7501;state=working:progress=0\a");
+    QCOMPARE(tab.statusSession(), second);
+    tab.setCurrentSession(first);
+    QCOMPARE(tab.statusSession(), first);
+
+    first->feed("\033]7501;state=idle\a");
+    QCOMPARE(tab.statusSession(), second);
+    first->feed("\033]9;4;3\a");
+    QCOMPARE(tab.statusSession(), second);
+    second->feed("\033]9;4;0\a");
+    QCOMPARE(tab.statusSession(), first);
 }
 
 int main(int argc, char **argv)

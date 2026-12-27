@@ -62,6 +62,7 @@ if(BUILD_APP)
         declarative/PaneHeader.qml
         declarative/PaneActions.qml
         declarative/SessionProgress.qml
+        declarative/SessionToolTip.qml
         declarative/TabCloseButton.qml
         declarative/TerminalTabButton.qml
         declarative/TerminalTabs.qml

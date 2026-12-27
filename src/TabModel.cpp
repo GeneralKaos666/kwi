@@ -51,6 +51,7 @@ TabModel::TabModel(TerminalSettings *settings, TerminalPresets *presets, QObject
     , m_presets{presets}
 {
     connect(this, &TabModel::currentSessionChanged, this, &TabModel::clearVisibleUnreadOutput);
+    connect(this, &TabModel::currentIndexChanged, this, &TabModel::currentTabStatusChanged);
 }
 
 int TabModel::rowCount(const QModelIndex &parent) const
@@ -213,6 +214,12 @@ void TabModel::adoptTab(TerminalTab *tab, int index)
     connect(tab, &TerminalTab::currentSessionChanged, this, [this, tab] {
         if (tab == currentTab()) {
             Q_EMIT currentSessionChanged();
+        }
+    });
+
+    connect(tab, &TerminalTab::statusChanged, this, [this, tab] {
+        if (tab == currentTab()) {
+            Q_EMIT currentTabStatusChanged();
         }
     });
 
