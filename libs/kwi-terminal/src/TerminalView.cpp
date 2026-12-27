@@ -43,6 +43,7 @@
 #include <QStyleHints>
 #include <QVector>
 #include <QWheelEvent>
+#include <QtVersionChecks>
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -1708,8 +1709,14 @@ QVariant TerminalView::inputMethodQuery(Qt::InputMethodQuery query) const
     }
     case Qt::ImFont:
         return m_font;
-    case Qt::ImHints:
-        return int(Qt::ImhNoPredictiveText | Qt::ImhNoAutoUppercase);
+    case Qt::ImHints: {
+        auto hints = Qt::ImhNoPredictiveText | Qt::ImhNoAutoUppercase;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 13, 0)
+        hints |= Qt::ImhTerminal;
+#endif
+
+        return int(hints);
+    }
     case Qt::ImSurroundingText:
         return QString();
     case Qt::ImCursorPosition:
