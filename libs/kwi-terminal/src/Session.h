@@ -636,7 +636,8 @@ Q_SIGNALS:
     /*!
      * \qmlsignal Session::bell()
      * Emitted when the process requests a terminal bell. The embedding application
-     * chooses how to notify the user. \l Terminal provides a visual bell.
+     * chooses how to notify the user. \l Terminal provides a
+     * \l {Terminal::visualBell}{visual bell}.
      */
     void bell();
     /*!

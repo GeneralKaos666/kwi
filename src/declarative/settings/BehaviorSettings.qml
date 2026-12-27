@@ -177,12 +177,10 @@ SettingsPage {
             title: KI18n.i18nc("@title:group", "Bell")
 
             Forms.FormEntry {
-                subtitle: KI18n.i18nc("@info", "A bell in an unfocused terminal also sends a desktop notification, which System Settings controls.")
-
                 contentItem: Controls.CheckBox {
                     objectName: "visualBellSetting"
                     Layout.fillWidth: true
-                    text: KI18n.i18nc("@option:check", "Flash the terminal border on bell")
+                    text: KI18n.i18nc("@option:check", "Flash the terminal border when the bell rings")
                     enabled: !root.appSettings.isVisualBellImmutable
                     checked: root.appSettings.visualBell
 

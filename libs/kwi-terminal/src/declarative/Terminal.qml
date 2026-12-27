@@ -45,9 +45,9 @@ FocusScope {
 
     /*!
         \qmlproperty bool Terminal::visualBell
-        Whether to flash a border around the terminal view when the session
-        rings the bell. Assistive technologies are told about the bell either
-        way. The default is true.
+        Whether to flash the terminal border when the \l {Session::bell()}{bell}
+        rings. The default is true. Disabling the flash doesn't affect
+        accessibility announcements.
     */
     property bool visualBell: true
 
@@ -128,7 +128,7 @@ FocusScope {
         color: "transparent"
         border.color: Kirigami.Theme.highlightColor
         border.width: 2
-        visible: bellPulse.running
+        visible: root.visualBell && bellPulse.running
         Accessible.ignored: true
 
         Timer {
@@ -137,25 +137,15 @@ FocusScope {
             interval: 150
         }
 
-        Timer {
-            id: bellAnnouncement
-
-            interval: bellPulse.interval
-        }
-
         Connections {
             target: root.session
 
             function onBell(): void {
-                if (!bellAnnouncement.running) {
+                if (!bellPulse.running) {
                     terminal.Accessible.announce(translations.i18nc("@info:accessibility", "Terminal bell"), Accessible.Polite);
                 }
 
-                bellAnnouncement.restart();
-
-                if (root.visualBell) {
-                    bellPulse.restart();
-                }
+                bellPulse.restart();
             }
         }
     }

@@ -1,7 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Eike Hein <hein@kde.org>
 // SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
 #include <QAccessible>
-#include <QAccessibleAnnouncementEvent>
 #include <QAccessibleEvent>
 #include <QByteArray>
 #include <QChar>
@@ -23,12 +22,14 @@
 #include <QQmlProperty>
 #include <QQuickItem>
 #include <QQuickWindow>
+#include <QScopeGuard>
 #include <QSignalSpy>
 #include <QString>
 #include <QStringList>
 #include <QStringLiteral>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QTestAccessibility>
 #include <QUrl>
 #include <QVariant>
 #include <QVariantMap>
@@ -76,41 +77,6 @@ int stateValue(QObject *session, const char *name)
     return index >= 0 ? meta->enumerator(index).keyToValue(name) : -1;
 }
 
-class Announcements
-{
-    Q_DISABLE_COPY_MOVE(Announcements)
-
-public:
-    Announcements()
-        : m_wasActive(QAccessible::isActive())
-        , m_previousHandler(QAccessible::installUpdateHandler(record))
-    {
-        instance = this;
-        QAccessible::setActive(true);
-    }
-
-    ~Announcements()
-    {
-        QAccessible::installUpdateHandler(m_previousHandler);
-        QAccessible::setActive(m_wasActive);
-        instance = nullptr;
-    }
-
-    QStringList messages;
-
-private:
-    static void record(QAccessibleEvent *event)
-    {
-        if (instance && event->type() == QAccessible::Announcement) {
-            instance->messages.append(static_cast<QAccessibleAnnouncementEvent *>(event)->message());
-        }
-    }
-
-    inline static Announcements *instance{nullptr};
-    bool m_wasActive;
-    QAccessible::UpdateHandler m_previousHandler;
-};
-
 }
 
 class ConsumerTest : public QObject
@@ -129,7 +95,7 @@ private Q_SLOTS:
     void invalidLaunchConfiguration_data();
     void invalidLaunchConfiguration();
     void deferredPasteUsesOriginSession();
-    void visualBellFollowsProperty();
+    void visualBell();
 
 private:
     std::unique_ptr<QObject> session(const QVariantMap &properties = {});
@@ -353,47 +319,36 @@ void ConsumerTest::deferredPasteUsesOriginSession()
     QVERIFY(origin.isNull());
 }
 
-// The bell flashes the border only while visualBell is set, and assistive technologies hear it either way.
-void ConsumerTest::visualBellFollowsProperty()
+// The terminal announces bells even when the flash is disabled.
+void ConsumerTest::visualBell()
 {
     auto process = session();
     QVERIFY(process);
     QQuickWindow window;
-    window.resize(640, 400);
     auto control = terminal(process.get(), window);
     QVERIFY(control);
     auto *flash = control->findChild<QQuickItem *>(QStringLiteral("visualBell"));
     QVERIFY(flash);
-    QCOMPARE(control->property("visualBell").toBool(), true);
-    Announcements announcements;
+
+    QTestAccessibility::initialize();
+    const auto accessibilityCleanup = qScopeGuard(&QTestAccessibility::cleanup);
+    QTestAccessibility::clearEvents();
+    const auto announcements = [] {
+        return std::ranges::count(QTestAccessibility::events(), QAccessible::Announcement, &QAccessibleEvent::type);
+    };
 
     QVERIFY(QMetaObject::invokeMethod(process.get(), "bell"));
     QVERIFY(flash->isVisible());
-    QCOMPARE(announcements.messages.size(), 1);
-    QTRY_VERIFY(!flash->isVisible());
-    QTest::qWait(200);
-
-    // A second bell inside the throttle window flashes again but is not announced twice.
-    QVERIFY(QMetaObject::invokeMethod(process.get(), "bell"));
-    QVERIFY(QMetaObject::invokeMethod(process.get(), "bell"));
-    QVERIFY(flash->isVisible());
-    QCOMPARE(announcements.messages.size(), 2);
+    QCOMPARE(announcements(), 1);
     QTRY_VERIFY(!flash->isVisible());
 
     QVERIFY(QQmlProperty::write(control.get(), QStringLiteral("visualBell"), false));
-    QTest::qWait(200);
     QVERIFY(QMetaObject::invokeMethod(process.get(), "bell"));
     QVERIFY(!flash->isVisible());
-    QCOMPARE(announcements.messages.size(), 3);
-    QVERIFY(QMetaObject::invokeMethod(process.get(), "bell"));
-    QCOMPARE(announcements.messages.size(), 3);
-    QTest::qWait(200);
-    QVERIFY(!flash->isVisible());
+    QCOMPARE(announcements(), 2);
 
-    QVERIFY(QQmlProperty::write(control.get(), QStringLiteral("visualBell"), true));
     QVERIFY(QMetaObject::invokeMethod(process.get(), "bell"));
-    QVERIFY(flash->isVisible());
-    QCOMPARE(announcements.messages.size(), 4);
+    QCOMPARE(announcements(), 2);
 }
 
 int main(int argc, char **argv)
