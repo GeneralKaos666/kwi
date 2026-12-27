@@ -221,7 +221,7 @@ QString TerminalSession::iconNameForStatus(const TerminalSession &source) const
         return QStringLiteral("notifications-symbolic");
     }
 
-    if (source.m_status.state == Report::State::Working && source.displayProgressState() == ProgressState::None) {
+    if (source.m_status.state == Report::State::Working) {
         return QStringLiteral("process-working-symbolic");
     }
 
