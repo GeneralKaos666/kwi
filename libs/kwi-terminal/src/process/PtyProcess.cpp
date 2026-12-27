@@ -335,9 +335,9 @@ bool PtyProcess::isBusy() const
     return isRunning() && m_process->processInfo().busy;
 }
 
-QString PtyProcess::workingDirectory() const
+std::optional<QString> PtyProcess::workingDirectory() const
 {
-    return m_process ? m_process->processInfo().directory : QString();
+    return m_process ? m_process->processInfo().directory : std::nullopt;
 }
 
 qint64 PtyProcess::processId() const

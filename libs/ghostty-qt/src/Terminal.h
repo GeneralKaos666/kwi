@@ -223,6 +223,7 @@ public:
     [[nodiscard]] QString commandOutput() const;
     [[nodiscard]] QString linkAt(QPoint cell) const;
     [[nodiscard]] QString workingDirectoryUrl() const;
+    void clearWorkingDirectory();
 
     void clearScrollback();
     void clearProcessMetadata(); // Retains screen, modes and history for a new process.

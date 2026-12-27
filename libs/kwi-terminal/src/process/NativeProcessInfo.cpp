@@ -121,7 +121,7 @@ ProcessInfo observe(int masterFd, qint64 leader, const QString &initialExecutabl
             const quint64 processStart{NativeProcessInfo::startTime(pid_t(target))};
 
             if (processStart) {
-                info.ssh = {target, processStart, currentExecutable, info.directory, {}};
+                info.ssh = {target, processStart, currentExecutable, info.directory.value_or(QString{}), {}};
 
                 if (previous.ssh.pid == target && previous.ssh.startTime == processStart && previous.ssh.executable == currentExecutable) {
                     info.ssh.arguments = previous.ssh.arguments;

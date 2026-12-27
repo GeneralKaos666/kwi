@@ -109,7 +109,14 @@ Session::Session(QObject *parent)
         });
     }
 
-    connect(&m_process, &PtyProcess::processInfoChanged, this, &Session::refreshSessionMetadata);
+    connect(&m_process, &PtyProcess::processInfoChanged, this, [this] {
+        // A new directory can already exist at the path reported via OSC 7.
+        if (const auto directory = m_process.workingDirectory(); directory && directory->isEmpty()) {
+            m_terminal->clearWorkingDirectory();
+        }
+
+        refreshSessionMetadata();
+    });
     connect(&m_process, &PtyProcess::dataReceived, this, &Session::feed);
     m_silenceTimer.setSingleShot(true);
     m_silenceTimer.setTimerType(Qt::PreciseTimer);
@@ -896,6 +903,12 @@ QString Session::errorString() const
 
 QString Session::observedDirectory() const
 {
+    const auto directory = m_process.workingDirectory();
+
+    if (directory && directory->isEmpty()) {
+        return {};
+    }
+
     if (m_terminal) {
         const QUrl url{m_terminal->workingDirectoryUrl()};
         const QString host{url.host()};
@@ -912,7 +925,7 @@ QString Session::observedDirectory() const
         }
     }
 
-    return m_process.workingDirectory();
+    return directory.value_or(QString{});
 }
 
 void Session::updateStatus()

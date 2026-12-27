@@ -135,17 +135,17 @@ bool NativeProcess::start(const TerminalLaunch &launch)
 {
     const QString requested{launch.program.isEmpty() ? systemShell(launch.inheritedEnvironment) : launch.program};
     const auto environment = launch.environment();
-    m_info.directory = launch.directory.isEmpty() ? QDir::homePath() : launch.directory;
+    QString path{launch.directory.isEmpty() ? QDir::homePath() : launch.directory};
 
     if (!launch.fallbackDirectory.isEmpty()) {
-        const QFileInfo directory{m_info.directory};
+        const QFileInfo directory{path};
 
         if (!directory.isDir() || !directory.isExecutable()) {
-            m_info.directory = launch.fallbackDirectory;
+            path = launch.fallbackDirectory;
         }
     }
 
-    const QString executable{findProgram(requested, m_info.directory, environment)};
+    const QString executable{findProgram(requested, path, environment)};
 
     if (executable.isEmpty()) {
         Q_EMIT errorOccurred(i18n("Could not find executable: %1", requested));
@@ -155,13 +155,14 @@ bool NativeProcess::start(const TerminalLaunch &launch)
 
     m_initialExecutable = QFileInfo(executable).canonicalFilePath();
     m_interactiveShell = registeredShell(m_initialExecutable, launch.inheritedEnvironment) && interactiveShellArguments(launch.arguments);
+    m_info.directory = path;
     m_info.busy = !m_interactiveShell;
     m_process->setPtyChannels(KPtyProcess::AllChannels);
     m_process->setInputChannelMode(QProcess::ForwardedInputChannel);
     m_process->setUseUtmp(false);
     m_process->setProcessEnvironment(environment);
     m_process->setProgram(executable, launch.arguments);
-    m_process->setWorkingDirectory(m_info.directory);
+    m_process->setWorkingDirectory(path);
     m_process->setUnixProcessParameters(QProcess::UnixProcessFlag::ResetSignalHandlers | QProcess::UnixProcessFlag::CloseFileDescriptors);
 
     connect(m_process.get(), &QProcess::started, this, [this] {

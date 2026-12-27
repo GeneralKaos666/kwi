@@ -14,6 +14,7 @@
 #include <QTimer>
 #include <functional>
 #include <memory>
+#include <optional>
 
 class KPtyDevice;
 
@@ -46,7 +47,7 @@ public:
 
     [[nodiscard]] bool isRunning() const;
     [[nodiscard]] bool isBusy() const;
-    [[nodiscard]] QString workingDirectory() const;
+    [[nodiscard]] std::optional<QString> workingDirectory() const;
     [[nodiscard]] qint64 processId() const;
     [[nodiscard]] QString program() const;
     [[nodiscard]] qint64 foregroundProcessId() const;

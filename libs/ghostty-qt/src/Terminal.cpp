@@ -2055,10 +2055,15 @@ void Terminal::clearScrollback()
     d->invalidateFrame();
 }
 
-void Terminal::clearProcessMetadata()
+void Terminal::clearWorkingDirectory()
 {
     d->assertThread();
     ghostty_terminal_set(d->terminal, GHOSTTY_TERMINAL_OPT_PWD, nullptr);
+}
+
+void Terminal::clearProcessMetadata()
+{
+    clearWorkingDirectory();
     ghostty_terminal_set(d->terminal, GHOSTTY_TERMINAL_OPT_TITLE, nullptr);
     d->progress = {};
     d->programStatuses.clear();

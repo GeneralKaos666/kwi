@@ -7,6 +7,7 @@
 #include <QByteArray>
 #include <QChar>
 #include <QDir>
+#include <QFile>
 #include <QLatin1Char>
 #include <QObject>
 #include <QSignalSpy>
@@ -32,6 +33,7 @@ private Q_SLOTS:
     void outputHandlerCanCloseSession();
     void sanitizesApplicationTitles();
     void repeatedStartPreservesRunningSession();
+    void deletedShellDirectory();
     void programStatus();
     void programStatusOnExit();
     void processTermination_data();
@@ -162,6 +164,50 @@ void SessionTest::repeatedStartPreservesRunningSession()
     QVERIFY(session.sendInput(QStringLiteral("still-running\n")));
     QTRY_VERIFY(session.historyText().contains(QStringLiteral("received:still-running")));
     QVERIFY(session.sendInput(QStringLiteral("finish\n")));
+    QTRY_VERIFY(session.isFinished());
+    QCOMPARE(session.exitCode(), 0);
+}
+
+// The session discards the shell's OSC 7 path when the directory is deleted.
+void SessionTest::deletedShellDirectory()
+{
+    QTemporaryDir parent{QDir{QDir::tempPath()}.canonicalPath() + QStringLiteral("/sessiontest-XXXXXX")};
+    QVERIFY(parent.isValid());
+    const auto path = parent.filePath(QStringLiteral("project"));
+    const auto other = parent.filePath(QStringLiteral("other"));
+    const auto link = parent.filePath(QStringLiteral("link"));
+    QVERIFY(QDir().mkdir(path));
+    QVERIFY(QDir().mkdir(other));
+    QVERIFY(QFile::link(path, link));
+
+    Session session;
+    const auto url = QString::fromUtf8(QUrl::fromLocalFile(link).toEncoded());
+    const auto command = QStringLiteral("printf '\\033]7;%s\\007' \"$1\"; read -r line && cd \"$2\" && echo moved && read -r line");
+    QVERIFY(session.start(testLaunch(QStringLiteral("/bin/sh"),
+                                     {QStringLiteral("-c"), command, QStringLiteral("test"), url, other},
+                                     path,
+                                     {QStringLiteral("ENV="), QStringLiteral("BASH_ENV=")})));
+    QTRY_COMPARE(session.workingDirectory(), link);
+
+    QVERIFY(QDir().rmdir(path));
+    QVERIFY(QDir().mkdir(path));
+    QSignalSpy refreshed{&session, &Session::processInfoRefreshed};
+    session.refreshProcessInfo();
+    QTRY_COMPARE(refreshed.size(), 1);
+    QVERIFY(session.workingDirectory().isEmpty());
+
+    QVERIFY(session.sendInput(QStringLiteral("\n")));
+    QTRY_VERIFY(session.historyText().contains(QStringLiteral("moved")));
+    session.refreshProcessInfo();
+    QTRY_COMPARE(refreshed.size(), 2);
+    QCOMPARE(session.workingDirectory(), other);
+
+    QVERIFY(QFile::remove(link));
+    QVERIFY(QFile::link(other, link));
+    session.feed("\033]7;" + url.toUtf8() + '\a');
+    QCOMPARE(session.workingDirectory(), link);
+
+    QVERIFY(session.sendInput(QStringLiteral("\n")));
     QTRY_VERIFY(session.isFinished());
     QCOMPARE(session.exitCode(), 0);
 }

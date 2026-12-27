@@ -345,7 +345,7 @@ void HostProcess::spawn(const TerminalLaunch &launch)
     }
 
     m_phase = Phase::Starting;
-    m_spawn = m_bus.asyncCall(Protocol::command(m_info.directory, arguments, environment.values, m_device->slaveFd(), Protocol::CommandFlags::WatchBus),
+    m_spawn = m_bus.asyncCall(Protocol::command(*m_info.directory, arguments, environment.values, m_device->slaveFd(), Protocol::CommandFlags::WatchBus),
                               Protocol::CallTimeoutMs);
     auto *watcher = new QDBusPendingCallWatcher(*m_spawn, this);
 
@@ -520,12 +520,16 @@ void HostProcess::finishProbe(const std::optional<Protocol::Observation> &observ
             m_startupCommands.clear();
         }
 
-        info.directory = observation->directory.value_or(m_info.directory);
+        info.directory = observation->directory ? observation->directory : m_info.directory;
         info.foregroundPid = observation->foreground;
         info.foregroundName = QFileInfo(observation->foregroundExecutable).fileName();
 
         if (observation->ssh.pid) {
-            info.ssh = {observation->ssh.pid, observation->ssh.startTime, observation->foregroundExecutable, info.directory, observation->arguments};
+            info.ssh = {observation->ssh.pid,
+                        observation->ssh.startTime,
+                        observation->foregroundExecutable,
+                        info.directory.value_or(QString{}),
+                        observation->arguments};
 
             if (m_info.ssh.pid == info.ssh.pid && m_info.ssh.startTime == info.ssh.startTime && m_info.ssh.executable == info.ssh.executable) {
                 info.ssh.arguments = m_info.ssh.arguments;
