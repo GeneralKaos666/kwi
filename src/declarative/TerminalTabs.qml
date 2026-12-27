@@ -31,7 +31,7 @@ RowLayout {
         if (!current)
             return 0;
 
-        return dragHelper.local && dragHelper.tab === current ? dragHelper.tabX : current.x - view.contentX;
+        return tabDrag.local && tabDrag.button === current ? tabDrag.tabX : current.x - view.contentX;
     }
     readonly property real selectedTabLeft: viewportLeft + Math.max(0, Math.min(view.width, currentTabX))
     readonly property real selectedTabRight: viewportLeft + Math.max(0, Math.min(view.width, currentTabX + (tabBar.currentItem ? tabBar.currentItem.width : 0)))
@@ -48,100 +48,19 @@ RowLayout {
     objectName: "terminalTabs"
     spacing: 0
 
-    onEnabledChanged: {
-        if (!enabled && dragHelper.local)
-            dragHelper.finish(Qt.IgnoreAction);
-    }
-
     // The drag must survive removal of its source tab delegate.
-    Item {
-        id: dragHelper
+    TabDrag {
+        id: tabDrag
 
-        objectName: "terminalTabDrag"
-        visible: false
-
-        property string token: ""
-        property var preview: null
-        property TerminalTabButton tab: null
-        property point hotSpot
-        property point pointerPosition
-        property bool exporting: false
-        readonly property bool local: tab !== null && !exporting
-        readonly property real tabX: tab ? Math.max(0, Math.min(root.view.width - tab.width, pointerPosition.x - hotSpot.x)) : 0
-
-        onTabChanged: {
-            if (!tab && token.length > 0 && !exporting)
-                finish(Qt.IgnoreAction);
-        }
-
-        Drag.source: dragHelper
-        Drag.dragType: Drag.Automatic
-        Drag.supportedActions: Qt.MoveAction
-        Drag.proposedAction: Qt.MoveAction
-        Drag.mimeData: ({ "application/x-kwi-terminal-tab": token })
-
-        Drag.onDragFinished: action => finish(action)
-
-        function finish(action: int): void {
-            root.dragController.finishDrag(token, action);
-            token = "";
-            tab = null;
-            exporting = false;
-            dragHelper.Drag.imageSource = "";
-            preview = null;
-        }
-
-        function start(button: Item, terminalTab: TerminalTab, hotSpot: point, scenePosition: point): void {
-            const token = root.dragController.beginTabDrag(root.sessions, terminalTab);
-
-            if (token.length === 0)
-                return;
-
-            dragHelper.token = token;
-            dragHelper.hotSpot = hotSpot;
-            dragHelper.tab = button;
-            move(scenePosition);
-        }
-
-        function release(button: Item, accepted: bool): void {
-            if (tab !== button || !local)
-                return;
-
-            const dropped = accepted && root.dragController.dropTab(token, root.sessions, tabDrop.insertionIndex);
-            finish(dropped ? Qt.MoveAction : Qt.IgnoreAction);
-        }
-
-        function move(scenePosition: point): void {
-            if (!local)
-                return;
-
-            pointerPosition = root.view.mapFromItem(null, scenePosition);
-            const centerX = pointerPosition.x - hotSpot.x + tab.width / 2;
-            const centerY = pointerPosition.y - hotSpot.y + tab.height / 2;
-            const margin = 2 * tab.height;
-
-            if (centerX >= 0 && centerX <= root.view.width && centerY >= -margin && centerY <= root.view.height + margin)
-                return;
-
-            exporting = true;
-            tab.grabToImage(result => {
-                if (!dragHelper.tab || !dragHelper.tab.dragGestureActive || !root.enabled) {
-                    dragHelper.finish(Qt.IgnoreAction);
-                    return;
-                }
-
-                dragHelper.preview = result;
-                dragHelper.Drag.imageSource = result.url;
-                dragHelper.Drag.hotSpot = dragHelper.hotSpot;
-                dragHelper.Drag.active = true;
-            });
-        }
+        windowManager: root.dragController
+        sessions: root.sessions
+        viewport: root.view
     }
 
     Shortcut {
         sequence: "Escape"
-        enabled: dragHelper.local
-        onActivated: dragHelper.finish(Qt.IgnoreAction)
+        enabled: tabDrag.local
+        onActivated: tabDrag.finish(Qt.IgnoreAction)
     }
 
     function scrollTabs(distance: real): void {
@@ -277,12 +196,12 @@ RowLayout {
                 showStatusIcons: root.showStatusIcons
                 checked: index === root.sessions.currentIndex
                 draggable: root.dragController !== null
-                dragging: dragHelper.Drag.active && dragHelper.tab === tabButton
-                readonly property bool moving: dragHelper.local && dragHelper.tab === tabButton
+                dragging: tabDrag.Drag.active && tabDrag.button === tabButton
+                readonly property bool moving: tabDrag.local && tabDrag.button === tabButton
                 z: moving ? 1 : 0
 
                 transform: Translate {
-                    x: tabButton.moving ? dragHelper.tabX - tabButton.x + root.view.contentX : 0
+                    x: tabButton.moving ? tabDrag.tabX - tabButton.x + root.view.contentX : 0
                 }
 
                 // Carry the toolbar surface behind the moving tab's styled background.
@@ -323,9 +242,9 @@ RowLayout {
                 onCloseRequested: root.sessions.closeTab(index)
                 onContextRequested: root.contextRequested(tab)
                 onRenameRequested: root.renameRequested(index)
-                onDragRequested: (hotSpot, scenePosition) => dragHelper.start(tabButton, tab, hotSpot, scenePosition)
-                onDragMoved: scenePosition => dragHelper.move(scenePosition)
-                onDragReleased: accepted => dragHelper.release(tabButton, accepted)
+                onDragRequested: (hotSpot, scenePosition) => tabDrag.start(tabButton, hotSpot, scenePosition)
+                onDragMoved: scenePosition => tabDrag.move(scenePosition)
+                onDragReleased: accepted => tabDrag.release(tabButton, accepted, tabDrop.insertionIndex)
                 onNavigationRequested: key => tabBar.navigateKey(key)
             }
         }
@@ -374,8 +293,8 @@ RowLayout {
             z: 2
             keys: ["application/x-kwi-terminal-tab", "application/x-kwi-terminal-pane"]
 
-            readonly property real pointerX: dragHelper.local ? dragHelper.pointerPosition.x : drag.x
-            readonly property bool reordering: containsDrag || dragHelper.local
+            readonly property real pointerX: tabDrag.local ? tabDrag.pointerPosition.x : drag.x
+            readonly property bool reordering: containsDrag || tabDrag.local
             readonly property int insertionIndex: insertionAt(pointerX)
             readonly property TerminalTab hoveredTab: {
                 if (!containsDrag)

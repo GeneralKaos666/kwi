@@ -64,6 +64,7 @@ if(BUILD_APP)
         declarative/SessionProgress.qml
         declarative/SessionToolTip.qml
         declarative/TabCloseButton.qml
+        declarative/TabDrag.qml
         declarative/TerminalTabButton.qml
         declarative/TerminalTabs.qml
         declarative/+org.kde.desktop/TabCloseButton.qml
