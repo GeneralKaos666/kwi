@@ -40,7 +40,7 @@ public:
         Embedded
     };
 
-    explicit DesktopIntegration(TabModel *sessions, Mode mode = Mode::Standalone, QObject *parent = nullptr);
+    explicit DesktopIntegration(TabModel *tabModel, Mode mode = Mode::Standalone, QObject *parent = nullptr);
 
     void setWindow(QWindow *newWindow);
     [[nodiscard]] QWindow *window() const;
@@ -70,7 +70,7 @@ private:
     void setError(const QString &error);
     void launchHostCommand(const QString &program, const QStringList &arguments);
 
-    TabModel *m_sessions;
+    TabModel *m_tabModel;
     QPointer<QWindow> m_window{};
     QHash<TerminalSession *, QPointer<KNotification>> m_notifications{};
     QElapsedTimer m_lastNotification{};

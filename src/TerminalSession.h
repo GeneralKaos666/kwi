@@ -24,7 +24,7 @@ class TerminalSession final : public Session
 {
     Q_OBJECT
     QML_ELEMENT
-    QML_UNCREATABLE("Sessions are owned by their session model.")
+    QML_UNCREATABLE("Sessions are owned by their panes.")
     Q_PROPERTY(QString title READ title NOTIFY titleChanged)
     Q_PROPERTY(QString iconName READ iconName NOTIFY iconNameChanged)
     Q_PROPERTY(Kwi::Session::ProgressState displayProgressState READ displayProgressState NOTIFY statusChanged)

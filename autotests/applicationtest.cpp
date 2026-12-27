@@ -130,10 +130,10 @@ void ApplicationTest::keyboardTabsAndSearch()
     QVERIFY(QTest::qWaitForWindowExposed(window));
     window->requestActivate();
     QVERIFY(QTest::qWaitForWindowActive(window));
-    auto *sessions = fixture.windows.sessions(window);
-    QVERIFY(sessions);
-    QTRY_VERIFY(sessions->currentSession()->isActive());
-    QPointer<TerminalSession> first{sessions->currentSession()};
+    auto *tabModel = fixture.windows.tabs(window);
+    QVERIFY(tabModel);
+    QTRY_VERIFY(tabModel->currentSession()->isActive());
+    QPointer<TerminalSession> first{tabModel->currentSession()};
     QTRY_VERIFY(qobject_cast<TerminalView *>(window->activeFocusItem()));
     auto *view = qobject_cast<TerminalView *>(window->activeFocusItem());
     QCOMPARE(view->session(), first.data());
@@ -152,18 +152,18 @@ void ApplicationTest::keyboardTabsAndSearch()
     QCOMPARE(view->searchMatchCount(), -1);
 
     QTest::keyClick(window, Qt::Key_T, Qt::ControlModifier | Qt::ShiftModifier);
-    QTRY_COMPARE(sessions->count(), 2);
-    QTRY_VERIFY(sessions->currentSession()->isActive());
-    QPointer<TerminalSession> second{sessions->currentSession()};
+    QTRY_COMPARE(tabModel->count(), 2);
+    QTRY_VERIFY(tabModel->currentSession()->isActive());
+    QPointer<TerminalSession> second{tabModel->currentSession()};
     QVERIFY(first != second);
     QTest::keyClick(window, Qt::Key_1, Qt::AltModifier);
-    QTRY_COMPARE(sessions->currentSession(), first.data());
+    QTRY_COMPARE(tabModel->currentSession(), first.data());
     QTest::keyClick(window, Qt::Key_2, Qt::AltModifier);
-    QTRY_COMPARE(sessions->currentSession(), second.data());
+    QTRY_COMPARE(tabModel->currentSession(), second.data());
     QTest::keyClick(window, Qt::Key_W, Qt::ControlModifier | Qt::ShiftModifier);
-    QTRY_COMPARE(sessions->count(), 1);
+    QTRY_COMPARE(tabModel->count(), 1);
     QTRY_VERIFY(second.isNull());
-    QCOMPARE(sessions->currentSession(), first.data());
+    QCOMPARE(tabModel->currentSession(), first.data());
     QVERIFY(first->historyText().contains(QStringLiteral("\nKEYBOARD_READY\n")));
 
     // Closing the last tab can destroy the window before keyClick releases its modifiers.
@@ -184,7 +184,7 @@ void ApplicationTest::keyboardPanes()
     QVERIFY(QTest::qWaitForWindowExposed(window));
     window->requestActivate();
     QVERIFY(QTest::qWaitForWindowActive(window));
-    auto *model = fixture.windows.sessions(window);
+    auto *model = fixture.windows.tabs(window);
     QVERIFY(model);
     auto *tab = model->currentTab();
     QPointer<TerminalSession> left{model->currentSession()};
@@ -275,7 +275,7 @@ void ApplicationTest::closePaneButton()
     QVERIFY(QTest::qWaitForWindowExposed(window));
     window->requestActivate();
     QVERIFY(QTest::qWaitForWindowActive(window));
-    auto *model = fixture.windows.sessions(window);
+    auto *model = fixture.windows.tabs(window);
     auto *tab = model->currentTab();
     QPointer<TerminalSession> left{model->currentSession()};
     QTRY_COMPARE(left->state(), Session::State::Running);
@@ -319,7 +319,7 @@ void ApplicationTest::detachPreservesSession()
     QPointer<QQuickWindow> first{fixture.windows.launch(options)};
     QVERIFY(first);
     QVERIFY(QTest::qWaitForWindowExposed(first));
-    auto *source = fixture.windows.sessions(first);
+    auto *source = fixture.windows.tabs(first);
     QVERIFY(source);
     QTRY_VERIFY(source->currentSession()->isActive());
     QPointer<TerminalSession> original{source->currentSession()};
@@ -340,7 +340,7 @@ void ApplicationTest::detachPreservesSession()
     for (auto *window : windows) {
         auto *quick = qobject_cast<QQuickWindow *>(window);
 
-        if (quick && quick != first && fixture.windows.sessions(quick)) {
+        if (quick && quick != first && fixture.windows.tabs(quick)) {
             detached = quick;
             break;
         }
@@ -348,7 +348,7 @@ void ApplicationTest::detachPreservesSession()
 
     QVERIFY(detached);
     QVERIFY(QTest::qWaitForWindowExposed(detached));
-    auto *destination = fixture.windows.sessions(detached);
+    auto *destination = fixture.windows.tabs(detached);
     QCOMPARE(destination->currentSession(), original.data());
     QCOMPARE(original->processId(), pid);
     QVERIFY(original->historyText().contains(QStringLiteral("\nBEFORE_DETACH\n")));

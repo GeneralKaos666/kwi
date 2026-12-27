@@ -11,7 +11,7 @@ Item {
     id: root
 
     required property WindowManager windowManager
-    required property TabModel sessions
+    required property TabModel tabModel
     property string token
     property PaneHeader header: null
     property var preview: null
@@ -59,7 +59,7 @@ Item {
         if (!enabled)
             return;
 
-        const token = windowManager.beginPaneDrag(sessions, session);
+        const token = windowManager.beginPaneDrag(tabModel, session);
 
         if (token.length === 0)
             return;

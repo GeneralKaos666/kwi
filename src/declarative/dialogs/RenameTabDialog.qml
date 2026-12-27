@@ -11,7 +11,7 @@ import org.kde.kwi
 Kirigami.PromptDialog {
     id: root
 
-    required property TabModel sessionModel
+    required property TabModel tabModel
     property TerminalTab targetTab: null
 
     objectName: "renameDialog"
@@ -61,7 +61,7 @@ Kirigami.PromptDialog {
     }
 
     onAccepted: {
-        if (root.sessionModel.indexOfTab(targetTab) >= 0)
+        if (root.tabModel.indexOfTab(targetTab) >= 0)
             targetTab.customTitle = renameField.text;
     }
 

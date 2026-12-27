@@ -13,7 +13,7 @@ FocusScope {
 
     required property TerminalTab tab
     required property WindowManager windowManager
-    required property TabModel sessions
+    required property TabModel tabModel
     property bool dropEnabled: true
     readonly property PaneContent activeContent: tab ? windowManager.paneContent(tab.paneForSession(tab.currentSession)) as PaneContent : null
     readonly property TerminalPane activePane: activeContent ? activeContent.terminalPane : null

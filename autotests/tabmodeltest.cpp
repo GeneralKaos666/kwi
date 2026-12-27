@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Eike Hein <hein@kde.org>
 // SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+#include "TabModel.h"
 #include "PaneNode.h"
 #include "Session.h"
-#include "TabModel.h"
 #include "TerminalSession.h"
 #include "TerminalTab.h"
 #include "settings/LaunchSettings.h"
@@ -223,7 +223,7 @@ void TabModelTest::confirmsDirectCommandAndClosesIdleShell()
 // A failed launch leaves its tab available for inspection until explicitly closed.
 void TabModelTest::preservesLaunchErrors()
 {
-    QTemporaryDir directory{QDir{QDir::tempPath()}.canonicalPath() + QStringLiteral("/sessionmodeltest-XXXXXX")};
+    QTemporaryDir directory{QDir{QDir::tempPath()}.canonicalPath() + QStringLiteral("/tabmodeltest-XXXXXX")};
     QVERIFY(directory.isValid());
     TerminalSettings settings;
     settings.setDefaultPreset(m_shellPreset);
@@ -314,7 +314,7 @@ void TabModelTest::removesNaturallyExitedSession()
 // A new session starts in the directory reported by the active shell.
 void TabModelTest::inheritsWorkingDirectory()
 {
-    QTemporaryDir directory{QDir{QDir::tempPath()}.canonicalPath() + QStringLiteral("/sessionmodeltest-XXXXXX")};
+    QTemporaryDir directory{QDir{QDir::tempPath()}.canonicalPath() + QStringLiteral("/tabmodeltest-XXXXXX")};
     QVERIFY(directory.isValid());
     TerminalSettings settings;
     settings.setDefaultPreset(m_shellPreset);
@@ -344,7 +344,7 @@ void TabModelTest::inheritsWorkingDirectory()
 // New tabs and panes start at home after the shell's directory is removed, even if its name is reused.
 void TabModelTest::removedWorkingDirectory()
 {
-    QTemporaryDir directory{QDir{QDir::tempPath()}.canonicalPath() + QStringLiteral("/sessionmodeltest-XXXXXX")};
+    QTemporaryDir directory{QDir{QDir::tempPath()}.canonicalPath() + QStringLiteral("/tabmodeltest-XXXXXX")};
     QVERIFY(directory.isValid());
     const auto path = directory.filePath(QStringLiteral("project (deleted)"));
     QVERIFY(QDir().mkdir(path));
@@ -406,8 +406,8 @@ void TabModelTest::moveAndLastUsedPreserveIdentity()
     model.moveTab(0, 2);
     QCOMPARE(model.currentSession(), first);
     QCOMPARE(model.currentIndex(), 2);
-    QCOMPARE(model.indexOf(second), 0);
-    QCOMPARE(model.indexOf(third), 1);
+    QCOMPARE(model.indexOfSession(second), 0);
+    QCOMPARE(model.indexOfSession(third), 1);
     model.activateLastUsed();
     QCOMPARE(model.currentSession(), third);
     model.activateLastUsed();
@@ -571,7 +571,7 @@ void TabModelTest::transfersRunningPane()
 
 int main(int argc, char **argv)
 {
-    QTemporaryDir configuration{QDir{QDir::tempPath()}.canonicalPath() + QStringLiteral("/sessionmodeltest-XXXXXX")};
+    QTemporaryDir configuration{QDir{QDir::tempPath()}.canonicalPath() + QStringLiteral("/tabmodeltest-XXXXXX")};
 
     if (!configuration.isValid()) {
         return 1;
@@ -587,4 +587,4 @@ int main(int argc, char **argv)
     return QTest::qExec(&test, argc, argv);
 }
 
-#include "sessionmodeltest.moc"
+#include "tabmodeltest.moc"

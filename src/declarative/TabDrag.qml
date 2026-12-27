@@ -8,7 +8,7 @@ Item {
     id: root
 
     required property WindowManager windowManager
-    required property TabModel sessions
+    required property TabModel tabModel
     required property Item viewport
     property string token
     property TerminalTabButton button: null
@@ -49,7 +49,7 @@ Item {
     }
 
     function start(button: TerminalTabButton, hotSpot: point, scenePosition: point): void {
-        const token = windowManager.beginTabDrag(sessions, button.tab);
+        const token = windowManager.beginTabDrag(tabModel, button.tab);
 
         if (token.length === 0)
             return;
@@ -64,7 +64,7 @@ Item {
         if (root.button !== button || !local)
             return;
 
-        const dropped = accepted && windowManager.dropTab(token, sessions, insertionIndex);
+        const dropped = accepted && windowManager.dropTab(token, tabModel, insertionIndex);
         finish(dropped ? Qt.MoveAction : Qt.IgnoreAction);
     }
 

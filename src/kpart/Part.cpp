@@ -137,8 +137,8 @@ Part::Part(QWidget *, QObject *parent, const KPluginMetaData &metadata, const QV
     : KParts::ReadOnlyPart{parent, metadata}
     , m_settings{new TerminalSettings(this)}
     , m_presets{new TerminalPresets(m_settings, this)}
-    , m_sessions{new TabModel(m_settings, m_presets, this)}
-    , m_desktop{new DesktopIntegration(m_sessions, DesktopIntegration::Mode::Embedded, this)}
+    , m_tabModel{new TabModel(m_settings, m_presets, this)}
+    , m_desktop{new DesktopIntegration(m_tabModel, DesktopIntegration::Mode::Embedded, this)}
     , m_tabs{new QTabWidget}
     , m_terminalClient{std::make_unique<TerminalActionsClient>()}
 {
@@ -171,15 +171,15 @@ Part::Part(QWidget *, QObject *parent, const KPluginMetaData &metadata, const QV
 
     connect(m_tabs, &QTabWidget::currentChanged, this, [this](int index) {
         if (!m_syncingTabs) {
-            m_sessions->setCurrentIndex(index);
+            m_tabModel->setCurrentIndex(index);
         }
     });
 
-    connect(m_tabs, &QTabWidget::tabCloseRequested, m_sessions, [this](int index) {
-        m_sessions->closeTab(index);
+    connect(m_tabs, &QTabWidget::tabCloseRequested, m_tabModel, [this](int index) {
+        m_tabModel->closeTab(index);
     });
 
-    connect(m_tabs->tabBar(), &QTabBar::tabMoved, m_sessions, &TabModel::moveTab);
+    connect(m_tabs->tabBar(), &QTabBar::tabMoved, m_tabModel, &TabModel::moveTab);
     m_tabs->tabBar()->setContextMenuPolicy(Qt::CustomContextMenu);
 
     connect(m_tabs->tabBar(), &QWidget::customContextMenuRequested, this, [this](QPoint position) {
@@ -192,11 +192,11 @@ Part::Part(QWidget *, QObject *parent, const KPluginMetaData &metadata, const QV
         tabContextMenu(m_tabs->tabBar()->mapToGlobal(position), m_pages.key(static_cast<Page *>(m_tabs->widget(index))));
     });
 
-    connect(m_sessions, &TabModel::sessionAdded, this, &Part::addSessionWidget);
-    connect(m_sessions, &TabModel::sessionRemoved, this, &Part::removeSessionWidget);
-    connect(m_sessions, &TabModel::currentIndexChanged, this, &Part::activateSession);
-    connect(m_sessions, &TabModel::allClosed, this, &QObject::deleteLater);
-    connect(m_sessions, &TabModel::closeConfirmationRequested, this, [this](quint64 requestId, TabModel::CloseScope scope, const QString &title) {
+    connect(m_tabModel, &TabModel::sessionAdded, this, &Part::addSessionWidget);
+    connect(m_tabModel, &TabModel::sessionRemoved, this, &Part::removeSessionWidget);
+    connect(m_tabModel, &TabModel::currentIndexChanged, this, &Part::activateSession);
+    connect(m_tabModel, &TabModel::allClosed, this, &QObject::deleteLater);
+    connect(m_tabModel, &TabModel::closeConfirmationRequested, this, [this](quint64 requestId, TabModel::CloseScope scope, const QString &title) {
         if (scope == TabModel::CloseScope::Tab || scope == TabModel::CloseScope::Session) {
             showCloseConfirmation(requestId, title);
         }
@@ -238,12 +238,12 @@ Part::~Part()
     m_pages.clear();
     removeChildClient(m_terminalClient.get());
     delete m_desktop;
-    delete m_sessions;
+    delete m_tabModel;
 }
 
 TerminalSession *Part::activeSession() const
 {
-    return m_sessions->currentSession();
+    return m_tabModel->currentSession();
 }
 
 TerminalWidget *Part::activeWidget() const
@@ -270,7 +270,7 @@ void Part::addSession(const QString &presetName, const QString &directory, bool 
     request.contextDirectory = currentWorkingDirectory();
     auto *session = ownedSession.release();
     m_launchRequests.insert(session, request);
-    m_sessions->adoptSession(session);
+    m_tabModel->adoptSession(session);
 
     if (start) {
         QTimer::singleShot(0, session, [this, session] {
@@ -293,7 +293,7 @@ void Part::addSessionWidget(TerminalSession *session)
     page->setSession(session);
     m_pages.insert(session, container);
     m_syncingTabs = true;
-    m_tabs->insertTab(m_sessions->indexOf(session), container, session->title());
+    m_tabs->insertTab(m_tabModel->indexOfSession(session), container, session->title());
     m_syncingTabs = false;
 
     connect(
@@ -916,7 +916,7 @@ void Part::setupActions()
     KActionCollection::setDefaultShortcuts(previousTab, {QKeySequence(Qt::SHIFT | Qt::Key_Left), QKeySequence(Qt::CTRL | Qt::Key_PageUp)});
 
     add("close-session", i18nd("kwi", "Close Tab"), "tab-close", QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_W), [this] {
-        m_sessions->closeTab(m_sessions->currentIndex());
+        m_tabModel->closeTab(m_tabModel->currentIndex());
     });
 
     add("options_configure", i18nd("kwi", "Configure Kwi…"), "configure", QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_Comma), [this] {
@@ -1024,7 +1024,7 @@ void Part::tabContextMenu(QPoint position, TerminalSession *target)
         renameSession(session);
     });
 
-    const int index{m_sessions->indexOf(session)};
+    const int index{m_tabModel->indexOfSession(session)};
     auto *left = menu->addAction(QIcon::fromTheme(QStringLiteral("go-previous")), i18ndc("kwi", "@action", "Move Tab Left"), this, [this, session] {
         const int current{m_tabs->indexOf(m_pages.value(session))};
         m_tabs->tabBar()->moveTab(current, current - 1);
@@ -1034,11 +1034,11 @@ void Part::tabContextMenu(QPoint position, TerminalSession *target)
         const int current{m_tabs->indexOf(m_pages.value(session))};
         m_tabs->tabBar()->moveTab(current, current + 1);
     });
-    right->setEnabled(index < m_sessions->count() - 1);
+    right->setEnabled(index < m_tabModel->count() - 1);
     menu->addSeparator();
     const auto *close = collection->action(QStringLiteral("close-session"));
     menu->addAction(close->icon(), close->text(), this, [this, session] {
-        m_sessions->closeTab(m_sessions->indexOf(session));
+        m_tabModel->closeTab(m_tabModel->indexOfSession(session));
     });
     menu->popup(position);
 }
@@ -1146,7 +1146,7 @@ void Part::showCloseConfirmation(quint64 requestId, const QString &title)
     auto *doNotAskAgain = new QCheckBox(i18ndc("kwi", "@option:check", "Do not ask again"), dialog);
     doNotAskAgain->setEnabled(!m_settings->isConfirmCloseRunningImmutable());
     dialog->setCheckBox(doNotAskAgain);
-    const auto cancelled = connect(m_sessions, &TabModel::closeConfirmationCancelled, dialog, [dialog, requestId](quint64 cancelledId) {
+    const auto cancelled = connect(m_tabModel, &TabModel::closeConfirmationCancelled, dialog, [dialog, requestId](quint64 cancelledId) {
         if (requestId == cancelledId) {
             dialog->reject();
         }
@@ -1156,9 +1156,9 @@ void Part::showCloseConfirmation(quint64 requestId, const QString &title)
         disconnect(cancelled);
 
         if (result == QMessageBox::Yes) {
-            m_sessions->confirmClose(requestId, doNotAskAgain->isChecked());
+            m_tabModel->confirmClose(requestId, doNotAskAgain->isChecked());
         } else {
-            m_sessions->cancelClose(requestId);
+            m_tabModel->cancelClose(requestId);
         }
     });
 

@@ -59,7 +59,7 @@ public:
         const auto windows = QGuiApplication::topLevelWindows();
 
         for (auto *window : windows) {
-            if (auto *model = manager.sessions(qobject_cast<QQuickWindow *>(window))) {
+            if (auto *model = manager.tabs(qobject_cast<QQuickWindow *>(window))) {
                 model->closeAll(true);
             }
         }
@@ -88,7 +88,7 @@ public:
         window->resize(1100, 720);
 
         if (!QTest::qWaitForWindowExposed(window) || !QTest::qWaitFor([&] {
-                return manager.sessions(window)->currentSession()->state() == Session::State::Running;
+                return manager.tabs(window)->currentSession()->state() == Session::State::Running;
             })) {
             return nullptr;
         }
@@ -138,7 +138,7 @@ void WindowManagerTest::movesPaneWithinTab()
     Windows fixture;
     auto *window = fixture.open();
     QVERIFY(window);
-    auto *model = fixture.manager.sessions(window);
+    auto *model = fixture.manager.tabs(window);
     auto *tab = model->currentTab();
     auto *first = model->currentSession();
     QVERIFY(model->splitPane(Qt::RightEdge));
@@ -176,7 +176,7 @@ void WindowManagerTest::movesPaneBetweenTabs()
     Windows fixture;
     auto *sourceWindow = fixture.open();
     QVERIFY(sourceWindow);
-    auto *source = fixture.manager.sessions(sourceWindow);
+    auto *source = fixture.manager.tabs(sourceWindow);
     auto *sourceTab = source->currentTab();
     auto *remaining = source->currentSession();
     QVERIFY(source->splitPane(Qt::RightEdge));
@@ -203,7 +203,7 @@ void WindowManagerTest::movesPaneBetweenTabs()
         source->newTab();
     }
 
-    auto *destination = fixture.manager.sessions(destinationWindow);
+    auto *destination = fixture.manager.tabs(destinationWindow);
     auto *targetTab = destination->currentTab();
     auto *target = destination->currentSession();
     targetTab->setCustomTitle(QStringLiteral("Destination"));
@@ -248,7 +248,7 @@ void WindowManagerTest::movesPaneToTabBar()
     Windows fixture;
     QPointer<QQuickWindow> sourceWindow{fixture.open()};
     QVERIFY(sourceWindow);
-    auto *source = fixture.manager.sessions(sourceWindow);
+    auto *source = fixture.manager.tabs(sourceWindow);
     QPointer<TerminalTab> sourceTab{source->currentTab()};
     sourceTab->setCustomTitle(QStringLiteral("Source"));
 
@@ -263,7 +263,7 @@ void WindowManagerTest::movesPaneToTabBar()
     const auto pid = moving->processId();
     auto *destinationWindow = fixture.open();
     QVERIFY(destinationWindow);
-    auto *destination = fixture.manager.sessions(destinationWindow);
+    auto *destination = fixture.manager.tabs(destinationWindow);
     const QString token{fixture.manager.beginPaneDrag(source, moving)};
     QVERIFY(!token.isEmpty());
     QVERIFY(fixture.manager.dropTab(token, destination, 0));
@@ -296,7 +296,7 @@ void WindowManagerTest::tabClosesDuringReorder()
     Windows fixture;
     auto *window = fixture.open();
     QVERIFY(window);
-    auto *model = fixture.manager.sessions(window);
+    auto *model = fixture.manager.tabs(window);
     model->newTab();
     model->newTab();
     QCOMPARE(model->count(), 3);
@@ -319,7 +319,7 @@ void WindowManagerTest::mergesWholeTab()
     Windows fixture;
     QPointer<QQuickWindow> sourceWindow{fixture.open()};
     QVERIFY(sourceWindow);
-    auto *source = fixture.manager.sessions(sourceWindow);
+    auto *source = fixture.manager.tabs(sourceWindow);
     QPointer<TerminalTab> sourceTab{source->currentTab()};
     auto *first = source->currentSession();
     QVERIFY(source->splitPane(Qt::RightEdge));
@@ -341,7 +341,7 @@ void WindowManagerTest::mergesWholeTab()
     const auto pid = active->processId();
     auto *destinationWindow = fixture.open();
     QVERIFY(destinationWindow);
-    auto *destination = fixture.manager.sessions(destinationWindow);
+    auto *destination = fixture.manager.tabs(destinationWindow);
     auto *targetTab = destination->currentTab();
     auto *target = destination->currentSession();
     targetTab->setCustomTitle(QStringLiteral("Destination"));
@@ -377,8 +377,8 @@ void WindowManagerTest::rejectsInvalidDrags()
     auto *sourceWindow = fixture.open();
     auto *destinationWindow = fixture.open();
     QVERIFY(sourceWindow && destinationWindow);
-    auto *source = fixture.manager.sessions(sourceWindow);
-    auto *destination = fixture.manager.sessions(destinationWindow);
+    auto *source = fixture.manager.tabs(sourceWindow);
+    auto *destination = fixture.manager.tabs(destinationWindow);
     auto *sourceTab = source->currentTab();
     auto *targetTab = destination->currentTab();
     auto *target = destination->currentSession();
@@ -421,8 +421,8 @@ void WindowManagerTest::sourcePaneCloses()
     auto *sourceWindow = fixture.open();
     auto *destinationWindow = fixture.open();
     QVERIFY(sourceWindow && destinationWindow);
-    auto *source = fixture.manager.sessions(sourceWindow);
-    auto *destination = fixture.manager.sessions(destinationWindow);
+    auto *source = fixture.manager.tabs(sourceWindow);
+    auto *destination = fixture.manager.tabs(destinationWindow);
     auto *tab = source->currentTab();
     auto *remaining = source->currentSession();
     auto *target = destination->currentSession();
@@ -472,8 +472,8 @@ void WindowManagerTest::destinationChanges()
     auto *sourceWindow = fixture.open();
     QPointer<QQuickWindow> destinationWindow{fixture.open()};
     QVERIFY(sourceWindow && destinationWindow);
-    auto *source = fixture.manager.sessions(sourceWindow);
-    auto *destination = fixture.manager.sessions(destinationWindow);
+    auto *source = fixture.manager.tabs(sourceWindow);
+    auto *destination = fixture.manager.tabs(destinationWindow);
     QVERIFY(source->splitPane(Qt::RightEdge));
     auto *moving = source->currentSession();
     auto *sourceTab = source->currentTab();
@@ -521,7 +521,7 @@ void WindowManagerTest::splitTargetsPane()
     Windows fixture;
     auto *targetWindow = fixture.open();
     QVERIFY(targetWindow);
-    auto *model = fixture.manager.sessions(targetWindow);
+    auto *model = fixture.manager.tabs(targetWindow);
     auto *targetTab = model->currentTab();
     auto *target = model->currentSession();
     QVERIFY(model->splitPane(Qt::RightEdge));
@@ -532,7 +532,7 @@ void WindowManagerTest::splitTargetsPane()
     QVERIFY(otherWindow);
     otherWindow->requestActivate();
     QVERIFY(QTest::qWaitForWindowActive(otherWindow));
-    auto *otherModel = fixture.manager.sessions(otherWindow);
+    auto *otherModel = fixture.manager.tabs(otherWindow);
     auto *otherSession = otherModel->currentSession();
     QCOMPARE(fixture.manager.launch({.splitEdge = Qt::TopEdge, .targetId = target->id()}), targetWindow);
     QCOMPARE(model->count(), 2);
@@ -565,7 +565,7 @@ void WindowManagerTest::splitLaunchOptions()
     Windows fixture;
     auto *window = fixture.open();
     QVERIFY(window);
-    auto *model = fixture.manager.sessions(window);
+    auto *model = fixture.manager.tabs(window);
     auto *target = model->currentSession();
     QTemporaryDir directory;
     QVERIFY(directory.isValid());
@@ -612,7 +612,7 @@ void WindowManagerTest::missingSplitTargets()
     QCOMPARE(fixture.manager.count(), 0);
     auto *window = fixture.open();
     QVERIFY(window);
-    auto *model = fixture.manager.sessions(window);
+    auto *model = fixture.manager.tabs(window);
     QPointer<TerminalSession> target{model->currentSession()};
     const auto targetId = target->id();
     model->newTab();
@@ -640,7 +640,7 @@ void WindowManagerTest::splitPreservesDialogFocus()
     QVERIFY(window);
     window->requestActivate();
     QVERIFY(QTest::qWaitForWindowActive(window));
-    auto *model = fixture.manager.sessions(window);
+    auto *model = fixture.manager.tabs(window);
     auto *target = model->currentSession();
     QTest::keyClick(window, Qt::Key_S, Qt::ControlModifier | Qt::AltModifier);
     auto *dialog = window->findChild<QObject *>(QStringLiteral("renameDialog"));
@@ -673,7 +673,7 @@ void WindowManagerTest::staleCloseConfirmation()
     fixture.settings.setConfirmCloseRunning(true);
     auto *window = fixture.open();
     QVERIFY(window);
-    auto *model = fixture.manager.sessions(window);
+    auto *model = fixture.manager.tabs(window);
     QSignalSpy asked{model, &TabModel::closeConfirmationRequested};
     QSignalSpy cancelled{model, &TabModel::closeConfirmationCancelled};
 
@@ -698,7 +698,7 @@ void WindowManagerTest::staleCloseConfirmation()
         QVERIFY(window);
     }
 
-    QPointer<TerminalSession> added{fixture.manager.sessions(window)->currentSession()};
+    QPointer<TerminalSession> added{fixture.manager.tabs(window)->currentSession()};
     QTRY_VERIFY(added && added->state() == Session::State::Running);
     QCOMPARE(cancelled.size(), 1);
     QCOMPARE(cancelled.constFirst().constFirst().toULongLong(), request);

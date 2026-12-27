@@ -123,7 +123,7 @@ private:
 
     TerminalSettings *m_settings;
     TerminalPresets *m_presets;
-    TabModel *m_sessions;
+    TabModel *m_tabModel;
     DesktopIntegration *m_desktop;
     QTabWidget *m_tabs;
     std::unique_ptr<KXMLGUIClient> m_terminalClient;

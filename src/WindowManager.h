@@ -61,7 +61,7 @@ public:
 
     QQuickWindow *launch(const LaunchOptions &options);
     [[nodiscard]] int count() const;
-    [[nodiscard]] TabModel *sessions(const QQuickWindow *window) const;
+    [[nodiscard]] TabModel *tabs(const QQuickWindow *window) const;
     [[nodiscard]] Q_INVOKABLE QQuickItem *paneContent(Kwi::PaneNode *pane);
     Q_INVOKABLE void detachPane(Kwi::TabModel *source, Kwi::TerminalSession *session);
 
@@ -111,7 +111,7 @@ private:
 
     [[nodiscard]] WindowContext *createWindow();
     void initializeWindow(WindowContext *context);
-    [[nodiscard]] WindowContext *contextForSessions(const TabModel *sessionModel) const;
+    [[nodiscard]] WindowContext *contextForTabs(const TabModel *tabModel) const;
     void activate(WindowContext *context, bool fullscreen = false);
     void setActiveWindow(QQuickWindow *window);
     void detach(WindowContext *source, TerminalTab *tab);

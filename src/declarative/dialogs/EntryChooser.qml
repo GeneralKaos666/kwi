@@ -15,7 +15,7 @@ import org.kde.kwi.terminal as TerminalComponents
 KirigamiDialogs.SearchDialog {
     id: root
 
-    required property TabModel sessionModel
+    required property TabModel tabModel
     required property TerminalComponents.TerminalView terminal
 
     property bool choosingLinks: false
@@ -33,7 +33,7 @@ KirigamiDialogs.SearchDialog {
 
     function showTabs(): void {
         choosingLinks = false;
-        entries = sessionModel.entries();
+        entries = tabModel.entries();
         open();
     }
 
@@ -43,7 +43,7 @@ KirigamiDialogs.SearchDialog {
         if (choosingLinks)
             linkActivated(entry.url);
         else
-            sessionModel.currentIndex = sessionModel.indexOfTab(entry.tab);
+            tabModel.currentIndex = tabModel.indexOfTab(entry.tab);
     }
 
     parent: Controls.Overlay.overlay

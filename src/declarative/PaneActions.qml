@@ -11,11 +11,11 @@ import org.kde.kwi
 QtObject {
     id: root
 
-    required property TabModel sessionModel
+    required property TabModel tabModel
     required property WindowManager windowManager
     required property TerminalPane currentPane
     required property bool enabled
-    readonly property TerminalTab currentTab: sessionModel.currentTab
+    readonly property TerminalTab currentTab: tabModel.currentTab
     readonly property TerminalSession currentSession: currentTab ? currentTab.currentSession : null
     readonly property bool multiplePanesEnabled: enabled && currentTab && currentTab.paneCount > 1
 
@@ -28,7 +28,7 @@ QtObject {
         enabled: root.enabled && root.currentTab
 
         onTriggered: {
-            root.sessionModel.splitPane(Qt.RightEdge);
+            root.tabModel.splitPane(Qt.RightEdge);
             root.focusRequested();
         }
     }
@@ -40,7 +40,7 @@ QtObject {
         enabled: root.enabled && root.currentTab
 
         onTriggered: {
-            root.sessionModel.splitPane(Qt.BottomEdge);
+            root.tabModel.splitPane(Qt.BottomEdge);
             root.focusRequested();
         }
     }
@@ -52,7 +52,7 @@ QtObject {
         enabled: root.enabled && root.currentTab && root.currentPane
 
         onTriggered: {
-            root.sessionModel.splitPane(root.currentPane.width > root.currentPane.height ? Qt.RightEdge : Qt.BottomEdge);
+            root.tabModel.splitPane(root.currentPane.width > root.currentPane.height ? Qt.RightEdge : Qt.BottomEdge);
             root.focusRequested();
         }
     }
@@ -63,7 +63,7 @@ QtObject {
         AC.ActionCollection.action: "close_pane"
         enabled: root.enabled && root.currentTab
 
-        onTriggered: root.sessionModel.closePane(root.currentSession)
+        onTriggered: root.tabModel.closePane(root.currentSession)
     }
 
     readonly property Kirigami.Action maximize: Kirigami.Action {
@@ -99,7 +99,7 @@ QtObject {
         enabled: root.multiplePanesEnabled
 
         onTriggered: {
-            root.windowManager.detachPane(root.sessionModel, root.currentSession);
+            root.windowManager.detachPane(root.tabModel, root.currentSession);
             root.focusRequested();
         }
     }
@@ -111,7 +111,7 @@ QtObject {
         enabled: root.multiplePanesEnabled
 
         onTriggered: {
-            root.sessionModel.movePaneToTab(root.currentSession);
+            root.tabModel.movePaneToTab(root.currentSession);
             root.focusRequested();
         }
     }

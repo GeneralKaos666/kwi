@@ -144,7 +144,7 @@ int TabModel::indexOfTab(TerminalTab *tab) const
     return m_tabs.indexOf(tab);
 }
 
-int TabModel::indexOf(TerminalSession *session) const
+int TabModel::indexOfSession(TerminalSession *session) const
 {
     return indexOfTab(tabForSession(session));
 }
@@ -467,7 +467,7 @@ void TabModel::confirmClose(quint64 requestId, bool doNotAskAgain)
     const CloseRequest request{*m_pendingClose};
     cancelClose();
 
-    if ((request.scope == CloseScope::Session && (!request.session || indexOf(request.session) < 0))
+    if ((request.scope == CloseScope::Session && (!request.session || indexOfSession(request.session) < 0))
         || (request.scope == CloseScope::Tab && (!request.tab || indexOfTab(request.tab) < 0))) {
         return;
     }
@@ -544,7 +544,7 @@ void TabModel::closePane(TerminalSession *session)
         const auto serial = m_closeRequestSerial;
         const QPointer<TerminalSession> target{session};
         checkRunningCommands({target}, this, [this, target, serial](bool running) {
-            if (serial != m_closeRequestSerial || !target || indexOf(target) < 0) {
+            if (serial != m_closeRequestSerial || !target || indexOfSession(target) < 0) {
                 return;
             }
 

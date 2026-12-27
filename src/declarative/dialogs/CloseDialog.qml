@@ -14,7 +14,7 @@ Kirigami.PromptDialog {
     id: root
 
     required property AppSettings appSettings
-    required property TabModel sessionModel
+    required property TabModel tabModel
     property double requestId: 0
     property int scope: TabModel.Session
     property string sessionTitle
@@ -117,7 +117,7 @@ Kirigami.PromptDialog {
     onAccepted: {
         const acceptedRequest = requestId;
         requestId = 0;
-        root.sessionModel.confirmClose(acceptedRequest, doNotAskAgain);
+        root.tabModel.confirmClose(acceptedRequest, doNotAskAgain);
     }
 
     onRejected: {
@@ -125,7 +125,7 @@ Kirigami.PromptDialog {
         requestId = 0;
 
         if (rejectedRequest) {
-            root.sessionModel.cancelClose(rejectedRequest);
+            root.tabModel.cancelClose(rejectedRequest);
         }
     }
 }

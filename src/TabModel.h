@@ -62,7 +62,7 @@ public:
     [[nodiscard]] Q_INVOKABLE Kwi::TerminalTab *tabAt(int index) const;
     [[nodiscard]] Q_INVOKABLE Kwi::TerminalTab *tabForSession(Kwi::TerminalSession *session) const;
     [[nodiscard]] Q_INVOKABLE int indexOfTab(Kwi::TerminalTab *tab) const;
-    [[nodiscard]] Q_INVOKABLE int indexOf(Kwi::TerminalSession *session) const;
+    [[nodiscard]] Q_INVOKABLE int indexOfSession(Kwi::TerminalSession *session) const;
     Q_INVOKABLE void activateSession(Kwi::TerminalSession *session);
     [[nodiscard]] Q_INVOKABLE QVariantList entries() const;
     [[nodiscard]] QList<QPointer<TerminalSession>> sessionSnapshot() const;

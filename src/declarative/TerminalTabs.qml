@@ -13,13 +13,13 @@ import org.kde.kwi
 RowLayout {
     id: root
 
-    required property TabModel sessions
+    required property TabModel tabModel
     property WindowManager dragController: null
     property int position: Controls.TabBar.Header
     property real outerPadding: 0
     property bool showStatusIcons: true
     readonly property int count: tabBar.count
-    readonly property int currentIndex: sessions.currentIndex
+    readonly property int currentIndex: tabModel.currentIndex
     readonly property ListView view: tabBar.contentItem as ListView
     readonly property bool overflowing: count * Kirigami.Units.gridUnit * 4 > width
 
@@ -53,7 +53,7 @@ RowLayout {
         id: tabDrag
 
         windowManager: root.dragController
-        sessions: root.sessions
+        tabModel: root.tabModel
         viewport: root.view
     }
 
@@ -97,7 +97,7 @@ RowLayout {
         Layout.bottomMargin: position === Controls.TabBar.Header ? -root.outerPadding : 0
         clip: true
         position: root.position
-        currentIndex: root.sessions.currentIndex
+        currentIndex: root.tabModel.currentIndex
         contentItem.objectName: "terminalTabList"
 
         Binding {
@@ -131,7 +131,7 @@ RowLayout {
         readonly property real tabWidth: Math.max(Kirigami.Units.gridUnit * 4, Math.min(Kirigami.Units.gridUnit * 14, width / Math.max(1, count)))
 
         function revealCurrent(): void {
-            setCurrentIndex(root.sessions.currentIndex);
+            setCurrentIndex(root.tabModel.currentIndex);
 
             if (currentIndex >= 0)
                 root.view.positionViewAtIndex(currentIndex, ListView.Contain);
@@ -151,7 +151,7 @@ RowLayout {
         onWidthChanged: Qt.callLater(revealCurrent)
 
         Connections {
-            target: root.sessions
+            target: root.tabModel
 
             function onCurrentIndexChanged(): void {
                 tabBar.revealCurrent();
@@ -182,7 +182,7 @@ RowLayout {
         Keys.onPressed: event => event.accepted = navigateKey(event.key)
 
         Repeater {
-            model: root.sessions
+            model: root.tabModel
 
             delegate: TerminalTabButton {
                 id: tabButton
@@ -194,7 +194,7 @@ RowLayout {
                 topInset: root.position === Controls.TabBar.Header ? height - root.height : 0
                 bottomInset: root.position === Controls.TabBar.Footer ? root.outerPadding : 0
                 showStatusIcons: root.showStatusIcons
-                checked: index === root.sessions.currentIndex
+                checked: index === root.tabModel.currentIndex
                 draggable: root.dragController !== null
                 dragging: tabDrag.Drag.active && tabDrag.button === tabButton
                 readonly property bool moving: tabDrag.local && tabDrag.button === tabButton
@@ -239,7 +239,7 @@ RowLayout {
                 }
 
                 onClicked: root.activated(index)
-                onCloseRequested: root.sessions.closeTab(index)
+                onCloseRequested: root.tabModel.closeTab(index)
                 onContextRequested: root.contextRequested(tab)
                 onRenameRequested: root.renameRequested(index)
                 onDragRequested: (hotSpot, scenePosition) => tabDrag.start(tabButton, hotSpot, scenePosition)
@@ -314,7 +314,7 @@ RowLayout {
             onHoveredTabChanged: {
                 transferHoverTimer.stop();
 
-                if (hoveredTab && hoveredTab !== root.sessions.currentTab)
+                if (hoveredTab && hoveredTab !== root.tabModel.currentTab)
                     transferHoverTimer.start();
             }
 
@@ -350,7 +350,7 @@ RowLayout {
             onDropped: event => {
                 event.accepted = false;
 
-                if (root.dragController !== null && root.dragController.dropTab(dragToken(event), root.sessions, insertionAt(event.x)))
+                if (root.dragController !== null && root.dragController.dropTab(dragToken(event), root.tabModel, insertionAt(event.x)))
                     event.accept(Qt.MoveAction);
             }
 
@@ -370,7 +370,7 @@ RowLayout {
                 interval: 800 // Matches the file/text tab hover delay above.
 
                 onTriggered: {
-                    const index = root.sessions.indexOfTab(tabDrop.hoveredTab);
+                    const index = root.tabModel.indexOfTab(tabDrop.hoveredTab);
 
                     if (index >= 0)
                         root.activated(index);

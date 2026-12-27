@@ -11,7 +11,7 @@ TerminalDropArea {
     id: root
 
     required property WindowManager windowManager
-    required property TabModel sessions
+    required property TabModel tabModel
     required property TerminalSession session
     readonly property int edge: edgeAt(drag.x, drag.y)
 
@@ -30,14 +30,14 @@ TerminalDropArea {
     onEntered: event => {
         event.accepted = false;
 
-        if ((event.supportedActions & Qt.MoveAction) !== 0 && windowManager && windowManager.acceptsPaneDrop(dragToken(event), sessions, session))
+        if ((event.supportedActions & Qt.MoveAction) !== 0 && windowManager && windowManager.acceptsPaneDrop(dragToken(event), tabModel, session))
             event.accept(Qt.MoveAction);
     }
 
     onDropped: event => {
         event.accepted = false;
 
-        if (windowManager && windowManager.dropPane(dragToken(event), sessions, session, edgeAt(event.x, event.y)))
+        if (windowManager && windowManager.dropPane(dragToken(event), tabModel, session, edgeAt(event.x, event.y)))
             event.accept(Qt.MoveAction);
     }
 

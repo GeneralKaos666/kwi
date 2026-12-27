@@ -109,7 +109,7 @@ FocusScope {
         anchors.fill: parent
         enabled: content.workspace !== null && content.workspace.dropEnabled
         windowManager: content.workspace ? content.workspace.windowManager : null
-        sessions: content.workspace ? content.workspace.sessions : null
+        tabModel: content.workspace ? content.workspace.tabModel : null
         session: content.session
     }
 }
