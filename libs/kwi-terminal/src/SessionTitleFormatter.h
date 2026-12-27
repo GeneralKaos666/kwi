@@ -42,7 +42,8 @@ class KWI_TERMINAL_EXPORT SessionTitleFormatter : public QObject
     Q_PROPERTY(Kwi::Session *session READ session WRITE setSession NOTIFY sessionChanged)
     /*!
      * \qmlproperty string SessionTitleFormatter::format
-     * The title format. By default it is \c {{directory} : {title}}.
+     * The title format. The default \c {{directory} : {title}} omits the
+     * directory and separator when the working directory is unknown.
      * When Session::hasSshInfo is true, the default is
      * \c {{user}@{host} : {title}}. Assigning a string overrides both defaults.
      * Assign \c undefined to restore them.

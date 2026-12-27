@@ -2,6 +2,13 @@
 # SPDX-FileCopyrightText: 2026 Eike Hein <hein@kde.org>
 # SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
 
+# Resolve relative commands and PATH entries in the directory the child will use.
+fallback=0
+if [ -n "$5" ] && ! cd -P "$4" 2>/dev/null; then
+    cd -P "$5" || exit 1
+    fallback=1
+fi
+
 program=$1
 
 account=$(getent passwd "$(id -u)") || account=
@@ -67,4 +74,4 @@ is_shell()
 
 if is_shell; then shell=1; else shell=0; fi
 
-printf '%s\000' "$resolved" "$canonical" "$shell"
+printf '%s\000' "$resolved" "$canonical" "$shell" "$fallback"

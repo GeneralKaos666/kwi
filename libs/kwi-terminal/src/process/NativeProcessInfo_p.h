@@ -7,13 +7,14 @@
 #include <QByteArray>
 #include <QString>
 #include <QtTypes>
+#include <optional>
 #include <sys/types.h>
 
 namespace Kwi::NativeProcessInfo
 {
 [[nodiscard]] ProcessInfo observe(int masterFd, qint64 leader, const QString &initialExecutable, bool interactiveShell, const ProcessInfo &previous);
 [[nodiscard]] pid_t processInGroup(pid_t group, pid_t session);
-[[nodiscard]] QString directory(pid_t pid);
+[[nodiscard]] std::optional<QString> directory(pid_t pid);
 [[nodiscard]] QString executable(pid_t pid);
 /** Native NUL-separated argv, bounded by ProcessQueryLimits. */
 [[nodiscard]] QByteArray commandLine(pid_t pid);

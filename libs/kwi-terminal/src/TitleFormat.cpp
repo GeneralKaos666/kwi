@@ -30,6 +30,10 @@ TitleFormatResult formatTitle(QStringView format, const TitleContext &context)
         return result;
     }
 
+    if (context.path.isEmpty() && format == DefaultTitleFormat) {
+        format = u"{title}";
+    }
+
     const auto append = [&result](QStringView text) {
         result.text += text.left(maximumTitleLength - result.text.size());
     };

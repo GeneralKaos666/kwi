@@ -312,6 +312,7 @@ void HostProcess::resolve(const TerminalLaunch &launch)
                     return;
                 }
 
+                m_info.directory = resolved->usedFallbackDirectory ? launch.fallbackDirectory : launch.directory;
                 m_initialExecutable = resolved->executable;
                 m_program = resolved->program;
                 m_interactiveShell = resolved->shell && interactiveShellArguments(launch.arguments);
@@ -324,8 +325,10 @@ void HostProcess::resolve(const TerminalLaunch &launch)
                   QStringLiteral("kwi-host-query"),
                   launch.program,
                   launch.program.isEmpty() ? QStringLiteral("1") : QStringLiteral("0"),
-                  pathMode},
-                 launch.directory,
+                  pathMode,
+                  launch.directory,
+                  launch.fallbackDirectory},
+                 launch.fallbackDirectory.isEmpty() ? launch.directory : QStringLiteral("/"),
                  environment);
 }
 
@@ -342,7 +345,7 @@ void HostProcess::spawn(const TerminalLaunch &launch)
     }
 
     m_phase = Phase::Starting;
-    m_spawn = m_bus.asyncCall(Protocol::command(launch.directory, arguments, environment.values, m_device->slaveFd(), Protocol::CommandFlags::WatchBus),
+    m_spawn = m_bus.asyncCall(Protocol::command(m_info.directory, arguments, environment.values, m_device->slaveFd(), Protocol::CommandFlags::WatchBus),
                               Protocol::CallTimeoutMs);
     auto *watcher = new QDBusPendingCallWatcher(*m_spawn, this);
 
@@ -517,7 +520,7 @@ void HostProcess::finishProbe(const std::optional<Protocol::Observation> &observ
             m_startupCommands.clear();
         }
 
-        info.directory = observation->directory.isEmpty() ? m_info.directory : observation->directory;
+        info.directory = observation->directory.value_or(m_info.directory);
         info.foregroundPid = observation->foreground;
         info.foregroundName = QFileInfo(observation->foregroundExecutable).fileName();
 

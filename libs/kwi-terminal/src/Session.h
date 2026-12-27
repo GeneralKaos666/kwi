@@ -164,8 +164,9 @@ class KWI_TERMINAL_EXPORT Session : public QObject
      * \readonly
      * The last known local working directory. It is initially empty and is set to
      * the launch directory when start() accepts a launch. Later updates use shell
-     * integration and process information when available. Remote directories
-     * reported by an SSH session do not replace this local path.
+     * integration and process information when available. The path is cleared
+     * if the process reports a deleted directory. Remote directories reported
+     * by an SSH session do not replace this local path.
      */
     Q_PROPERTY(QString workingDirectory READ workingDirectory NOTIFY workingDirectoryChanged)
     /*!

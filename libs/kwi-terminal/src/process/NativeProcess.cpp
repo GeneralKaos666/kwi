@@ -136,6 +136,15 @@ bool NativeProcess::start(const TerminalLaunch &launch)
     const QString requested{launch.program.isEmpty() ? systemShell(launch.inheritedEnvironment) : launch.program};
     const auto environment = launch.environment();
     m_info.directory = launch.directory.isEmpty() ? QDir::homePath() : launch.directory;
+
+    if (!launch.fallbackDirectory.isEmpty()) {
+        const QFileInfo directory{m_info.directory};
+
+        if (!directory.isDir() || !directory.isExecutable()) {
+            m_info.directory = launch.fallbackDirectory;
+        }
+    }
+
     const QString executable{findProgram(requested, m_info.directory, environment)};
 
     if (executable.isEmpty()) {

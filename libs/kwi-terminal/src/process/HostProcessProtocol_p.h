@@ -39,12 +39,13 @@ struct ResolvedCommand {
     QString program;
     QString executable;
     bool shell{false};
+    bool usedFallbackDirectory{false};
 };
 
 struct Observation {
     ProcessIdentity leader;
     uint foreground{0};
-    QString directory;
+    std::optional<QString> directory;
     QString foregroundExecutable;
     ProcessIdentity ssh;
     // Complete foreground argv, including argv[0]. Empty if not requested or incomplete.
