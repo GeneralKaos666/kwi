@@ -103,6 +103,7 @@ Controls.ToolBar {
             }
 
             TapHandler {
+                acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
                 acceptedButtons: Qt.RightButton
 
                 onTapped: eventPoint => {

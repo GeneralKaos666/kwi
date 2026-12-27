@@ -176,12 +176,14 @@ Controls.TabButton {
     }
 
     TapHandler {
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
         acceptedButtons: Qt.MiddleButton
 
         onTapped: control.closeRequested()
     }
 
     TapHandler {
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
         acceptedButtons: Qt.RightButton
 
         onTapped: control.contextRequested()
