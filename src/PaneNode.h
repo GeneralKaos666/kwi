@@ -5,6 +5,7 @@
 
 #include <QList>
 #include <QObject>
+#include <QRectF>
 #include <QtQmlIntegration/qqmlintegration.h>
 
 Q_MOC_INCLUDE("TerminalSession.h")
@@ -34,6 +35,12 @@ public:
     void setRatio(qreal newRatio);
     [[nodiscard]] TerminalSession *session() const;
     [[nodiscard]] QList<TerminalSession *> sessions() const;
+    [[nodiscard]] bool anySession(bool (TerminalSession::*predicate)() const) const;
+    [[nodiscard]] int leafCount() const;
+    [[nodiscard]] PaneNode *leafAt(int index);
+    [[nodiscard]] int leafIndex() const;
+    [[nodiscard]] QRectF normalizedGeometry() const;
+    void equalize();
 
 Q_SIGNALS:
     void childrenChanged();
@@ -44,6 +51,18 @@ private:
 
     explicit PaneNode(TerminalSession *session);
     PaneNode(Qt::Orientation orientation, PaneNode *first, PaneNode *second);
+
+    void forEachLeaf(const auto &visit) const
+    {
+        if (m_session) {
+            visit(this);
+        } else {
+            m_first->forEachLeaf(visit);
+            m_second->forEachLeaf(visit);
+        }
+    }
+
+    [[nodiscard]] int weight(Qt::Orientation axis) const;
 
     PaneNode *m_first{nullptr};
     PaneNode *m_second{nullptr};

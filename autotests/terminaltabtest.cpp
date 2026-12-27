@@ -93,7 +93,7 @@ void TerminalTabTest::splitDirections()
     QCOMPARE(tab.root()->orientation(), orientation);
     QCOMPARE(tab.root()->ratio(), 0.5);
     QCOMPARE(tab.paneForSession(first), original.data());
-    QCOMPARE(tab.normalizedGeometry(tab.paneForSession(second)), newGeometry);
+    QCOMPARE(tab.paneForSession(second)->normalizedGeometry(), newGeometry);
     QCOMPARE(originalIndex.data(TerminalTab::SessionRole).value<TerminalSession *>(), first);
     QCOMPARE(original->parentNode(), tab.root());
 }
@@ -118,12 +118,12 @@ void TerminalTabTest::removingPanesCollapsesBranches()
     QCOMPARE(tab.paneCount(), 2);
     QCOMPARE(tab.currentSession(), third);
     QCOMPARE(tab.paneForSession(third), thirdPane);
-    QCOMPARE(tab.normalizedGeometry(thirdPane), QRectF(0.5, 0, 0.5, 1));
+    QCOMPARE(thirdPane->normalizedGeometry(), QRectF(0.5, 0, 0.5, 1));
 
     const std::unique_ptr<PaneNode> active{tab.takePane(third)};
     QCOMPARE(tab.root()->session(), first);
     QCOMPARE(tab.currentSession(), first);
-    QCOMPARE(tab.normalizedGeometry(tab.root()), QRectF(0, 0, 1, 1));
+    QCOMPARE(tab.root()->normalizedGeometry(), QRectF(0, 0, 1, 1));
 
     const std::unique_ptr<PaneNode> last{tab.takePane(first)};
     QVERIFY(!tab.root());
@@ -191,7 +191,7 @@ void TerminalTabTest::transferringSubtreesPreservesIdentity()
     QCOMPARE(first->parent(), firstPane);
     QCOMPARE(second->parent(), secondPane);
     QCOMPARE(destination.currentSession(), first);
-    QCOMPARE(destination.normalizedGeometry(firstPane), QRectF(0.5, 0, 0.5, 0.3));
+    QCOMPARE(firstPane->normalizedGeometry(), QRectF(0.5, 0, 0.5, 0.3));
 
     std::unique_ptr<PaneNode> pane{destination.takePane(first)};
     QCOMPARE(destination.currentSession(), second);
@@ -219,12 +219,12 @@ void TerminalTabTest::equalizingRespectsOrientation()
     const auto terminals = tab.sessions();
 
     for (auto *session : terminals) {
-        QCOMPARE(tab.normalizedGeometry(tab.paneForSession(session)).width(), qreal(1) / 3);
+        QCOMPARE(tab.paneForSession(session)->normalizedGeometry().width(), qreal(1) / 3);
     }
 
-    QCOMPARE(tab.normalizedGeometry(tab.paneForSession(second)).height(), 0.5);
-    QCOMPARE(tab.normalizedGeometry(tab.paneForSession(fourth)).height(), 0.5);
-    QCOMPARE(tab.normalizedGeometry(tab.paneForSession(first)).height(), 1);
+    QCOMPARE(tab.paneForSession(second)->normalizedGeometry().height(), 0.5);
+    QCOMPARE(tab.paneForSession(fourth)->normalizedGeometry().height(), 0.5);
+    QCOMPARE(tab.paneForSession(first)->normalizedGeometry().height(), 1);
 }
 
 // Pane navigation and resizing follow the split layout.

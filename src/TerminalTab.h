@@ -7,7 +7,6 @@
 #include <QByteArray>
 #include <QHash>
 #include <QList>
-#include <QRectF>
 #include <QString>
 #include <QVariant>
 #include <QtQmlIntegration/qqmlintegration.h>
@@ -70,7 +69,6 @@ public:
     [[nodiscard]] TerminalSession *sessionAt(int index) const;
     [[nodiscard]] Q_INVOKABLE Kwi::PaneNode *paneForSession(Kwi::TerminalSession *session) const;
     [[nodiscard]] int indexOf(TerminalSession *session) const;
-    [[nodiscard]] QRectF normalizedGeometry(const PaneNode *pane) const;
 
     bool splitPane(TerminalSession *target, TerminalSession *session, Qt::Edge edge);
     [[nodiscard]] PaneNode *takePane(TerminalSession *session);

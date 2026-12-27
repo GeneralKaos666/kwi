@@ -9,6 +9,7 @@
 
 #include <KLocalizedString>
 #include <QPointF>
+#include <QRectF>
 
 #include <cmath>
 #include <limits>
@@ -16,51 +17,6 @@
 
 namespace
 {
-using Kwi::PaneNode;
-using Kwi::TerminalSession;
-
-int leafCount(const PaneNode *node)
-{
-    if (!node) {
-        return 0;
-    }
-
-    return node->session() ? 1 : leafCount(node->first()) + leafCount(node->second());
-}
-
-PaneNode *leafAt(PaneNode *node, int index)
-{
-    if (!node || index < 0) {
-        return nullptr;
-    }
-
-    if (node->session()) {
-        return index == 0 ? node : nullptr;
-    }
-
-    const int firstCount{leafCount(node->first())};
-
-    return index < firstCount ? leafAt(node->first(), index) : leafAt(node->second(), index - firstCount);
-}
-
-bool anySession(const PaneNode *node, bool (TerminalSession::*predicate)() const)
-{
-    if (!node) {
-        return false;
-    }
-
-    return node->session() ? (node->session()->*predicate)() : anySession(node->first(), predicate) || anySession(node->second(), predicate);
-}
-
-TerminalSession *highestPriority(const PaneNode *node, TerminalSession *current)
-{
-    if (auto *session = node->session()) {
-        return session->statusPriority() > current->statusPriority() ? session : current;
-    }
-
-    return highestPriority(node->second(), highestPriority(node->first(), current));
-}
-
 bool validEdge(Qt::Edge edge)
 {
     return edge == Qt::LeftEdge || edge == Qt::RightEdge || edge == Qt::TopEdge || edge == Qt::BottomEdge;
@@ -74,28 +30,6 @@ bool before(Qt::Edge edge)
 Qt::Orientation orientation(Qt::Edge edge)
 {
     return edge == Qt::LeftEdge || edge == Qt::RightEdge ? Qt::Horizontal : Qt::Vertical;
-}
-
-int weight(const PaneNode *node, Qt::Orientation axis)
-{
-    if (node->session() || node->orientation() != axis) {
-        return 1;
-    }
-
-    return weight(node->first(), axis) + weight(node->second(), axis);
-}
-
-void equalizeNode(PaneNode *node)
-{
-    if (!node || node->session()) {
-        return;
-    }
-
-    const int firstWeight{weight(node->first(), node->orientation())};
-    const int secondWeight{weight(node->second(), node->orientation())};
-    node->setRatio(qreal(firstWeight) / (firstWeight + secondWeight));
-    equalizeNode(node->first());
-    equalizeNode(node->second());
 }
 }
 
@@ -124,11 +58,11 @@ int TerminalTab::rowCount(const QModelIndex &parent) const
 
 QVariant TerminalTab::data(const QModelIndex &index, int role) const
 {
-    if (!index.isValid() || index.column() != 0) {
+    if (!m_root || !index.isValid() || index.column() != 0) {
         return {};
     }
 
-    auto *pane = leafAt(m_root, index.row());
+    auto *pane = m_root->leafAt(index.row());
 
     if (!pane) {
         return {};
@@ -174,7 +108,20 @@ void TerminalTab::setCurrentSession(TerminalSession *session)
 
 TerminalSession *TerminalTab::statusSession() const
 {
-    return m_root && m_currentSession ? highestPriority(m_root, m_currentSession) : m_currentSession;
+    if (!m_root || !m_currentSession) {
+        return m_currentSession;
+    }
+
+    auto *best = m_currentSession;
+    m_root->forEachLeaf([&best](const PaneNode *pane) {
+        auto *session = pane->session();
+
+        if (session->statusPriority() > best->statusPriority()) {
+            best = session;
+        }
+    });
+
+    return best;
 }
 
 QString TerminalTab::iconName() const
@@ -215,7 +162,7 @@ QString TerminalTab::statusText(bool detailed) const
 
 int TerminalTab::paneCount() const
 {
-    return leafCount(m_root);
+    return m_root ? m_root->leafCount() : 0;
 }
 
 bool TerminalTab::maximized() const
@@ -262,12 +209,12 @@ void TerminalTab::setCustomTitle(const QString &newTitle)
 
 bool TerminalTab::attention() const
 {
-    return anySession(m_root, &TerminalSession::attention);
+    return m_root && m_root->anySession(&TerminalSession::attention);
 }
 
 bool TerminalTab::hasUnreadOutput() const
 {
-    return anySession(m_root, &TerminalSession::hasUnreadOutput);
+    return m_root && m_root->anySession(&TerminalSession::hasUnreadOutput);
 }
 
 QList<TerminalSession *> TerminalTab::sessions() const
@@ -277,7 +224,7 @@ QList<TerminalSession *> TerminalTab::sessions() const
 
 TerminalSession *TerminalTab::sessionAt(int index) const
 {
-    const auto *pane = leafAt(m_root, index);
+    const auto *pane = m_root ? m_root->leafAt(index) : nullptr;
 
     return pane ? pane->session() : nullptr;
 }
@@ -298,45 +245,7 @@ int TerminalTab::indexOf(TerminalSession *session) const
 {
     const auto *pane = paneForSession(session);
 
-    if (!pane) {
-        return -1;
-    }
-
-    int index{0};
-
-    while (const auto *parent = pane->parentNode()) {
-        if (pane == parent->second()) {
-            index += leafCount(parent->first());
-        }
-
-        pane = parent;
-    }
-
-    return index;
-}
-
-QRectF TerminalTab::normalizedGeometry(const PaneNode *pane) const
-{
-    if (!pane) {
-        return {};
-    }
-
-    QRectF result{0, 0, 1, 1};
-    const auto *node = pane;
-
-    while (const auto *parent = node->parentNode()) {
-        const qreal fraction{node == parent->first() ? parent->ratio() : 1 - parent->ratio()};
-
-        if (parent->orientation() == Qt::Horizontal) {
-            result.setRect(result.x() * fraction + (node == parent->first() ? 0 : parent->ratio()), result.y(), result.width() * fraction, result.height());
-        } else {
-            result.setRect(result.x(), result.y() * fraction + (node == parent->first() ? 0 : parent->ratio()), result.width(), result.height() * fraction);
-        }
-
-        node = parent;
-    }
-
-    return node == m_root ? result : QRectF{};
+    return pane ? pane->leafIndex() : -1;
 }
 
 bool TerminalTab::splitPane(TerminalSession *target, TerminalSession *session, Qt::Edge edge)
@@ -358,13 +267,13 @@ bool TerminalTab::splitPane(TerminalSession *target, TerminalSession *session, Q
 
 PaneNode *TerminalTab::takePane(TerminalSession *session)
 {
-    const int row{indexOf(session)};
-    auto *pane = leafAt(m_root, row);
+    auto *pane = paneForSession(session);
 
     if (!pane) {
         return nullptr;
     }
 
+    const int row{pane->leafIndex()};
     beginRemoveRows({}, row, row);
     detachNode(pane);
     endRemoveRows();
@@ -386,7 +295,7 @@ PaneNode *TerminalTab::takeRoot()
     }
 
     const auto entries = sessions();
-    beginRemoveRows({}, 0, paneCount() - 1);
+    beginRemoveRows({}, 0, entries.size() - 1);
     auto *subtree = std::exchange(m_root, nullptr);
     subtree->setParent(nullptr);
     endRemoveRows();
@@ -417,7 +326,7 @@ bool TerminalTab::insertPane(PaneNode *subtree, TerminalSession *target, Qt::Edg
 void TerminalTab::insertSubtree(PaneNode *subtree, PaneNode *target, Qt::Edge edge)
 {
     const auto entries = subtree->sessions();
-    const int row{target ? indexOf(target->session()) + (before(edge) ? 0 : 1) : 0};
+    const int row{target ? target->leafIndex() + (before(edge) ? 0 : 1) : 0};
     beginInsertRows({}, row, row + entries.size() - 1);
 
     if (target) {
@@ -446,8 +355,8 @@ bool TerminalTab::movePane(TerminalSession *session, TerminalSession *target, Qt
         return false;
     }
 
-    const int sourceRow{indexOf(session)};
-    const int insertionRow{indexOf(target) + (before(edge) ? 0 : 1)};
+    const int sourceRow{sourcePane->leafIndex()};
+    const int insertionRow{targetPane->leafIndex() + (before(edge) ? 0 : 1)};
     const int destinationRow{insertionRow - (sourceRow < insertionRow ? 1 : 0)};
     const bool rowMoved{sourceRow != destinationRow};
 
@@ -471,39 +380,40 @@ bool TerminalTab::movePane(TerminalSession *session, TerminalSession *target, Qt
 
 void TerminalTab::focusPane(Qt::Edge edge)
 {
-    if (!validEdge(edge) || !m_currentSession) {
+    const auto *active = paneForSession(m_currentSession);
+
+    if (!validEdge(edge) || !active) {
         return;
     }
 
-    const QRectF current{normalizedGeometry(paneForSession(m_currentSession))};
+    const QRectF current{active->normalizedGeometry()};
     const bool horizontal{orientation(edge) == Qt::Horizontal};
     const qreal currentCenter{horizontal ? current.center().x() : current.center().y()};
     TerminalSession *nearest{nullptr};
     qreal nearestDistance{std::numeric_limits<qreal>::max()};
-    const auto entries = sessions();
 
-    for (auto *session : entries) {
-        if (session == m_currentSession) {
-            continue;
+    m_root->forEachLeaf([&](const PaneNode *pane) {
+        if (pane == active) {
+            return;
         }
 
-        const QRectF candidate{normalizedGeometry(paneForSession(session))};
+        const QRectF candidate{pane->normalizedGeometry()};
         const qreal candidateCenter{horizontal ? candidate.center().x() : candidate.center().y()};
         const bool overlaps{horizontal ? candidate.bottom() > current.top() && candidate.top() < current.bottom()
                                        : candidate.right() > current.left() && candidate.left() < current.right()};
 
         if (!overlaps || (before(edge) ? candidateCenter >= currentCenter : candidateCenter <= currentCenter)) {
-            continue;
+            return;
         }
 
         const QPointF delta{candidate.center() - current.center()};
         const qreal distance{delta.x() * delta.x() + delta.y() * delta.y()};
 
         if (distance < nearestDistance) {
-            nearest = session;
+            nearest = pane->session();
             nearestDistance = distance;
         }
-    }
+    });
 
     if (nearest) {
         setCurrentSession(nearest);
@@ -543,7 +453,9 @@ void TerminalTab::resizePane(Qt::Edge edge, qreal amount)
 
 void TerminalTab::equalize()
 {
-    equalizeNode(m_root);
+    if (m_root) {
+        m_root->equalize();
+    }
 }
 
 void TerminalTab::connectSession(TerminalSession *session)
