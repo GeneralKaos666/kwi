@@ -117,7 +117,7 @@ WindowManager::WindowManager(TerminalSettings *settings, TerminalPresets *preset
 
 WindowManager::~WindowManager()
 {
-    clearDrag();
+    takeDrag();
 
     // Dispose children while members accessed by destroyed callbacks still exist.
     while (!m_windows.isEmpty()) {
@@ -225,12 +225,12 @@ WindowManager::WindowContext *WindowManager::contextForSessions(const TabModel *
 
 TerminalTab *WindowManager::draggedTab() const
 {
-    return m_draggedTab;
+    return m_drag.tab;
 }
 
 PaneNode *WindowManager::draggedPane() const
 {
-    return m_draggedPane;
+    return m_drag.pane;
 }
 
 QString WindowManager::beginTabDrag(TabModel *source, TerminalTab *tab)
@@ -250,26 +250,30 @@ QString WindowManager::beginDrag(TabModel *source, TerminalTab *tab, PaneNode *p
 {
     auto *context = contextForSessions(source);
 
-    if (!m_dragToken.isEmpty() || !context || !tab || source->indexOfTab(tab) < 0 || !context->window || !context->window->isVisible()) {
+    if (!m_drag.token.isEmpty() || !context || !tab || source->indexOfTab(tab) < 0 || !context->window || !context->window->isVisible()) {
         return {};
     }
 
-    m_dragToken = QUuid::createUuid().toString(QUuid::WithoutBraces);
-    m_dragSource = source;
-    m_draggedTab = tab;
-    m_draggedPane = pane;
-    m_draggingPane = pane != nullptr;
+    m_drag.token = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    m_drag.source = source;
+    m_drag.tab = tab;
+    m_drag.pane = pane;
+    m_drag.draggingPane = pane != nullptr;
 
     Q_EMIT dragChanged();
 
-    return m_dragToken;
+    return m_drag.token;
+}
+
+bool WindowManager::Drag::hasValidSource() const
+{
+    return source && tab && source->indexOfTab(tab) >= 0 && (!draggingPane || (pane && tab->paneForSession(pane->session()) == pane));
 }
 
 bool WindowManager::acceptsDrag(const QString &token) const
 {
-    return !m_dragFinishing && !m_dropRecorded && !token.isEmpty() && token == m_dragToken && m_dragSource && m_draggedTab && contextForSessions(m_dragSource)
-        && m_dragSource->indexOfTab(m_draggedTab) >= 0
-        && (!m_draggingPane || (m_draggedPane && m_draggedTab->paneForSession(m_draggedPane->session()) == m_draggedPane));
+    return !m_drag.finishing && m_drag.drop == Drag::Drop::None && !token.isEmpty() && token == m_drag.token && m_drag.hasValidSource()
+        && contextForSessions(m_drag.source);
 }
 
 bool WindowManager::acceptsPaneDrop(const QString &token, TabModel *destination, TerminalSession *target) const
@@ -278,7 +282,7 @@ bool WindowManager::acceptsPaneDrop(const QString &token, TabModel *destination,
     const auto *targetTab = context ? destination->tabForSession(target) : nullptr;
 
     return acceptsDrag(token) && context && context->window && context->window->isVisible() && targetTab
-        && (m_draggingPane ? m_draggedPane->session() != target : m_draggedTab != targetTab);
+        && (m_drag.draggingPane ? m_drag.pane->session() != target : m_drag.tab != targetTab);
 }
 
 bool WindowManager::dropTab(const QString &token, TabModel *destination, int insertionIndex)
@@ -290,10 +294,9 @@ bool WindowManager::dropTab(const QString &token, TabModel *destination, int ins
         return false;
     }
 
-    m_dropDestination = destination;
-    m_dropAtEnd = insertionIndex == destination->count();
-    m_dropBeforeTab = m_dropAtEnd ? nullptr : destination->tabAt(insertionIndex);
-    m_dropRecorded = true;
+    m_drag.destination = destination;
+    m_drag.drop = insertionIndex == destination->count() ? Drag::Drop::AppendTab : Drag::Drop::BeforeTab;
+    m_drag.targetTab = destination->tabAt(insertionIndex);
 
     return true;
 }
@@ -304,140 +307,123 @@ bool WindowManager::dropPane(const QString &token, TabModel *destination, Termin
         return false;
     }
 
-    m_dropDestination = destination;
-    m_dropTargetTab = destination->tabForSession(target);
-    m_dropTargetPane = m_dropTargetTab->paneForSession(target);
-    m_dropEdge = edge;
-    m_dropRecorded = true;
+    m_drag.destination = destination;
+    m_drag.targetTab = destination->tabForSession(target);
+    m_drag.targetPane = m_drag.targetTab->paneForSession(target);
+    m_drag.edge = edge;
+    m_drag.drop = Drag::Drop::Pane;
 
     return true;
 }
 
 void WindowManager::finishDrag(const QString &token, int action)
 {
-    if (token.isEmpty() || token != m_dragToken || m_dragFinishing) {
+    if (token.isEmpty() || token != m_drag.token || m_drag.finishing) {
         return;
     }
 
-    m_dragFinishing = true;
+    m_drag.finishing = true;
 
     // Defer teardown until Qt Quick finishes handling the drag event.
     QTimer::singleShot(0, this, [this, token, action] {
-        if (token != m_dragToken) {
+        if (token != m_drag.token) {
             return;
         }
 
-        if (action == Qt::MoveAction && m_dropRecorded) {
-            completeDrop(token);
-        } else {
-            clearDrag();
+        const auto drag = takeDrag();
+
+        if (action == Qt::MoveAction && drag.drop != Drag::Drop::None) {
+            completeDrop(drag);
         }
     });
 }
 
-void WindowManager::completeDrop(const QString &token)
+WindowManager::Drag WindowManager::takeDrag()
 {
-    if (token != m_dragToken) {
-        return;
-    }
+    auto drag = std::exchange(m_drag, {});
+    const QPointer<WindowContext> sourceContext{contextForSessions(drag.source)};
 
-    const QPointer<TabModel> source{m_dragSource};
-    const QPointer<TabModel> destination{m_dropDestination};
-    const QPointer<TerminalTab> tab{m_draggedTab};
-    const QPointer<PaneNode> pane{m_draggedPane};
-    const bool draggingPane{m_draggingPane};
-    const QPointer<TerminalTab> before{m_dropBeforeTab};
-    const bool atEnd{m_dropAtEnd};
-    const QPointer<TerminalTab> targetTab{m_dropTargetTab};
-    const QPointer<PaneNode> targetPane{m_dropTargetPane};
-    const Qt::Edge edge{m_dropEdge};
-    clearDrag();
-    auto *destinationContext = contextForSessions(destination);
-
-    if (!source || !destination || !tab || !contextForSessions(source) || !destinationContext || !destinationContext->window
-        || !destinationContext->window->isVisible() || destination->count() == 0 || source->indexOfTab(tab) < 0
-        || (draggingPane && (!pane || tab->paneForSession(pane->session()) != pane))) {
-        return;
-    }
-
-    TerminalTab *destinationTab = nullptr;
-
-    if (edge != Qt::Edge{}) {
-        if (!targetTab || !targetPane || destination->indexOfTab(targetTab) < 0 || targetTab->paneForSession(targetPane->session()) != targetPane
-            || (draggingPane ? pane == targetPane : tab == targetTab)) {
-            return;
-        }
-
-        auto *activeSession = draggingPane ? pane->session() : tab->currentSession();
-
-        if (draggingPane && tab == targetTab) {
-            tab->movePane(activeSession, targetPane->session(), edge);
-        } else if (draggingPane) {
-            destination->adoptPane(source->takePane(activeSession), targetPane->session(), edge);
-        } else {
-            const std::unique_ptr<TerminalTab> removed{source->takeTab(source->indexOfTab(tab))};
-            destination->adoptPane(removed->takeRoot(), targetPane->session(), edge);
-        }
-
-        destinationTab = targetTab;
-        destinationTab->setCurrentSession(activeSession);
-    } else {
-        if (!atEnd && (!before || destination->indexOfTab(before) < 0)) {
-            return;
-        }
-
-        int to{atEnd ? destination->count() : destination->indexOfTab(before)};
-
-        if (draggingPane && tab->paneCount() > 1) {
-            destinationTab = new TerminalTab{nullptr};
-            destinationTab->insertPane(source->takePane(pane->session()), nullptr, Qt::RightEdge);
-            destination->adoptTab(destinationTab, to);
-        } else {
-            const int from{source->indexOfTab(tab)};
-            destinationTab = tab;
-
-            if (source == destination) {
-                if (to > from) {
-                    --to;
-                }
-
-                source->moveTab(from, to);
-            } else {
-                destination->adoptTab(source->takeTab(from), to);
-            }
-        }
-    }
-
-    destination->setCurrentIndex(destination->indexOfTab(destinationTab));
-    activate(destinationContext);
-    QMetaObject::invokeMethod(destinationContext->window, "focusTerminal", Qt::QueuedConnection);
-}
-
-void WindowManager::clearDrag()
-{
-    const bool hadDrag{!m_dragToken.isEmpty()};
-    const QPointer<WindowContext> sourceContext{contextForSessions(m_dragSource)};
-    m_dragSource.clear();
-    m_draggedTab.clear();
-    m_draggedPane.clear();
-    m_draggingPane = false;
-    m_dropDestination.clear();
-    m_dropBeforeTab.clear();
-    m_dropTargetTab.clear();
-    m_dropTargetPane.clear();
-    m_dropEdge = Qt::Edge{};
-    m_dropAtEnd = false;
-    m_dropRecorded = false;
-    m_dragFinishing = false;
-    m_dragToken.clear();
-
-    if (hadDrag) {
+    if (!drag.token.isEmpty()) {
         Q_EMIT dragChanged();
     }
 
     if (sourceContext && sourceContext->disposeAfterDrag) {
         disposeWindow(sourceContext);
     }
+
+    return drag;
+}
+
+void WindowManager::completeDrop(const Drag &drag)
+{
+    auto *context = contextForSessions(drag.destination);
+
+    if (!drag.hasValidSource() || !contextForSessions(drag.source) || !context || !context->window || !context->window->isVisible()
+        || drag.destination->count() == 0) {
+        return;
+    }
+
+    auto *tab = drag.drop == Drag::Drop::Pane ? drag.dropOnPane() : drag.dropOnTabBar();
+
+    if (tab) {
+        drag.destination->setCurrentIndex(drag.destination->indexOfTab(tab));
+        activate(context);
+        QMetaObject::invokeMethod(context->window, "focusTerminal", Qt::QueuedConnection);
+    }
+}
+
+TerminalTab *WindowManager::Drag::dropOnPane() const
+{
+    if (!targetTab || !targetPane || destination->indexOfTab(targetTab) < 0 || targetTab->paneForSession(targetPane->session()) != targetPane
+        || (draggingPane ? pane == targetPane : tab == targetTab)) {
+        return nullptr;
+    }
+
+    auto *activeSession = draggingPane ? pane->session() : tab->currentSession();
+
+    if (draggingPane && tab == targetTab) {
+        tab->movePane(activeSession, targetPane->session(), edge);
+    } else if (draggingPane) {
+        destination->adoptPane(source->takePane(activeSession), targetPane->session(), edge);
+    } else {
+        const std::unique_ptr<TerminalTab> removed{source->takeTab(source->indexOfTab(tab))};
+        destination->adoptPane(removed->takeRoot(), targetPane->session(), edge);
+    }
+
+    targetTab->setCurrentSession(activeSession);
+
+    return targetTab;
+}
+
+TerminalTab *WindowManager::Drag::dropOnTabBar() const
+{
+    int to{drop == Drop::AppendTab ? destination->count() : destination->indexOfTab(targetTab)};
+
+    if (to < 0) {
+        return nullptr;
+    }
+
+    if (draggingPane && tab->paneCount() > 1) {
+        auto *newTab = new TerminalTab{nullptr};
+        newTab->insertPane(source->takePane(pane->session()), nullptr, Qt::RightEdge);
+        destination->adoptTab(newTab, to);
+
+        return newTab;
+    }
+
+    const int from{source->indexOfTab(tab)};
+
+    if (source == destination) {
+        if (to > from) {
+            --to;
+        }
+
+        source->moveTab(from, to);
+    } else {
+        destination->adoptTab(source->takeTab(from), to);
+    }
+
+    return tab;
 }
 
 void WindowManager::disposeWindow(WindowContext *context)
@@ -446,7 +432,7 @@ void WindowManager::disposeWindow(WindowContext *context)
         return;
     }
 
-    if (!m_dragToken.isEmpty() && context->sessions == m_dragSource) {
+    if (!m_drag.token.isEmpty() && context->sessions == m_drag.source) {
         context->disposeAfterDrag = true;
     } else {
         context->deleteLater();

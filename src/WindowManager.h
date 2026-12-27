@@ -81,6 +81,34 @@ Q_SIGNALS:
 
 private:
     class WindowContext;
+
+    struct Drag {
+        enum class Drop {
+            None,
+            BeforeTab,
+            AppendTab,
+            Pane
+        };
+
+        QString token;
+        QPointer<TabModel> source;
+        QPointer<TerminalTab> tab;
+        QPointer<PaneNode> pane;
+        // A destroyed leaf must not turn a pane drag into a whole-tab drag.
+        bool draggingPane{false};
+        bool finishing{false};
+
+        Drop drop{Drop::None};
+        QPointer<TabModel> destination;
+        QPointer<TerminalTab> targetTab;
+        QPointer<PaneNode> targetPane;
+        Qt::Edge edge{};
+
+        [[nodiscard]] bool hasValidSource() const;
+        [[nodiscard]] TerminalTab *dropOnTabBar() const;
+        [[nodiscard]] TerminalTab *dropOnPane() const;
+    };
+
     [[nodiscard]] WindowContext *createWindow();
     void initializeWindow(WindowContext *context);
     [[nodiscard]] WindowContext *contextForSessions(const TabModel *sessionModel) const;
@@ -88,8 +116,8 @@ private:
     void setActiveWindow(QQuickWindow *window);
     void detach(WindowContext *source, TerminalTab *tab);
     [[nodiscard]] QString beginDrag(TabModel *source, TerminalTab *tab, PaneNode *pane);
-    void completeDrop(const QString &token);
-    void clearDrag();
+    Drag takeDrag();
+    void completeDrop(const Drag &drag);
     void disposeWindow(WindowContext *context);
     void updateProgress();
     void updatePresetActions();
@@ -107,20 +135,7 @@ private:
     QPointer<QQuickWindow> m_activeWindow{};
     QVariantMap m_lastProgress{};
 
-    QString m_dragToken{};
-    QPointer<TabModel> m_dragSource{};
-    QPointer<TerminalTab> m_draggedTab{};
-    QPointer<PaneNode> m_draggedPane{};
-    // A destroyed leaf must not turn a pane drag into a whole-tab drag.
-    bool m_draggingPane{false};
-    QPointer<TabModel> m_dropDestination{};
-    QPointer<TerminalTab> m_dropBeforeTab{};
-    QPointer<TerminalTab> m_dropTargetTab{};
-    QPointer<PaneNode> m_dropTargetPane{};
-    Qt::Edge m_dropEdge{};
-    bool m_dropAtEnd{false};
-    bool m_dropRecorded{false};
-    bool m_dragFinishing{false};
+    Drag m_drag{};
 
     quint64 m_quitRequestSerial{0};
     QPointer<TabModel> m_quitRequester{};
