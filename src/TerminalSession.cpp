@@ -197,15 +197,17 @@ QString TerminalSession::iconNameForStatus(const TerminalSession &source) const
         return QStringLiteral("notifications");
     }
 
-    if (source.m_status.state == Report::State::Blocked) {
+    const auto status = source.statusPriority();
+
+    if (status == Priority::Blocked) {
         return QStringLiteral("dialog-question");
     }
 
-    if (state() == State::Failed || source.m_status.state == Report::State::Error || source.progressState() == ProgressState::Error) {
+    if (state() == State::Failed || status == Priority::Error) {
         return QStringLiteral("dialog-error");
     }
 
-    if (source.m_status.state == Report::State::Done) {
+    if (status == Priority::Done) {
         return QStringLiteral("dialog-ok-apply");
     }
 
@@ -262,8 +264,8 @@ int TerminalSession::displayProgressPercent() const
 
 QString TerminalSession::statusSummary() const
 {
-    switch (m_status.state) {
-    case Report::State::Blocked:
+    switch (statusPriority()) {
+    case Priority::Blocked:
         switch (m_status.kind) {
         case Report::Kind::Permission:
             return i18nc("@info:status", "Waiting for approval");
@@ -275,12 +277,18 @@ QString TerminalSession::statusSummary() const
             return i18nc("@info:status", "Waiting for input");
         }
         Q_UNREACHABLE();
-    case Report::State::Done:
+    case Priority::Done:
         return i18nc("@info:status", "Finished");
-    case Report::State::Error:
-        return i18nc("@info:status", "Failed");
-    case Report::State::Working:
-    case Report::State::Idle:
+    case Priority::Error:
+        if (m_status.state == Report::State::Error) {
+            return i18nc("@info:status", "Failed");
+        }
+
+        break;
+    case Priority::Idle:
+        return {};
+    case Priority::Working:
+    case Priority::Progress:
         break;
     }
 
@@ -291,12 +299,11 @@ QString TerminalSession::statusSummary() const
         return percent >= 0 ? i18nc("@info:tooltip", "Progress: %1%", percent) : i18nc("@info:tooltip", "In progress");
     case ProgressState::Error:
         return percent >= 0 ? i18nc("@info:tooltip", "Error: %1%", percent) : i18nc("@info:tooltip", "Error");
+    case ProgressState::None:
     case ProgressState::Indeterminate:
         return i18nc("@info:tooltip", "In progress");
     case ProgressState::Paused:
         return percent >= 0 ? i18nc("@info:tooltip", "Paused: %1%", percent) : i18nc("@info:tooltip", "Paused");
-    case ProgressState::None:
-        return m_status.state == Report::State::Working ? i18nc("@info:tooltip", "In progress") : QString{};
     }
 
     Q_UNREACHABLE();

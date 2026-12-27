@@ -58,6 +58,7 @@ private Q_SLOTS:
     void titlesStatusAndMaximization();
     void programStatusAcrossPanes();
     void progressAcrossPanes();
+    void progressErrorAndCompletion();
 };
 
 void TerminalTabTest::splitDirections_data()
@@ -344,6 +345,23 @@ void TerminalTabTest::progressAcrossPanes()
     QCOMPARE(tab.statusSession(), second);
     second->feed("\033]9;4;0\a");
     QCOMPARE(tab.statusSession(), first);
+}
+
+// Progress errors take precedence over a completion report.
+void TerminalTabTest::progressErrorAndCompletion()
+{
+    Sessions sessions;
+    auto *session = sessions.create();
+    TerminalTab tab{session};
+    session->feed("\033]9;4;2;36\a");
+    const auto error = tab.statusSummary();
+    const auto errorIcon = tab.iconName();
+    QVERIFY(!error.isEmpty());
+    session->feed("\033]7501;state=done\a");
+    QCOMPARE(tab.iconName(), errorIcon);
+    QCOMPARE(tab.statusSummary(), error);
+    session->feed("\033]9;4;0\a");
+    QVERIFY(tab.statusSummary() != error);
 }
 
 int main(int argc, char **argv)
