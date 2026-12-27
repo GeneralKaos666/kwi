@@ -274,7 +274,7 @@ void Part::addSession(const QString &presetName, const QString &directory, bool 
 
     if (start) {
         QTimer::singleShot(0, session, [this, session] {
-            startShell(session);
+            startSession(session);
         });
     }
 }
@@ -525,7 +525,7 @@ void Part::activateSession()
     updateHostFocus();
 }
 
-void Part::startShell(TerminalSession *session, const QString &directory)
+void Part::startSession(TerminalSession *session, const QStringList &command, const QString &directory)
 {
     auto *page = m_pages.value(session);
 
@@ -535,6 +535,10 @@ void Part::startShell(TerminalSession *session, const QString &directory)
     }
 
     auto request = m_launchRequests.value(session);
+
+    if (!command.isEmpty()) {
+        request.command = command;
+    }
 
     if (!directory.isEmpty()) {
         request.directory = directory;
@@ -549,31 +553,19 @@ void Part::startShell(TerminalSession *session, const QString &directory)
 
 void Part::startProgram(const QString &program, const QStringList &arguments)
 {
-    auto *session = activeSession();
+    QStringList command;
 
-    if (!session || !activeWidget() || (session->state() != Session::State::NotStarted && session->state() != Session::State::Failed)) {
-        return;
+    if (!program.isEmpty()) {
+        // Konsole's published callers supply argv[0], unlike QProcess.
+        command = QStringList{program} + arguments.mid(1);
     }
 
-    if (program.isEmpty()) {
-        startShell(session);
-
-        return;
-    }
-
-    // Konsole's published callers supply argv[0], unlike QProcess.
-    auto request = m_launchRequests.value(session);
-    request.command = QStringList{program} + (arguments.isEmpty() ? QStringList{} : arguments.mid(1));
-    auto launch = resolveLaunch(session->launchSettings(), request);
-    launch.environmentChanges.insert(QStringLiteral("KWI_SESSION_ID"), std::nullopt);
-    const auto pty = m_pendingPtys.take(session);
-    activeWidget()->setHostError({});
-    session->start(launch, pty.fileDescriptor());
+    startSession(activeSession(), command);
 }
 
 void Part::showShellInDir(const QString &directory)
 {
-    startShell(activeSession(), directory);
+    startSession(activeSession(), {}, directory);
 }
 
 void Part::sendInput(const QString &text)
@@ -691,7 +683,7 @@ void Part::openTeletype(int fd, bool runShell)
         // Allow startProgram() in the same host call to override the default shell.
         if (m_tabs->isVisible()) {
             QTimer::singleShot(0, session, [this, session] {
-                startShell(session);
+                startSession(session);
             });
         }
     } else {
@@ -1274,7 +1266,7 @@ bool Part::eventFilter(QObject *object, QEvent *event)
             const QPointer<TerminalSession> session{activeSession()};
             QTimer::singleShot(0, this, [this, session] {
                 if (session) {
-                    startShell(session);
+                    startSession(session);
                 }
             });
         }

@@ -107,7 +107,7 @@ private:
     void addSessionWidget(TerminalSession *session);
     void removeSessionWidget(TerminalSession *session);
     void activateSession();
-    void startShell(TerminalSession *session, const QString &directory = {});
+    void startSession(TerminalSession *session, const QStringList &command = {}, const QString &directory = {});
 
     void setupActions();
     void updateActions();
