@@ -27,5 +27,6 @@ struct TitleFormatResult {
     QString error{};
 };
 
+KWI_TERMINAL_EXPORT void sanitizeTitle(QString &title);
 [[nodiscard]] KWI_TERMINAL_EXPORT TitleFormatResult formatTitle(QStringView format, const TitleContext &context = {});
 }

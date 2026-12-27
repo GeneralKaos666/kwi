@@ -9,6 +9,7 @@
 
 #include <KLocalizedString>
 #include <QAbstractItemModelTester>
+#include <QChar>
 #include <QDir>
 #include <QFile>
 #include <QGuiApplication>
@@ -56,6 +57,7 @@ private Q_SLOTS:
     void equalizingRespectsOrientation();
     void navigationAndResizing();
     void titlesStatusAndMaximization();
+    void customTitleLimit();
     void programStatusAcrossPanes();
     void progressAcrossPanes();
     void progressErrorAndCompletion();
@@ -286,6 +288,22 @@ void TerminalTabTest::titlesStatusAndMaximization()
     tab.setCurrentSession(second);
     QVERIFY(!tab.maximized());
     QCOMPARE(tab.root(), root);
+}
+
+// Truncating a tab title preserves complete Unicode characters.
+void TerminalTabTest::customTitleLimit()
+{
+    Sessions sessions;
+    auto *session = sessions.create();
+    TerminalTab tab{session};
+    const QString prefix(127, QLatin1Char('a'));
+    const QString title = prefix + QStringLiteral("\U0001f643");
+    session->setCustomTitle(title);
+    tab.setCustomTitle(title);
+    QCOMPARE(session->customTitle(), prefix);
+    QCOMPARE(tab.customTitle(), prefix);
+    tab.setCustomTitle(title.mid(1));
+    QCOMPARE(tab.title(), title.mid(1));
 }
 
 // Tabs indicate when a background pane needs input.

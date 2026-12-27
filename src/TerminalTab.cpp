@@ -5,6 +5,8 @@
 #include "PaneNode.h"
 #include "TerminalSession.h"
 
+#include "TitleFormat_p.h"
+
 #include <KLocalizedString>
 #include <QPointF>
 
@@ -247,12 +249,7 @@ QString TerminalTab::customTitle() const
 void TerminalTab::setCustomTitle(const QString &newTitle)
 {
     QString cleaned{newTitle.simplified().left(128)};
-
-    for (QChar &character : cleaned) {
-        if (character.category() == QChar::Other_Control || character.isNonCharacter()) {
-            character = QLatin1Char(' ');
-        }
-    }
+    sanitizeTitle(cleaned);
 
     if (m_customTitle == cleaned) {
         return;

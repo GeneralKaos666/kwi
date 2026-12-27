@@ -4,6 +4,8 @@
 #include "TerminalSession.h"
 #include "settings/TerminalSettings.h"
 
+#include "TitleFormat_p.h"
+
 #include <KLocalizedString>
 #include <QChar>
 #include <algorithm>
@@ -349,12 +351,7 @@ QString TerminalSession::customTitle() const
 void TerminalSession::setCustomTitle(const QString &newTitle)
 {
     QString cleaned{newTitle.simplified().left(128)};
-
-    for (QChar &character : cleaned) {
-        if (character.category() == QChar::Other_Control || character.isNonCharacter()) {
-            character = QLatin1Char(' ');
-        }
-    }
+    sanitizeTitle(cleaned);
 
     if (m_customTitle == cleaned) {
         return;

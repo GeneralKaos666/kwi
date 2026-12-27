@@ -3,6 +3,7 @@
 
 #include "Session.h"
 #include "ProcessLaunch.h"
+#include "TitleFormat_p.h"
 #include "process/SshMetadataResolver_p.h"
 #include <KLocalizedString>
 #include <KUser>
@@ -82,16 +83,7 @@ Session::Session(QObject *parent)
         connect(m_terminal.get(), &GhosttyQt::Terminal::writeRequested, &m_process, &PtyProcess::write);
         connect(m_terminal.get(), &GhosttyQt::Terminal::titleChanged, this, [this](const QString &value) {
             QString title{value.left(256)};
-
-            for (QChar &character : title) {
-                if (character.isNonCharacter() || character.category() == QChar::Other_Control) {
-                    character = QLatin1Char(' ');
-                }
-            }
-
-            if (!title.isEmpty() && title.back().isHighSurrogate()) {
-                title.chop(1);
-            }
+            sanitizeTitle(title);
 
             if (!m_hasApplicationTitle || m_applicationTitle != title) {
                 m_hasApplicationTitle = true;
