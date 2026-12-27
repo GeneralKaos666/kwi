@@ -25,6 +25,9 @@ include:
 
 .suse_tumbleweed_qt6next:
   before_script: !reference [.suse_tumbleweed_qt6stable, before_script]
+  # Drop this rule once the openSUSE image includes Qt::ImhTerminal.
+  rules:
+    - when: never
 
 freebsd150_qt611:
   before_script:
