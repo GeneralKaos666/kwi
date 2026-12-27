@@ -32,6 +32,8 @@ private Q_SLOTS:
     void outputHandlerCanCloseSession();
     void sanitizesApplicationTitles();
     void repeatedStartPreservesRunningSession();
+    void programStatus();
+    void programStatusOnExit();
     void processTermination_data();
     void processTermination();
     void restartClearsProcessMetadataAndRetainsHistory_data();
@@ -162,6 +164,60 @@ void SessionTest::repeatedStartPreservesRunningSession()
     QVERIFY(session.sendInput(QStringLiteral("finish\n")));
     QTRY_VERIFY(session.isFinished());
     QCOMPARE(session.exitCode(), 0);
+}
+
+// OSC 7501 status updates don't overwrite OSC 9;4 progress.
+void SessionTest::programStatus()
+{
+    Session session;
+    QSignalSpy changed{&session, &Session::programStatusChanged};
+    QCOMPARE(session.programStatus(), Session::ProgramStatus::NoProgramStatus);
+    session.feed("\033]9;4;1;36\a\033]7501;state=working:progress=13\a");
+    QCOMPARE(session.programStatus(), Session::ProgramStatus::ProgramWorking);
+    QCOMPARE(session.programProgressPercent(), 13);
+    QCOMPARE(session.progressPercent(), 36);
+
+    session.feed("\033]7501;state=blocked:kind=permission:msg=QXBw");
+    QCOMPARE(changed.count(), 1);
+    session.feed("bHk/\a");
+    QCOMPARE(session.programStatus(), Session::ProgramStatus::ProgramBlocked);
+    QCOMPARE(session.programStatusKind(), Session::ProgramStatusKind::Permission);
+    QCOMPARE(session.programStatusMessage(), QStringLiteral("Apply?"));
+    QCOMPARE(session.programProgressPercent(), -1);
+
+    session.feed("\033]7501;state=working:id=child\a\033[?1049h\033[!p\033[?1049l");
+    QCOMPARE(changed.count(), 2);
+    session.feed("\033]133;A\a");
+    QCOMPARE(session.programStatus(), Session::ProgramStatus::NoProgramStatus);
+    QCOMPARE(session.programStatusKind(), Session::ProgramStatusKind::Unspecified);
+    QVERIFY(session.programStatusMessage().isEmpty());
+    QCOMPARE(session.progressPercent(), 36);
+
+    session.feed("\033]7501;state=idle\a\033]7501;state=error\a\033]133;A\a");
+    QCOMPARE(changed.count(), 4);
+    QCOMPARE(session.programStatus(), Session::ProgramStatus::ProgramError);
+    session.feed("\033c");
+    QCOMPARE(session.programStatus(), Session::ProgramStatus::NoProgramStatus);
+}
+
+// The session keeps the result when the process exits.
+void SessionTest::programStatusOnExit()
+{
+    Session session;
+    const auto launch = testLaunch(QStringLiteral("/bin/sh"), {QStringLiteral("-c"), QStringLiteral("printf '\\033]7501;state=done\\007'; read -r ack")});
+    QVERIFY(session.start(launch));
+    QTRY_COMPARE(session.programStatus(), Session::ProgramStatus::ProgramDone);
+    QVERIFY(session.sendInput(QStringLiteral("\n")));
+    QTRY_VERIFY(session.isFinished());
+    QCOMPARE(session.programStatus(), Session::ProgramStatus::ProgramDone);
+
+    QVERIFY(session.start(testLaunch(QStringLiteral("/bin/cat"))));
+    QTRY_COMPARE(session.state(), Session::State::Running);
+    QCOMPARE(session.programStatus(), Session::ProgramStatus::NoProgramStatus);
+    session.feed("\033]7501;state=working\a");
+    session.close();
+    QTRY_VERIFY(session.isFinished());
+    QCOMPARE(session.programStatus(), Session::ProgramStatus::NoProgramStatus);
 }
 
 void SessionTest::processTermination_data()

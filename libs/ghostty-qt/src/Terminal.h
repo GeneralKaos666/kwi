@@ -9,6 +9,7 @@
 #include <QByteArrayView>
 #include <QClipboard>
 #include <QColor>
+#include <QList>
 #include <QObject>
 #include <QPoint>
 #include <QPointF>
@@ -86,6 +87,37 @@ struct Progress {
 
     State state{State::None};
     int percent{-1}; // Unknown, or a value from 0 to 100.
+};
+
+struct ProgramStatus {
+    enum class State {
+        Idle,
+        Working,
+        Done,
+        Blocked,
+        Error,
+    };
+
+    enum class Kind {
+        None,
+        Permission,
+        Question,
+        Auth,
+    };
+
+    QString id;
+    State state{State::Idle};
+    Kind kind{Kind::None};
+    int percent{-1};
+    QString title;
+    QString message;
+
+    [[nodiscard]] bool isResult() const
+    {
+        return state == State::Done || state == State::Error;
+    }
+
+    bool operator==(const ProgramStatus &) const = default;
 };
 
 struct Notification {
@@ -197,6 +229,9 @@ public:
     void reset();
 
     [[nodiscard]] Progress progress() const;
+    [[nodiscard]] const QList<ProgramStatus> &programStatuses() const;
+    void finishProgram();
+    void acknowledgeProgramStatus();
     [[nodiscard]] std::optional<Notification> takeNotification();
 
     [[nodiscard]] QByteArray encodeKey(const QKeyEvent &event, KeyboardLocks locks = {});

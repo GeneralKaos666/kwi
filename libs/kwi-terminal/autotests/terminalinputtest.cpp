@@ -163,6 +163,7 @@ private Q_SLOTS:
     void contextMenuDoesNotSendInput();
     void historyScrollOperations_data();
     void historyScrollOperations();
+    void acknowledgeProgramStatus();
     void scrollKeysReachChild_data();
     void scrollKeysReachChild();
     void modifiedArrowsReachChild();
@@ -319,6 +320,25 @@ void TerminalInputTest::historyScrollOperations()
     QTRY_COMPARE(position(), bottom);
     fixture.session.feed("\x1b[5n");
     QTRY_COMPARE(fixture.captured(), QByteArray("\x1b[0n"));
+}
+
+// Typing or pasting only clears the status of finished tasks.
+void TerminalInputTest::acknowledgeProgramStatus()
+{
+    InputFixture fixture;
+    QVERIFY(fixture.start());
+    fixture.session.feed("\033]7501;state=done\a");
+    fixture.key(QEvent::KeyPress, Qt::Key_A, Qt::NoModifier, QStringLiteral("a"));
+    QCOMPARE(fixture.session.programStatus(), Session::ProgramStatus::NoProgramStatus);
+
+    fixture.session.feed("\033]7501;state=blocked:kind=question\a");
+    fixture.key(QEvent::KeyPress, Qt::Key_B, Qt::NoModifier, QStringLiteral("b"));
+    QCOMPARE(fixture.session.programStatus(), Session::ProgramStatus::ProgramBlocked);
+
+    fixture.session.feed("\033]7501;state=error\a");
+    fixture.view.requestPaste(QStringLiteral("c"));
+    QCOMPARE(fixture.session.programStatus(), Session::ProgramStatus::NoProgramStatus);
+    QTRY_COMPARE(fixture.captured(), QByteArrayLiteral("abc"));
 }
 
 void TerminalInputTest::scrollKeysReachChild_data()

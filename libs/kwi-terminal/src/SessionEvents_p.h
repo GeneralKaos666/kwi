@@ -15,6 +15,7 @@ class KWI_TERMINAL_EXPORT SessionEvents final : public QObject // clazy:exclude=
 Q_SIGNALS:
     void frameChanged();
     void historyChanged();
+    void statusChanged();
     void zoomChanged();
 };
 }

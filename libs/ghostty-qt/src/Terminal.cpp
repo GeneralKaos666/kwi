@@ -72,6 +72,83 @@ QString string(GhosttyString value)
     return QString::fromUtf8(reinterpret_cast<const char *>(value.ptr), qsizetype(value.len));
 }
 
+void dropTransientStatuses(QList<ProgramStatus> &records)
+{
+    records.removeIf([](const ProgramStatus &record) {
+        return !record.isResult();
+    });
+}
+
+void updateProgramStatus(QList<ProgramStatus> &records, const GhosttyTerminalProgramStatus &report)
+{
+    const QString id{string(report.id)};
+
+    if (report.state == GHOSTTY_PROGRAM_STATUS_STATE_CLEAR) {
+        if (id.isEmpty()) {
+            records.clear();
+        } else {
+            const QString prefix{id + QLatin1Char('/')};
+            records.removeIf([&](const ProgramStatus &record) {
+                return record.id == id || record.id.startsWith(prefix);
+            });
+        }
+
+        return;
+    }
+
+    ProgramStatus status;
+    status.id = id;
+    status.percent = std::clamp(int(report.progress), -1, 100);
+    status.title = string(report.title);
+    status.message = string(report.message);
+
+    switch (report.state) {
+    case GHOSTTY_PROGRAM_STATUS_STATE_IDLE:
+        status.state = ProgramStatus::State::Idle;
+        break;
+    case GHOSTTY_PROGRAM_STATUS_STATE_WORKING:
+        status.state = ProgramStatus::State::Working;
+        break;
+    case GHOSTTY_PROGRAM_STATUS_STATE_DONE:
+        status.state = ProgramStatus::State::Done;
+        break;
+    case GHOSTTY_PROGRAM_STATUS_STATE_BLOCKED:
+        status.state = ProgramStatus::State::Blocked;
+        break;
+    case GHOSTTY_PROGRAM_STATUS_STATE_ERROR:
+        status.state = ProgramStatus::State::Error;
+        break;
+    default:
+        return;
+    }
+
+    switch (report.kind) {
+    case GHOSTTY_PROGRAM_STATUS_KIND_PERMISSION:
+        status.kind = ProgramStatus::Kind::Permission;
+        break;
+    case GHOSTTY_PROGRAM_STATUS_KIND_QUESTION:
+        status.kind = ProgramStatus::Kind::Question;
+        break;
+    case GHOSTTY_PROGRAM_STATUS_KIND_AUTH:
+        status.kind = ProgramStatus::Kind::Auth;
+        break;
+    default:
+        break;
+    }
+
+    // OSC 7501 requires room for at least 64 reports. Keep them in order of last update.
+    constexpr qsizetype maxRecords{64};
+    records.removeIf([&id](const ProgramStatus &record) {
+        return record.id == id;
+    });
+
+    if (records.size() == maxRecords) {
+        records.removeFirst();
+    }
+
+    records.append(std::move(status));
+}
+
 QString cellText(GhosttyRenderStateRowCells rowCells, const QVector<Cell> &previousRow, qsizetype column)
 {
     std::array<uint8_t, 64> text{};
@@ -1044,6 +1121,7 @@ public:
     bool compressionEnabled{false};
     std::optional<uint64_t> compressionActivity;
     Progress progress;
+    QList<ProgramStatus> programStatuses;
     std::optional<Notification> notification;
     ClipboardWriteHandler clipboardWriteHandler;
     QTimer holdTimer;
@@ -1146,6 +1224,16 @@ Terminal::Terminal(int columns, int rows, qint64 scrollbackLines, QObject *paren
         // If a pause omits the percentage, keep the previous value.
         if (d->progress.state != Progress::State::Paused || progress->progress >= 0) {
             d->progress.percent = std::clamp(int(progress->progress), -1, 100);
+        }
+    });
+
+    setCallback(GHOSTTY_TERMINAL_OPT_PROGRAM_STATUS, [](GhosttyTerminal, void *data, const GhosttyTerminalProgramStatus *report) {
+        updateProgramStatus(static_cast<Private *>(data)->programStatuses, *report);
+    });
+
+    setCallback(GHOSTTY_TERMINAL_OPT_SEMANTIC_PROMPT, [](GhosttyTerminal, void *data, const GhosttyTerminalSemanticPrompt *prompt) {
+        if (prompt->kind == GHOSTTY_SEMANTIC_PROMPT_PROMPT_START) {
+            dropTransientStatuses(static_cast<Private *>(data)->programStatuses);
         }
     });
 
@@ -1973,6 +2061,7 @@ void Terminal::clearProcessMetadata()
     ghostty_terminal_set(d->terminal, GHOSTTY_TERMINAL_OPT_PWD, nullptr);
     ghostty_terminal_set(d->terminal, GHOSTTY_TERMINAL_OPT_TITLE, nullptr);
     d->progress = {};
+    d->programStatuses.clear();
     d->notification.reset();
 }
 
@@ -1981,6 +2070,7 @@ void Terminal::reset()
     d->assertThread();
     clearSelection();
     ghostty_terminal_reset(d->terminal);
+    d->programStatuses.clear();
     d->progress = {};
     d->notification.reset();
 
@@ -1995,6 +2085,28 @@ Progress Terminal::progress() const
     d->assertThread();
 
     return d->progress;
+}
+
+const QList<ProgramStatus> &Terminal::programStatuses() const
+{
+    d->assertThread();
+
+    return d->programStatuses;
+}
+
+void Terminal::finishProgram()
+{
+    d->assertThread();
+    d->progress = {};
+    dropTransientStatuses(d->programStatuses);
+}
+
+void Terminal::acknowledgeProgramStatus()
+{
+    d->assertThread();
+    d->programStatuses.removeIf([](const ProgramStatus &record) {
+        return record.isResult();
+    });
 }
 
 std::optional<Notification> Terminal::takeNotification()

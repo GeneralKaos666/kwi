@@ -14,6 +14,7 @@
 #include <QMimeData>
 #include <QSysInfo>
 #include <QUrl>
+#include <algorithm>
 #include <cmath>
 #include <utility>
 
@@ -21,6 +22,13 @@ namespace Kwi
 {
 namespace
 {
+const GhosttyQt::ProgramStatus *rootStatus(const QList<GhosttyQt::ProgramStatus> &records)
+{
+    const auto it = std::ranges::find(records, QString{}, &GhosttyQt::ProgramStatus::id);
+
+    return it == records.cend() ? nullptr : &*it;
+}
+
 QString terminalErrorMessage(GhosttyQt::Terminal::Error error)
 {
     switch (error) {
@@ -258,7 +266,6 @@ bool Session::start(const TerminalLaunch &launch, int masterFd)
     m_initialDirectory = launch.directory;
     m_environmentChanges = std::move(changes);
 
-    m_terminal->clearProcessMetadata();
     m_started = false;
     const bool exitCodeChanged{std::exchange(m_exitCode, 0) != 0};
     const QString name{launch.program.isEmpty() ? i18nd("kwi-terminal", "Terminal") : QFileInfo(launch.program).fileName()};
@@ -358,6 +365,11 @@ void Session::setState(State newState)
     const bool wasFinished{isFinished()};
     m_state = newState;
 
+    if (newState == State::Starting) {
+        m_terminal->clearProcessMetadata();
+        updateStatus();
+    }
+
     if (newState != State::Running) {
         m_sshMetadata->setProcess({});
     }
@@ -382,7 +394,11 @@ void Session::finish(int code, QProcess::ExitStatus status)
     const bool crashed{status == QProcess::CrashExit && !m_closeRequested};
     const State result{crashed || (!m_started && !m_error.isEmpty()) ? State::Failed : State::Exited};
     m_exitCode = code;
-    m_progress = {};
+
+    if (m_terminal) {
+        m_terminal->finishProgram();
+        updateStatus();
+    }
 
     if (crashed) {
         reportError(i18nd("kwi-terminal", "Program '%1' crashed.", m_launchedProgramName));
@@ -392,8 +408,6 @@ void Session::finish(int code, QProcess::ExitStatus status)
     setMonitorSilence(false);
 
     refreshSessionMetadata();
-
-    Q_EMIT progressChanged();
 
     setState(result);
 
@@ -613,6 +627,7 @@ bool Session::pasteApprovedText(const QString &text)
     const bool accepted{send(m_terminal->encodePaste(clean.toUtf8()))};
 
     if (accepted) {
+        acknowledgeProgramStatus();
         m_terminal->scrollBottom();
         m_terminal->clearSelection();
     }
@@ -641,6 +656,67 @@ Session::ProgressState Session::progressState() const
 int Session::progressPercent() const
 {
     return m_progress.percent;
+}
+
+Session::ProgramStatus Session::programStatus() const
+{
+    const auto *record = rootStatus(m_programStatuses);
+
+    if (!record) {
+        return ProgramStatus::NoProgramStatus;
+    }
+
+    switch (record->state) {
+    case GhosttyQt::ProgramStatus::State::Idle:
+        return ProgramStatus::ProgramIdle;
+    case GhosttyQt::ProgramStatus::State::Working:
+        return ProgramStatus::ProgramWorking;
+    case GhosttyQt::ProgramStatus::State::Done:
+        return ProgramStatus::ProgramDone;
+    case GhosttyQt::ProgramStatus::State::Blocked:
+        return ProgramStatus::ProgramBlocked;
+    case GhosttyQt::ProgramStatus::State::Error:
+        return ProgramStatus::ProgramError;
+    }
+
+    Q_UNREACHABLE();
+}
+
+Session::ProgramStatusKind Session::programStatusKind() const
+{
+    const auto *record = rootStatus(m_programStatuses);
+
+    switch (record ? record->kind : GhosttyQt::ProgramStatus::Kind::None) {
+    case GhosttyQt::ProgramStatus::Kind::None:
+        return ProgramStatusKind::Unspecified;
+    case GhosttyQt::ProgramStatus::Kind::Permission:
+        return ProgramStatusKind::Permission;
+    case GhosttyQt::ProgramStatus::Kind::Question:
+        return ProgramStatusKind::Question;
+    case GhosttyQt::ProgramStatus::Kind::Auth:
+        return ProgramStatusKind::Authentication;
+    }
+
+    Q_UNREACHABLE();
+}
+
+QString Session::programStatusMessage() const
+{
+    const auto *record = rootStatus(m_programStatuses);
+
+    return record ? record->message : QString{};
+}
+
+int Session::programProgressPercent() const
+{
+    const auto *record = rootStatus(m_programStatuses);
+
+    return record ? record->percent : -1;
+}
+
+const QList<GhosttyQt::ProgramStatus> &Session::programStatuses() const
+{
+    return m_programStatuses;
 }
 
 qint64 Session::processId() const
@@ -694,7 +770,7 @@ void Session::feed(const QByteArray &bytes)
         reportError(i18nd("kwi-terminal", "The terminal could not process output."));
     }
 
-    updateProgress();
+    updateStatus();
 
     if (alternateScreen() != wasAlternateScreen) {
         Q_EMIT alternateScreenChanged();
@@ -839,14 +915,46 @@ QString Session::observedDirectory() const
     return m_process.workingDirectory();
 }
 
-void Session::updateProgress()
+void Session::updateStatus()
 {
-    const auto progress = m_terminal ? m_terminal->progress() : GhosttyQt::Progress{};
+    if (!m_terminal) {
+        return;
+    }
 
-    if (progress.state != m_progress.state || progress.percent != m_progress.percent) {
-        m_progress = progress;
+    const auto progress = m_terminal->progress();
+    const auto &records = m_terminal->programStatuses();
+    const bool progressUpdated{progress.state != m_progress.state || progress.percent != m_progress.percent};
+    const bool recordsUpdated{m_programStatuses != records};
 
+    if (!progressUpdated && !recordsUpdated) {
+        return;
+    }
+
+    m_progress = progress;
+
+    if (recordsUpdated) {
+        const auto *previous = rootStatus(m_programStatuses);
+        const auto *current = rootStatus(records);
+        const bool changed{previous && current ? *previous != *current : previous != current};
+        m_programStatuses = records;
+
+        if (changed) {
+            Q_EMIT programStatusChanged();
+        }
+    }
+
+    if (progressUpdated) {
         Q_EMIT progressChanged();
+    }
+
+    Q_EMIT m_events.statusChanged();
+}
+
+void Session::acknowledgeProgramStatus()
+{
+    if (!m_programStatuses.isEmpty()) {
+        m_terminal->acknowledgeProgramStatus();
+        updateStatus();
     }
 }
 
@@ -887,7 +995,7 @@ void Session::resetTerminal()
 
     const bool wasAlternateScreen{alternateScreen()};
     m_terminal->reset();
-    updateProgress();
+    updateStatus();
 
     if (alternateScreen() != wasAlternateScreen) {
         Q_EMIT alternateScreenChanged();

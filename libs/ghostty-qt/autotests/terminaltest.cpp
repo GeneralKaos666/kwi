@@ -258,6 +258,25 @@ private Q_SLOTS:
         QVERIFY(terminal.historyText().contains(QStringLiteral("A界é")));
     }
 
+    // Clearing a task also clears its subtasks.
+    void programStatusRecords()
+    {
+        Terminal terminal;
+        QSignalSpy replies{&terminal, &Terminal::writeRequested};
+        QVERIFY(terminal.feed("\033]7501;?\033\\"));
+        QCOMPARE(replies.size(), 1);
+        QVERIFY(replies.first().at(0).toByteArray().startsWith("\033]7501;?"));
+
+        QVERIFY(terminal.feed("\033]7501;state=working:id=build\a\033]7501;state=blocked:id=build/test\a"));
+        QVERIFY(terminal.feed("\033]7501;state=done:id=build2\a\033]7501;state=idle\a"));
+        QCOMPARE(terminal.programStatuses().size(), 4);
+        QVERIFY(terminal.feed("\033]7501;state=clear:id=build\a"));
+        QCOMPARE(terminal.programStatuses().size(), 2);
+        QCOMPARE(terminal.programStatuses().first().id, QStringLiteral("build2"));
+        QVERIFY(terminal.feed("\033]7501;state=clear\a"));
+        QVERIFY(terminal.programStatuses().isEmpty());
+    }
+
     // Application color overrides survive palette updates until their reset sequences restore the configured colors.
     void colorsAndDecorations()
     {

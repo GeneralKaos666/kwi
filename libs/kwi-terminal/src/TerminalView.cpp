@@ -1386,9 +1386,13 @@ void TerminalView::encodeKey(QKeyEvent *event)
         {.capsLock = m_modifierKeyInfo->isKeyLocked(Qt::Key_CapsLock), .numLock = m_modifierKeyInfo->isKeyLocked(Qt::Key_NumLock)});
 
     if (!output.isEmpty()) {
-        m_session->send(output);
+        const bool sent{m_session->send(output)};
 
         if (event->type() != QEvent::KeyRelease) {
+            if (sent) {
+                m_session->acknowledgeProgramStatus();
+            }
+
             m_session->terminal()->scrollBottom();
             m_session->terminal()->clearSelection();
             refresh();
@@ -1618,8 +1622,8 @@ void TerminalView::inputMethodEvent(QInputMethodEvent *event)
         return;
     }
 
-    if (!event->commitString().isEmpty()) {
-        m_session->send(event->commitString().toUtf8());
+    if (!event->commitString().isEmpty() && m_session->send(event->commitString().toUtf8())) {
+        m_session->acknowledgeProgramStatus();
     }
 
     if (!event->commitString().isEmpty() || !event->preeditString().isEmpty()) {
@@ -2133,6 +2137,10 @@ void TerminalView::wheelEvent(QWheelEvent *event)
 void TerminalView::focusInEvent(QFocusEvent *event)
 {
     QQuickItem::focusInEvent(event);
+
+    if (m_session) {
+        m_session->acknowledgeProgramStatus();
+    }
 
     if (m_session && m_session->terminal() && m_session->terminal()->isModeEnabled(GhosttyQt::Mode::FocusEvents)) {
         m_session->send(m_session->terminal()->encodeFocus(true));
