@@ -121,6 +121,7 @@
         <p xml:lang="ar">الألواح / العروض المنقسمة:</p>
         <p xml:lang="ca">Subfinestres / Vistes dividides:</p>
         <p xml:lang="cs">Panely / Rozdělený pohled:</p>
+        <p xml:lang="es">Paneles y vistas divididas:</p>
         <p xml:lang="ka">პანელები / გაყოფილი ხედები:</p>
         <p xml:lang="lv">Rūtis / sadalīti skati:</p>
         <p xml:lang="nl">Panelen / Gescheiden weergaven:</p>
@@ -171,6 +172,7 @@
           <li xml:lang="ar">يمكن إعادة ترتيب الألواح بالسحب والإفلات</li>
           <li xml:lang="ca">Les subfinestres es poden reordenar mitjançant arrossegament i deixar anar</li>
           <li xml:lang="cs">Panely lze přeskupovat pomocí přetahování</li>
+          <li xml:lang="es">Los paneles se pueden arrastrar para organizarlos.</li>
           <li xml:lang="ka">ფანჯრების გადალაგება შესაძლებელია Drag-and-Drop მეთოდით</li>
           <li xml:lang="lv">Rūtis var pārkārtot ar vilkšanu un nomešanu</li>
           <li xml:lang="pt-BR">Os painéis podem ser reorganizados por meio de arrastar e soltar</li>
@@ -187,6 +189,7 @@
           <li xml:lang="ar">يمكن فصل الألواح إلى نوافذ منفصلة</li>
           <li xml:lang="ca">Les subfinestres es poden separar en finestres separades</li>
           <li xml:lang="cs">Panely lze oddělit do samostatných oken</li>
+          <li xml:lang="es">Los paneles se pueden desprender a ventanas independientes.</li>
           <li xml:lang="ka">ფანჯრები შეიძლება განცალკევდეს ცალკე ფანჯრებში</li>
           <li xml:lang="lv">Rūtis var atdalīt atsevišķos logos</li>
           <li xml:lang="pt-BR">Os painéis podem ser destacados em janelas separadas</li>
@@ -219,6 +222,7 @@
           <li xml:lang="ar">يمكن تكبير الألواح واستعادتها</li>
           <li xml:lang="ca">Les subfinestres es poden maximitzar i restaurar</li>
           <li xml:lang="cs">Panely lze maximalizovat a vrátit do původního stavu</li>
+          <li xml:lang="es">Los paneles se pueden maximizar y restaurar.</li>
           <li xml:lang="ka">პანელები შეიძლება მაქსიმალურად გაიზარდოს და აღდგეს</li>
           <li xml:lang="lv">Rūtis var maksimizēt un atjaunot</li>
           <li xml:lang="pt-BR">Os painéis podem ser maximizados e restaurados</li>
@@ -586,6 +590,7 @@
         <p xml:lang="ar">اختصارات لوحة المفاتيح:</p>
         <p xml:lang="ca">Dreceres de teclat:</p>
         <p xml:lang="cs">Klávesové zkratky:</p>
+        <p xml:lang="es">Atajos de teclado:</p>
         <p xml:lang="ka">კლავიატურის მალსახმობები:</p>
         <p xml:lang="lv">Tastatūras saīsnes:</p>
         <p xml:lang="nl">Sneltoetsen:</p>
@@ -635,6 +640,7 @@
         <p xml:lang="ar">واجهة المستخدم الأخرى:</p>
         <p xml:lang="ca">Altres IU:</p>
         <p xml:lang="cs">Ostatní UI:</p>
+        <p xml:lang="es">Interfaz de usuario:</p>
         <p xml:lang="ka">სხვა ინტერფეისი:</p>
         <p xml:lang="lv">Pārējā saskarne:</p>
         <p xml:lang="nl">Andere UI:</p>
@@ -729,6 +735,7 @@
         <p xml:lang="ar">الأداء:</p>
         <p xml:lang="ca">Rendiment:</p>
         <p xml:lang="cs">Výkon:</p>
+        <p xml:lang="es">Rendimiento:</p>
         <p xml:lang="ka">წარმადობა:</p>
         <p xml:lang="lv">Veiktspēja:</p>
         <p xml:lang="nl">Prestaties:</p>
@@ -800,6 +807,7 @@
           <li xml:lang="ar">يتطلب Kwi الآن libghostty-vt v1.1.0، وهو مدرج أيضًا في بنى Flatpak</li>
           <li xml:lang="ca">El Kwi ara requereix «libghostty-vt» v1.1.0, inclòs també a les construccions de Flatpak</li>
           <li xml:lang="cs">Kwi nyní vyžaduje knihovnu libghostty-vt v1.1.0, která je rovněž součástí sestavení Flatpak</li>
+          <li xml:lang="es">Kwi requiere ahora libghostty-vt v1.1.0, que también incluye las compilaciones Flatpak</li>
           <li xml:lang="ka">Kwi-ს ახლა სჭირდება libghostty-vt v1.1.0-ზე. Flatpak-ის აგებისას ის უკვე გამოიყენება</li>
           <li xml:lang="lv">Kwi tagad nepieciešama libghostty-vt v1.1.0, kas iekļauta arī Flatpak būvējumos</li>
           <li xml:lang="nl">Kwi vereist nu libghostty-vt v1.1.0, ook meegenomen in de Flatpak-bouwsels</li>
