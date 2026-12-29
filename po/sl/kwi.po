@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-28 01:11+0000\n"
-"PO-Revision-Date: 2026-12-23 14:48+0100\n"
+"PO-Revision-Date: 2026-12-28 07:41+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: \n"
 "Language: sl\n"
@@ -1183,13 +1183,13 @@ msgstr "Za klikanje na povezave je potrebna tipka Ctrl"
 #, kde-format
 msgctxt "@title:group"
 msgid "Bell"
-msgstr ""
+msgstr "Zvonec"
 
 #: src/declarative/settings/BehaviorSettings.qml:183
 #, kde-format
 msgctxt "@option:check"
 msgid "Flash the terminal border when the bell rings"
-msgstr ""
+msgstr "Utripanje roba terminala ob zvonjenju"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:34
 #, kde-format
@@ -1336,12 +1336,10 @@ msgid "Faint White"
 msgstr "Bledo bela"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:47
-#, fuzzy, kde-format
-#| msgctxt "@info:accessibility"
-#| msgid "Uses the normal color, %1. Opens a color chooser."
+#, kde-format
 msgctxt "@info:accessibility"
 msgid "Uses the default color, %1. Opens a color chooser."
-msgstr "Uporabi običajno barvo, %1. Odpre izbirnik barv."
+msgstr "Uporabi privzeto barvo, %1. Odpre izbirnik barv."
 
 #: src/declarative/settings/ColorSchemeEditor.qml:48
 #, kde-format
@@ -1350,20 +1348,16 @@ msgid "Current color: %1. Opens a color chooser."
 msgstr "Trenutna barva: %1. Odpre izbirnik barv."
 
 #: src/declarative/settings/ColorSchemeEditor.qml:96
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Uses the normal color"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Uses the default color"
-msgstr "Uporabi običajno barvo"
+msgstr "Uporabi privzeto barvo"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:105
-#, fuzzy, kde-format
-#| msgctxt "@action:button %1 is a color name"
-#| msgid "Use normal color for %1"
+#, kde-format
 msgctxt "@action:button %1 is a color name"
 msgid "Use default color for %1"
-msgstr "Uporabi običajno barvo za %1"
+msgstr "Uporabi privzeto barvo za %1"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:132
 #, kde-format
@@ -1408,12 +1402,10 @@ msgid "Bold text"
 msgstr "Krepko besedilo"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:314
-#, fuzzy, kde-format
-#| msgctxt "@info color scheme preview"
-#| msgid "Bold text"
+#, kde-format
 msgctxt "@info color scheme preview"
 msgid "Selected text"
-msgstr "Krepko besedilo"
+msgstr "Izbrano besedilo"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:337
 #, kde-format
@@ -1501,35 +1493,28 @@ msgid "Faint Background"
 msgstr "Bledo ozadje"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:419
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Faint text:"
+#, kde-format
 msgctxt "@label:color"
 msgid "Selection text:"
-msgstr "Bledo besedilo:"
+msgstr "Izbira besedila:"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:421
-#, fuzzy, kde-format
-#| msgid "Paste Selection"
+#, kde-format
 msgctxt "@label:color"
 msgid "Selection Text"
-msgstr "Prilepi izbor"
+msgstr "Izbira besedila"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:431
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Faint background:"
+#, kde-format
 msgctxt "@label:color"
 msgid "Selection background:"
-msgstr "Bledo ozadje:"
+msgstr "Izbira ozadja:"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:433
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Faint Background"
+#, kde-format
 msgctxt "@label:color"
 msgid "Selection Background"
-msgstr "Bledo ozadje"
+msgstr "Izbira ozadja"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:441
 #, kde-format
@@ -2718,37 +2703,37 @@ msgstr "Shell"
 #, kde-format
 msgctxt "@info:status"
 msgid "Waiting for approval"
-msgstr ""
+msgstr "Čakanje na odobritev"
 
 #: src/TerminalSession.cpp:275
 #, kde-format
 msgctxt "@info:status"
 msgid "Waiting for an answer"
-msgstr ""
+msgstr "Čakanje na odgovor"
 
 #: src/TerminalSession.cpp:277
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication required"
-msgstr ""
+msgstr "Zahtevana avtentikacija"
 
 #: src/TerminalSession.cpp:279
 #, kde-format
 msgctxt "@info:status"
 msgid "Waiting for input"
-msgstr ""
+msgstr "Čakanje na vhod"
 
 #: src/TerminalSession.cpp:283
 #, kde-format
 msgctxt "@info:status"
 msgid "Finished"
-msgstr ""
+msgstr "Končano"
 
 #: src/TerminalSession.cpp:286
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed"
-msgstr ""
+msgstr "Neuspelo"
 
 #: src/TerminalSession.cpp:301
 #, kde-format
@@ -2790,27 +2775,25 @@ msgstr "Zaustavljeno"
 #, kde-format
 msgctxt "@info:tooltip %1 is the program status and %2 the percentage"
 msgid "%1 (%2%)"
-msgstr ""
+msgstr "%1 (%2%)"
 
 #: src/TerminalSession.cpp:330
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Paused: %1%"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Task: %1"
-msgstr "Zaustavljeno: %1%"
+msgstr "Opravilo: %1"
 
 #: src/TerminalSession.cpp:331
 #, kde-format
 msgctxt "@info:tooltip %1 is the task name and %2 its message"
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: src/TerminalTab.cpp:157
 #, kde-format
 msgctxt "@info:tooltip %1 is the pane number and %2 the program status"
 msgid "Pane %1: %2"
-msgstr ""
+msgstr "Plošča %1: %2"
 
 #: src/ui/LinkActions.cpp:67
 #, kde-format
