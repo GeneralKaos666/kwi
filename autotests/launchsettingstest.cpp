@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Eike Hein <hein@kde.org>
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
 
 #include "settings/LaunchSettings.h"
 #include "ProcessLaunch.h"
@@ -48,18 +48,24 @@ void LaunchSettingsTest::directoryPrecedence()
 {
     LaunchSettings settings;
     LaunchRequest request{.contextDirectory = QStringLiteral("/context")};
-    QCOMPARE(resolveLaunch(settings, request).directory, QStringLiteral("/context"));
+    const auto inherited = resolveLaunch(settings, request);
+    QCOMPARE(inherited.directory, QStringLiteral("/context"));
+    QCOMPARE(inherited.fallbackDirectory, QDir::homePath());
     QCOMPARE(resolveLaunch(settings).directory, QDir::homePath());
     settings.directoryMode = LaunchSettings::DirectoryMode::Home;
     QCOMPARE(resolveLaunch(settings, request).directory, QDir::homePath());
     settings.directoryMode = LaunchSettings::DirectoryMode::Custom;
     settings.directory = QStringLiteral("/project");
-    QCOMPARE(resolveLaunch(settings, request).directory, QStringLiteral("/project"));
+    const auto custom = resolveLaunch(settings, request);
+    QCOMPARE(custom.directory, QStringLiteral("/project"));
+    QVERIFY(custom.fallbackDirectory.isEmpty());
     request.directory = QStringLiteral("/explicit");
 
     for (auto mode : {LaunchSettings::DirectoryMode::Current, LaunchSettings::DirectoryMode::Home, LaunchSettings::DirectoryMode::Custom}) {
         settings.directoryMode = mode;
-        QCOMPARE(resolveLaunch(settings, request).directory, QStringLiteral("/explicit"));
+        const auto launch = resolveLaunch(settings, request);
+        QCOMPARE(launch.directory, QStringLiteral("/explicit"));
+        QVERIFY(launch.fallbackDirectory.isEmpty());
     }
 
     request.directory = QStringLiteral("relative");
@@ -252,6 +258,9 @@ void LaunchSettingsTest::validatesLaunchSnapshots_data()
     invalid = launch;
     invalid.directory = QLatin1Char('/') + withNull;
     QTest::newRow("directory-null") << invalid << false;
+    invalid = launch;
+    invalid.fallbackDirectory = QStringLiteral("relative/path");
+    QTest::newRow("relative-fallback") << invalid << false;
     invalid = launch;
     invalid.program = withNull;
     QTest::newRow("executable-null") << invalid << false;

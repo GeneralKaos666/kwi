@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2026 Eike Hein <sho@eikehein.com>
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Eike Hein <hein@kde.org>
+// SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
 
 #include "process/HostProcessProtocol_p.h"
 #include "process/ProcessQueryLimits_p.h"
@@ -46,28 +46,32 @@ public:
 private Q_SLOTS:
     void resolvedCommandBoundaries();
     void completeObservation();
+    void workingDirectory();
     void incompleteArgumentsPreserveCleanupIdentity();
     void rejectInvalidIdentity_data();
     void rejectInvalidIdentity();
     void sshArgumentsAreBounded();
 };
 
-// Command replies decode executable and shell fields and reject missing fields, invalid flags, truncation and excessive output.
+// Host command lookups reject malformed replies.
 void HostProcessProtocolTest::resolvedCommandBoundaries()
 {
-    const auto resolved = decodeCommand(fields({"./user command", "/tmp/user command", "0"}));
+    const auto resolved = decodeCommand(fields({"./user command", "/tmp/user command", "0", "1"}));
     QVERIFY(resolved);
     QCOMPARE(resolved->program, QStringLiteral("./user command"));
     QCOMPARE(resolved->executable, QStringLiteral("/tmp/user command"));
     QVERIFY(!resolved->shell);
-    const auto shell = decodeCommand(fields({"/bin/sh", "/usr/bin/dash", "1"}));
+    QVERIFY(resolved->usedFallbackDirectory);
+    const auto shell = decodeCommand(fields({"/bin/sh", "/usr/bin/dash", "1", "0"}));
     QVERIFY(shell);
     QVERIFY(shell->shell);
-    QVERIFY(!decodeCommand(fields({"", "/bin/sh", "1"})));
-    QVERIFY(!decodeCommand(fields({"/bin/sh", "", "1"})));
-    QVERIFY(!decodeCommand(fields({"/bin/sh", "/bin/sh", "true"})));
+    QVERIFY(!shell->usedFallbackDirectory);
+    QVERIFY(!decodeCommand(fields({"", "/bin/sh", "1", "0"})));
+    QVERIFY(!decodeCommand(fields({"/bin/sh", "", "1", "0"})));
+    QVERIFY(!decodeCommand(fields({"/bin/sh", "/bin/sh", "true", "0"})));
     QVERIFY(!decodeCommand(fields({"/bin/sh", "/bin/sh", "1", "extra"})));
-    QByteArray missingTerminator = fields({"/bin/sh", "/bin/sh", "1"});
+    QVERIFY(!decodeCommand(fields({"/bin/sh", "/bin/sh", "1"})));
+    QByteArray missingTerminator = fields({"/bin/sh", "/bin/sh", "1", "0"});
     missingTerminator.chop(1);
     QVERIFY(!decodeCommand(missingTerminator));
     QVERIFY(!decodeCommand(QByteArray(Kwi::ProcessQueryLimits::MaximumOutputBytes + 1, 'x')));
@@ -81,11 +85,28 @@ void HostProcessProtocolTest::completeObservation()
     QCOMPARE(observed->leader.pid, uint(23));
     QCOMPARE(observed->leader.startTime, quint64(1234));
     QCOMPARE(observed->foreground, uint(23));
-    QCOMPARE(observed->directory, QStringLiteral("/tmp/work"));
+    QVERIFY(observed->directory);
+    QCOMPARE(*observed->directory, QStringLiteral("/tmp/work"));
     QCOMPARE(observed->foregroundExecutable, QStringLiteral("/bin/sh"));
     QCOMPARE(observed->arguments, QStringList({QStringLiteral("sh"), QStringLiteral("-i"), QString()}));
     QCOMPARE(observed->members, (QList<ProcessIdentity>{{23, 1234}, {24, 1235}}));
     QCOMPARE(encodeMembers(observed->members), QStringLiteral("23:1234 24:1235"));
+}
+
+// Only a deleted directory clears the last known path.
+void HostProcessProtocolTest::workingDirectory()
+{
+    const auto observe = [](const QByteArray &directory) {
+        return decodeObservation(fields({"1234", "23", directory, "/bin/sh", {}, {}, {}}), 23);
+    };
+
+    const auto unavailable = observe({});
+    QVERIFY(unavailable);
+    QVERIFY(!unavailable->directory);
+    const auto deleted = observe("deleted");
+    QVERIFY(deleted && deleted->directory);
+    QVERIFY(deleted->directory->isEmpty());
+    QVERIFY(!observe("relative"));
 }
 
 // Missing or oversized command lines preserve cleanup identities while valid arguments remain readable.

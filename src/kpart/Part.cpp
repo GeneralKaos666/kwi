@@ -6,11 +6,12 @@
 #include "DesktopIntegration.h"
 #include "PresetProperties.h"
 #include "Session.h"
-#include "SessionModel.h"
+#include "TabModel.h"
 #include "TerminalSession.h"
 #include "TerminalView.h"
 #include "settings/TerminalPresets.h"
 #include "settings/TerminalSettings.h"
+#include "ui/LinkActions.h"
 #include "ui/SettingsDialog.h"
 #include "ui/TerminalWidget.h"
 #include "ui/TextFormatting.h"
@@ -51,6 +52,7 @@
 #include <QWidget>
 #include <QtGlobal>
 #include <algorithm>
+#include <optional>
 #include <unistd.h>
 #include <utility>
 
@@ -135,8 +137,8 @@ Part::Part(QWidget *, QObject *parent, const KPluginMetaData &metadata, const QV
     : KParts::ReadOnlyPart{parent, metadata}
     , m_settings{new TerminalSettings(this)}
     , m_presets{new TerminalPresets(m_settings, this)}
-    , m_sessions{new SessionModel(m_settings, m_presets, this)}
-    , m_desktop{new DesktopIntegration(m_sessions, DesktopIntegration::Mode::Embedded, this)}
+    , m_tabModel{new TabModel(m_settings, m_presets, this)}
+    , m_desktop{new DesktopIntegration(m_tabModel, DesktopIntegration::Mode::Embedded, this)}
     , m_tabs{new QTabWidget}
     , m_terminalClient{std::make_unique<TerminalActionsClient>()}
 {
@@ -169,15 +171,15 @@ Part::Part(QWidget *, QObject *parent, const KPluginMetaData &metadata, const QV
 
     connect(m_tabs, &QTabWidget::currentChanged, this, [this](int index) {
         if (!m_syncingTabs) {
-            m_sessions->setCurrentIndex(index);
+            m_tabModel->setCurrentIndex(index);
         }
     });
 
-    connect(m_tabs, &QTabWidget::tabCloseRequested, m_sessions, [this](int index) {
-        m_sessions->closeSession(index);
+    connect(m_tabs, &QTabWidget::tabCloseRequested, m_tabModel, [this](int index) {
+        m_tabModel->closeTab(index);
     });
 
-    connect(m_tabs->tabBar(), &QTabBar::tabMoved, m_sessions, &SessionModel::moveSession);
+    connect(m_tabs->tabBar(), &QTabBar::tabMoved, m_tabModel, &TabModel::moveTab);
     m_tabs->tabBar()->setContextMenuPolicy(Qt::CustomContextMenu);
 
     connect(m_tabs->tabBar(), &QWidget::customContextMenuRequested, this, [this](QPoint position) {
@@ -190,12 +192,12 @@ Part::Part(QWidget *, QObject *parent, const KPluginMetaData &metadata, const QV
         tabContextMenu(m_tabs->tabBar()->mapToGlobal(position), m_pages.key(static_cast<Page *>(m_tabs->widget(index))));
     });
 
-    connect(m_sessions, &SessionModel::sessionAdded, this, &Part::addSessionWidget);
-    connect(m_sessions, &SessionModel::sessionRemoved, this, &Part::removeSessionWidget);
-    connect(m_sessions, &SessionModel::currentIndexChanged, this, &Part::activateSession);
-    connect(m_sessions, &SessionModel::allClosed, this, &QObject::deleteLater);
-    connect(m_sessions, &SessionModel::closeConfirmationRequested, this, [this](quint64 requestId, SessionModel::CloseScope scope, const QString &title) {
-        if (scope == SessionModel::CloseScope::Session) {
+    connect(m_tabModel, &TabModel::sessionAdded, this, &Part::addSessionWidget);
+    connect(m_tabModel, &TabModel::sessionRemoved, this, &Part::removeSessionWidget);
+    connect(m_tabModel, &TabModel::currentIndexChanged, this, &Part::activateSession);
+    connect(m_tabModel, &TabModel::allClosed, this, &QObject::deleteLater);
+    connect(m_tabModel, &TabModel::closeConfirmationRequested, this, [this](quint64 requestId, TabModel::CloseScope scope, const QString &title) {
+        if (scope == TabModel::CloseScope::Tab || scope == TabModel::CloseScope::Session) {
             showCloseConfirmation(requestId, title);
         }
     });
@@ -236,12 +238,12 @@ Part::~Part()
     m_pages.clear();
     removeChildClient(m_terminalClient.get());
     delete m_desktop;
-    delete m_sessions;
+    delete m_tabModel;
 }
 
 TerminalSession *Part::activeSession() const
 {
-    return m_sessions->currentSession();
+    return m_tabModel->currentSession();
 }
 
 TerminalWidget *Part::activeWidget() const
@@ -268,11 +270,11 @@ void Part::addSession(const QString &presetName, const QString &directory, bool 
     request.contextDirectory = currentWorkingDirectory();
     auto *session = ownedSession.release();
     m_launchRequests.insert(session, request);
-    m_sessions->adoptSession(session);
+    m_tabModel->adoptSession(session);
 
     if (start) {
         QTimer::singleShot(0, session, [this, session] {
-            startShell(session);
+            startSession(session);
         });
     }
 }
@@ -291,7 +293,7 @@ void Part::addSessionWidget(TerminalSession *session)
     page->setSession(session);
     m_pages.insert(session, container);
     m_syncingTabs = true;
-    m_tabs->insertTab(m_sessions->indexOf(session), container, session->title());
+    m_tabs->insertTab(m_tabModel->indexOfSession(session), container, session->title());
     m_syncingTabs = false;
 
     connect(
@@ -456,6 +458,17 @@ void Part::updateTabAppearance(TerminalSession *session)
     }
 
     const int index{m_tabs->indexOf(m_pages.value(session))};
+    const auto description = session->statusDescription();
+
+    if (!description.isEmpty()) {
+        if (accessibleName.isEmpty()) {
+            accessibleName = session->title();
+        }
+
+        accessibleName += QLatin1Char('\n') + description;
+    }
+
+    m_tabs->setTabToolTip(index, description.isEmpty() ? QString{} : TextFormatting::sessionToolTip(session->title(), description));
     m_tabs->setTabIcon(index, icon);
     m_tabs->tabBar()->setTabTextColor(index, color);
     m_tabs->tabBar()->setAccessibleTabName(index, accessibleName);
@@ -512,7 +525,7 @@ void Part::activateSession()
     updateHostFocus();
 }
 
-void Part::startShell(TerminalSession *session, const QString &directory)
+void Part::startSession(TerminalSession *session, const QStringList &command, const QString &directory)
 {
     auto *page = m_pages.value(session);
 
@@ -523,11 +536,16 @@ void Part::startShell(TerminalSession *session, const QString &directory)
 
     auto request = m_launchRequests.value(session);
 
+    if (!command.isEmpty()) {
+        request.command = command;
+    }
+
     if (!directory.isEmpty()) {
         request.directory = directory;
     }
 
-    const auto launch = resolveLaunch(session->launchSettings(), request);
+    auto launch = resolveLaunch(session->launchSettings(), request);
+    launch.environmentChanges.insert(QStringLiteral("KWI_SESSION_ID"), std::nullopt);
     const auto pty = m_pendingPtys.take(session);
     page->terminal->setHostError({});
     session->start(launch, pty.fileDescriptor());
@@ -535,30 +553,19 @@ void Part::startShell(TerminalSession *session, const QString &directory)
 
 void Part::startProgram(const QString &program, const QStringList &arguments)
 {
-    auto *session = activeSession();
+    QStringList command;
 
-    if (!session || !activeWidget() || (session->state() != Session::State::NotStarted && session->state() != Session::State::Failed)) {
-        return;
+    if (!program.isEmpty()) {
+        // Konsole's published callers supply argv[0], unlike QProcess.
+        command = QStringList{program} + arguments.mid(1);
     }
 
-    if (program.isEmpty()) {
-        startShell(session);
-
-        return;
-    }
-
-    // Konsole's published callers supply argv[0], unlike QProcess.
-    auto request = m_launchRequests.value(session);
-    request.command = QStringList{program} + (arguments.isEmpty() ? QStringList{} : arguments.mid(1));
-    const auto launch = resolveLaunch(session->launchSettings(), request);
-    const auto pty = m_pendingPtys.take(session);
-    activeWidget()->setHostError({});
-    session->start(launch, pty.fileDescriptor());
+    startSession(activeSession(), command);
 }
 
 void Part::showShellInDir(const QString &directory)
 {
-    startShell(activeSession(), directory);
+    startSession(activeSession(), {}, directory);
 }
 
 void Part::sendInput(const QString &text)
@@ -676,7 +683,7 @@ void Part::openTeletype(int fd, bool runShell)
         // Allow startProgram() in the same host call to override the default shell.
         if (m_tabs->isVisible()) {
             QTimer::singleShot(0, session, [this, session] {
-                startShell(session);
+                startSession(session);
             });
         }
     } else {
@@ -909,7 +916,7 @@ void Part::setupActions()
     KActionCollection::setDefaultShortcuts(previousTab, {QKeySequence(Qt::SHIFT | Qt::Key_Left), QKeySequence(Qt::CTRL | Qt::Key_PageUp)});
 
     add("close-session", i18nd("kwi", "Close Tab"), "tab-close", QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_W), [this] {
-        m_sessions->closeSession(m_sessions->currentIndex());
+        m_tabModel->closeTab(m_tabModel->currentIndex());
     });
 
     add("options_configure", i18nd("kwi", "Configure Kwi…"), "configure", QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_Comma), [this] {
@@ -1017,7 +1024,7 @@ void Part::tabContextMenu(QPoint position, TerminalSession *target)
         renameSession(session);
     });
 
-    const int index{m_sessions->indexOf(session)};
+    const int index{m_tabModel->indexOfSession(session)};
     auto *left = menu->addAction(QIcon::fromTheme(QStringLiteral("go-previous")), i18ndc("kwi", "@action", "Move Tab Left"), this, [this, session] {
         const int current{m_tabs->indexOf(m_pages.value(session))};
         m_tabs->tabBar()->moveTab(current, current - 1);
@@ -1027,11 +1034,11 @@ void Part::tabContextMenu(QPoint position, TerminalSession *target)
         const int current{m_tabs->indexOf(m_pages.value(session))};
         m_tabs->tabBar()->moveTab(current, current + 1);
     });
-    right->setEnabled(index < m_sessions->count() - 1);
+    right->setEnabled(index < m_tabModel->count() - 1);
     menu->addSeparator();
     const auto *close = collection->action(QStringLiteral("close-session"));
     menu->addAction(close->icon(), close->text(), this, [this, session] {
-        m_sessions->closeSession(m_sessions->indexOf(session));
+        m_tabModel->closeTab(m_tabModel->indexOfSession(session));
     });
     menu->popup(position);
 }
@@ -1046,9 +1053,17 @@ void Part::contextMenu(QPoint position, const QUrl &link)
     };
 
     if (!link.isEmpty()) {
-        menu->addAction(QIcon::fromTheme(QStringLiteral("document-open")), i18ndc("kwi", "@action", "Open Link"), m_desktop, [this, link] {
-            m_desktop->openUrl(link);
-        });
+        auto *links = new LinkActions(menu);
+        links->refresh(link, m_desktop);
+
+        menu->addActions(links->actions());
+
+        if (!links->applications().isEmpty()) {
+            auto *openWith = menu->addMenu(QIcon::fromTheme(QStringLiteral("system-run")), links->menuTitle());
+            openWith->addActions(links->applications());
+            openWith->addSeparator();
+            openWith->addAction(links->chooserAction());
+        }
 
         menu->addAction(QIcon::fromTheme(QStringLiteral("edit-copy")), i18ndc("kwi", "@action", "Copy Link"), this, [this, link] {
             if (activeWidget()) {
@@ -1114,8 +1129,11 @@ void Part::saveOutput()
 
 void Part::showCloseConfirmation(quint64 requestId, const QString &title)
 {
-    auto *dialog =
-        new QMessageBox(QMessageBox::Warning, i18nd("kwi", "Close Running Command?"), QString{}, QMessageBox::Yes | QMessageBox::Cancel, widget()->window());
+    auto *dialog = new QMessageBox(QMessageBox::Warning,
+                                   i18ndc("kwi", "@title:window", "Close Tab?"),
+                                   QString{},
+                                   QMessageBox::Yes | QMessageBox::Cancel,
+                                   widget()->window());
     dialog->setAttribute(Qt::WA_DeleteOnClose);
 
     connect(this, &QObject::destroyed, dialog, &QObject::deleteLater);
@@ -1123,12 +1141,12 @@ void Part::showCloseConfirmation(quint64 requestId, const QString &title)
     const QFontMetrics metrics{dialog->fontMetrics()};
     const QString displayTitle{metrics.elidedText(title, Qt::ElideMiddle, metrics.averageCharWidth() * 60)};
     dialog->setText(i18nd("kwi", "Closing “%1” will stop its running command.", displayTitle));
-    dialog->button(QMessageBox::Yes)->setText(i18nd("kwi", "Close Terminal"));
+    dialog->button(QMessageBox::Yes)->setText(i18ndc("kwi", "@action:button", "Close Tab"));
     dialog->setDefaultButton(QMessageBox::Cancel);
     auto *doNotAskAgain = new QCheckBox(i18ndc("kwi", "@option:check", "Do not ask again"), dialog);
     doNotAskAgain->setEnabled(!m_settings->isConfirmCloseRunningImmutable());
     dialog->setCheckBox(doNotAskAgain);
-    const auto cancelled = connect(m_sessions, &SessionModel::closeConfirmationCancelled, dialog, [dialog, requestId](quint64 cancelledId) {
+    const auto cancelled = connect(m_tabModel, &TabModel::closeConfirmationCancelled, dialog, [dialog, requestId](quint64 cancelledId) {
         if (requestId == cancelledId) {
             dialog->reject();
         }
@@ -1138,9 +1156,9 @@ void Part::showCloseConfirmation(quint64 requestId, const QString &title)
         disconnect(cancelled);
 
         if (result == QMessageBox::Yes) {
-            m_sessions->confirmClose(requestId, doNotAskAgain->isChecked());
+            m_tabModel->confirmClose(requestId, doNotAskAgain->isChecked());
         } else {
-            m_sessions->cancelClose(requestId);
+            m_tabModel->cancelClose(requestId);
         }
     });
 
@@ -1248,7 +1266,7 @@ bool Part::eventFilter(QObject *object, QEvent *event)
             const QPointer<TerminalSession> session{activeSession()};
             QTimer::singleShot(0, this, [this, session] {
                 if (session) {
-                    startShell(session);
+                    startSession(session);
                 }
             });
         }

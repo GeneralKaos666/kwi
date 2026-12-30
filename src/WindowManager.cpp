@@ -3,10 +3,12 @@
 
 #include "WindowManager.h"
 #include "DesktopIntegration.h"
+#include "PaneNode.h"
 #include "RunningCommandCheck.h"
 #include "Session.h"
-#include "SessionModel.h"
+#include "TabModel.h"
 #include "TerminalSession.h"
+#include "TerminalTab.h"
 #include "settings/PresetEditor.h"
 #include "settings/TerminalPaletteModel.h"
 #include "settings/TerminalPresets.h"
@@ -29,6 +31,7 @@
 #include <QMetaObject>
 #include <QQmlApplicationEngine>
 #include <QQmlComponent>
+#include <QQuickItem>
 #include <QQuickWindow>
 #include <QScreen>
 #include <QSize>
@@ -36,6 +39,7 @@
 #include <QTimer>
 #include <QUuid>
 #include <QVariant>
+#include <QtAlgorithms>
 #include <QtMath>
 #include <algorithm>
 #include <utility>
@@ -48,8 +52,8 @@ public:
     WindowContext(TerminalSettings *settings, TerminalPresets *presets, QObject *parent)
         : QObject{parent}
         , sharedSettings{settings}
-        , sessions{new SessionModel{settings, presets, this}}
-        , desktop{new DesktopIntegration{sessions, DesktopIntegration::Mode::Standalone, this}}
+        , tabs{new TabModel{settings, presets, this}}
+        , desktop{new DesktopIntegration{tabs, DesktopIntegration::Mode::Standalone, this}}
     {
         connect(settings, &TerminalSettings::backgroundBlurChanged, this, &WindowContext::updateBlur);
         connect(settings, &TerminalSettings::backgroundOpacityChanged, this, &WindowContext::updateBlur);
@@ -72,7 +76,7 @@ public:
     }
 
     TerminalSettings *const sharedSettings;
-    SessionModel *sessions;
+    TabModel *tabs;
     DesktopIntegration *desktop;
     QPointer<QQuickWindow> window{};
     // Keep asynchronous process cleanup alive after the window disappears.
@@ -86,7 +90,7 @@ private:
             && (event->type() == QEvent::WindowDeactivate || event->type() == QEvent::WindowBlocked
                 || (event->type() == QEvent::KeyRelease && !static_cast<QKeyEvent *>(event)->isAutoRepeat()
                     && static_cast<QKeyEvent *>(event)->modifiers() == Qt::NoModifier))) {
-            sessions->finishHistoryTraversal();
+            tabs->finishHistoryTraversal();
         }
 
         return QObject::eventFilter(object, event);
@@ -106,15 +110,62 @@ WindowManager::WindowManager(TerminalSettings *settings, TerminalPresets *preset
     if (m_engine->rootObjects().isEmpty()) {
         qFatal("Could not initialize application actions.");
     }
+
+    connect(presets, &TerminalPresets::changed, this, &WindowManager::updatePresetActions);
+    updatePresetActions();
 }
 
 WindowManager::~WindowManager()
 {
-    clearTabDrag();
+    takeDrag();
 
     // Dispose children while members accessed by destroyed callbacks still exist.
     while (!m_windows.isEmpty()) {
         delete m_windows.takeLast();
+    }
+
+    qDeleteAll(m_paneContents);
+    m_paneContents.clear();
+}
+
+void WindowManager::updatePresetActions()
+{
+    // Use the preset ID in the collection name so saved shortcuts survive a rename.
+    // Reuse the action because Kirigami tracks unsaved edits by ActionData pointer.
+    QQmlComponent component{m_engine.get(), QStringLiteral("org.kde.kwi"), QStringLiteral("ActionDefinitions.PresetAction")};
+    const auto entries = m_presets->entries();
+    QHash<QString, QObject *> actions;
+    bool changed{false};
+
+    for (const auto &entry : entries) {
+        const auto preset = entry.toMap();
+        const auto id = preset.value(QStringLiteral("id")).toString();
+        const auto label = preset.value(QStringLiteral("label")).toString();
+        auto *action = m_presetActions.take(id);
+
+        if (!action) {
+            action = component.createWithInitialProperties({{QStringLiteral("presetId"), id}, {QStringLiteral("label"), label}});
+
+            if (!action) {
+                qFatal("Could not initialize preset action: %s", qPrintable(component.errorString()));
+            }
+
+            action->setParent(m_engine.get());
+            changed = true;
+        } else if (action->property("label").toString() != label) {
+            action->setProperty("label", label);
+            changed = true;
+        }
+
+        actions.insert(id, action);
+    }
+
+    const bool removed{!m_presetActions.isEmpty()};
+    qDeleteAll(m_presetActions);
+    m_presetActions = std::move(actions);
+
+    if (changed || removed) {
+        Q_EMIT presetActionsChanged();
     }
 }
 
@@ -123,145 +174,256 @@ int WindowManager::count() const
     return m_windows.size();
 }
 
-SessionModel *WindowManager::sessions(const QQuickWindow *window) const
+QQuickItem *WindowManager::paneContent(PaneNode *pane)
+{
+    if (!pane || !pane->session()) {
+        return nullptr;
+    }
+
+    if (auto *content = m_paneContents.value(pane)) {
+        return content;
+    }
+
+    QQmlComponent component{m_engine.get()};
+    component.loadFromModule(QStringLiteral("org.kde.kwi"), QStringLiteral("PaneContent"));
+    auto *object = component.createWithInitialProperties({
+        {QStringLiteral("pane"), QVariant::fromValue(pane)},
+        {QStringLiteral("session"), QVariant::fromValue(pane->session())},
+    });
+    auto *content = qobject_cast<QQuickItem *>(object);
+
+    if (!content) {
+        qWarning() << component.errors();
+        delete object;
+
+        return nullptr;
+    }
+
+    content->QObject::setParent(this);
+    m_paneContents.insert(pane, content);
+    connect(pane, &QObject::destroyed, this, [this, pane] {
+        // Remove bindings before the leaf destroys its session.
+        delete m_paneContents.take(pane);
+    });
+
+    return content;
+}
+
+TabModel *WindowManager::tabs(const QQuickWindow *window) const
 {
     const auto found = std::ranges::find(m_windows, window, &WindowContext::window);
 
-    return found == m_windows.cend() ? nullptr : (*found)->sessions;
+    return found == m_windows.cend() ? nullptr : (*found)->tabs;
 }
 
-WindowManager::WindowContext *WindowManager::contextForSessions(const SessionModel *sessionModel) const
+WindowManager::WindowContext *WindowManager::contextForTabs(const TabModel *tabModel) const
 {
-    const auto found = std::ranges::find(m_windows, sessionModel, &WindowContext::sessions);
+    const auto found = std::ranges::find(m_windows, tabModel, &WindowContext::tabs);
 
     return found == m_windows.cend() ? nullptr : *found;
 }
 
-TerminalSession *WindowManager::draggedSession() const
+TerminalTab *WindowManager::draggedTab() const
 {
-    return m_draggedSession;
+    return m_drag.tab;
 }
 
-QString WindowManager::beginTabDrag(SessionModel *source, TerminalSession *session)
+PaneNode *WindowManager::draggedPane() const
 {
-    auto *context = contextForSessions(source);
+    return m_drag.pane;
+}
 
-    if (!m_dragToken.isEmpty() || !context || !session || source->indexOf(session) < 0 || !context->window || !context->window->isVisible()) {
+QString WindowManager::beginTabDrag(TabModel *source, TerminalTab *tab)
+{
+    return beginDrag(source, tab, nullptr);
+}
+
+QString WindowManager::beginPaneDrag(TabModel *source, TerminalSession *session)
+{
+    auto *tab = source ? source->tabForSession(session) : nullptr;
+    auto *pane = tab ? tab->paneForSession(session) : nullptr;
+
+    return pane ? beginDrag(source, tab, pane) : QString{};
+}
+
+QString WindowManager::beginDrag(TabModel *source, TerminalTab *tab, PaneNode *pane)
+{
+    auto *context = contextForTabs(source);
+
+    if (!m_drag.token.isEmpty() || !context || !tab || source->indexOfTab(tab) < 0 || !context->window || !context->window->isVisible()) {
         return {};
     }
 
-    m_dragToken = QUuid::createUuid().toString(QUuid::WithoutBraces);
-    m_dragSource = source;
-    m_draggedSession = session;
+    m_drag.token = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    m_drag.source = source;
+    m_drag.tab = tab;
+    m_drag.pane = pane;
+    m_drag.draggingPane = pane != nullptr;
 
-    Q_EMIT draggedSessionChanged();
+    Q_EMIT dragChanged();
 
-    return m_dragToken;
+    return m_drag.token;
 }
 
-bool WindowManager::acceptsTabDrag(const QString &token) const
+bool WindowManager::Drag::hasValidSource() const
 {
-    return !m_dragFinishing && !m_dropRecorded && !token.isEmpty() && token == m_dragToken && m_dragSource && m_draggedSession
-        && contextForSessions(m_dragSource) && m_dragSource->indexOf(m_draggedSession) >= 0;
+    return source && tab && source->indexOfTab(tab) >= 0 && (!draggingPane || (pane && tab->paneForSession(pane->session()) == pane));
 }
 
-bool WindowManager::dropTab(const QString &token, SessionModel *destination, int insertionIndex)
+bool WindowManager::acceptsDrag(const QString &token) const
 {
-    auto *context = contextForSessions(destination);
+    return !m_drag.finishing && m_drag.drop == Drag::Drop::None && !token.isEmpty() && token == m_drag.token && m_drag.hasValidSource()
+        && contextForTabs(m_drag.source);
+}
 
-    if (!acceptsTabDrag(token) || !context || !context->window || !context->window->isVisible() || destination->count() == 0 || insertionIndex < 0
+bool WindowManager::acceptsPaneDrop(const QString &token, TabModel *destination, TerminalSession *target) const
+{
+    const auto *context = contextForTabs(destination);
+    const auto *targetTab = context ? destination->tabForSession(target) : nullptr;
+
+    return acceptsDrag(token) && context && context->window && context->window->isVisible() && targetTab
+        && (m_drag.draggingPane ? m_drag.pane->session() != target : m_drag.tab != targetTab);
+}
+
+bool WindowManager::dropTab(const QString &token, TabModel *destination, int insertionIndex)
+{
+    auto *context = contextForTabs(destination);
+
+    if (!acceptsDrag(token) || !context || !context->window || !context->window->isVisible() || destination->count() == 0 || insertionIndex < 0
         || insertionIndex > destination->count()) {
         return false;
     }
 
-    m_dropDestination = destination;
-    m_dropAtEnd = insertionIndex == destination->count();
-    m_dropBeforeSession = m_dropAtEnd ? nullptr : destination->data(destination->index(insertionIndex), SessionModel::SessionRole).value<TerminalSession *>();
-    m_dropRecorded = true;
+    m_drag.destination = destination;
+    m_drag.drop = insertionIndex == destination->count() ? Drag::Drop::AppendTab : Drag::Drop::BeforeTab;
+    m_drag.targetTab = destination->tabAt(insertionIndex);
 
     return true;
 }
 
-void WindowManager::finishTabDrag(const QString &token, int action)
+bool WindowManager::dropPane(const QString &token, TabModel *destination, TerminalSession *target, Qt::Edge edge)
 {
-    if (token.isEmpty() || token != m_dragToken || m_dragFinishing) {
+    if (!acceptsPaneDrop(token, destination, target) || (edge != Qt::LeftEdge && edge != Qt::RightEdge && edge != Qt::TopEdge && edge != Qt::BottomEdge)) {
+        return false;
+    }
+
+    m_drag.destination = destination;
+    m_drag.targetTab = destination->tabForSession(target);
+    m_drag.targetPane = m_drag.targetTab->paneForSession(target);
+    m_drag.edge = edge;
+    m_drag.drop = Drag::Drop::Pane;
+
+    return true;
+}
+
+void WindowManager::finishDrag(const QString &token, int action)
+{
+    if (token.isEmpty() || token != m_drag.token || m_drag.finishing) {
         return;
     }
 
-    m_dragFinishing = true;
+    m_drag.finishing = true;
 
     // Defer teardown until Qt Quick finishes handling the drag event.
     QTimer::singleShot(0, this, [this, token, action] {
-        if (token != m_dragToken) {
+        if (token != m_drag.token) {
             return;
         }
 
-        if (action == Qt::MoveAction && m_dropRecorded) {
-            completeTabDrop(token);
-        } else {
-            clearTabDrag();
+        const auto drag = takeDrag();
+
+        if (action == Qt::MoveAction && drag.drop != Drag::Drop::None) {
+            completeDrop(drag);
         }
     });
 }
 
-void WindowManager::completeTabDrop(const QString &token)
+WindowManager::Drag WindowManager::takeDrag()
 {
-    if (token != m_dragToken) {
+    auto drag = std::exchange(m_drag, {});
+    const QPointer<WindowContext> sourceContext{contextForTabs(drag.source)};
+
+    if (!drag.token.isEmpty()) {
+        Q_EMIT dragChanged();
+    }
+
+    if (sourceContext && sourceContext->disposeAfterDrag) {
+        disposeWindow(sourceContext);
+    }
+
+    return drag;
+}
+
+void WindowManager::completeDrop(const Drag &drag)
+{
+    auto *context = contextForTabs(drag.destination);
+
+    if (!drag.hasValidSource() || !contextForTabs(drag.source) || !context || !context->window || !context->window->isVisible()
+        || drag.destination->count() == 0) {
         return;
     }
 
-    const QPointer<SessionModel> source{m_dragSource};
-    const QPointer<SessionModel> destination{m_dropDestination};
-    const QPointer<TerminalSession> session{m_draggedSession};
-    const QPointer<TerminalSession> before{m_dropBeforeSession};
-    const bool atEnd{m_dropAtEnd};
-    clearTabDrag();
-    auto *destinationContext = contextForSessions(destination);
+    auto *tab = drag.drop == Drag::Drop::Pane ? drag.dropOnPane() : drag.dropOnTabBar();
 
-    if (!source || !destination || !session || !contextForSessions(source) || !destinationContext || !destinationContext->window
-        || !destinationContext->window->isVisible() || destination->count() == 0 || source->indexOf(session) < 0
-        || (!atEnd && (!before || destination->indexOf(before) < 0))) {
-        return;
+    if (tab) {
+        drag.destination->setCurrentIndex(drag.destination->indexOfTab(tab));
+        activate(context);
+        QMetaObject::invokeMethod(context->window, "focusTerminal", Qt::QueuedConnection);
+    }
+}
+
+TerminalTab *WindowManager::Drag::dropOnPane() const
+{
+    if (!targetTab || !targetPane || destination->indexOfTab(targetTab) < 0 || targetTab->paneForSession(targetPane->session()) != targetPane
+        || (draggingPane ? pane == targetPane : tab == targetTab)) {
+        return nullptr;
     }
 
-    const int from{source->indexOf(session)};
-    int to{atEnd ? destination->count() : destination->indexOf(before)};
+    auto *activeSession = draggingPane ? pane->session() : tab->currentSession();
+
+    if (draggingPane && tab == targetTab) {
+        tab->movePane(activeSession, targetPane->session(), edge);
+    } else if (draggingPane) {
+        destination->adoptPane(source->takePane(activeSession), targetPane->session(), edge);
+    } else {
+        const std::unique_ptr<TerminalTab> removed{source->takeTab(source->indexOfTab(tab))};
+        destination->adoptPane(removed->takeRoot(), targetPane->session(), edge);
+    }
+
+    targetTab->setCurrentSession(activeSession);
+
+    return targetTab;
+}
+
+TerminalTab *WindowManager::Drag::dropOnTabBar() const
+{
+    int to{drop == Drop::AppendTab ? destination->count() : destination->indexOfTab(targetTab)};
+
+    if (to < 0) {
+        return nullptr;
+    }
+
+    if (draggingPane && tab->paneCount() > 1) {
+        auto *newTab = new TerminalTab{nullptr};
+        newTab->insertPane(source->takePane(pane->session()), nullptr, Qt::RightEdge);
+        destination->adoptTab(newTab, to);
+
+        return newTab;
+    }
+
+    const int from{source->indexOfTab(tab)};
 
     if (source == destination) {
         if (to > from) {
             --to;
         }
 
-        source->moveSession(from, to);
+        source->moveTab(from, to);
     } else {
-        destination->adoptSession(source->takeSession(from), to);
+        destination->adoptTab(source->takeTab(from), to);
     }
 
-    destination->setCurrentIndex(destination->indexOf(session));
-    activate(destinationContext);
-    QMetaObject::invokeMethod(destinationContext->window, "focusTerminal", Qt::QueuedConnection);
-}
-
-void WindowManager::clearTabDrag()
-{
-    const bool hadDrag{!m_dragToken.isEmpty()};
-    const QPointer<WindowContext> sourceContext{contextForSessions(m_dragSource)};
-    m_dragSource.clear();
-    m_draggedSession.clear();
-    m_dropDestination.clear();
-    m_dropBeforeSession.clear();
-    m_dropAtEnd = false;
-    m_dropRecorded = false;
-    m_dragFinishing = false;
-    m_dragToken.clear();
-
-    if (hadDrag) {
-        Q_EMIT draggedSessionChanged();
-    }
-
-    if (sourceContext && sourceContext->disposeAfterDrag) {
-        disposeWindow(sourceContext);
-    }
+    return tab;
 }
 
 void WindowManager::disposeWindow(WindowContext *context)
@@ -270,7 +432,7 @@ void WindowManager::disposeWindow(WindowContext *context)
         return;
     }
 
-    if (!m_dragToken.isEmpty() && context->sessions == m_dragSource) {
+    if (!m_drag.token.isEmpty() && context->tabs == m_drag.source) {
         context->disposeAfterDrag = true;
     } else {
         context->deleteLater();
@@ -287,9 +449,9 @@ WindowManager::WindowContext *WindowManager::createWindow()
         {QStringLiteral("terminalPresets"), QVariant::fromValue(m_presets)},
         {QStringLiteral("presetEditor"), QVariant::fromValue(new PresetEditor{m_presets, context})},
         {QStringLiteral("terminalPalettes"), QVariant::fromValue(m_palettes)},
-        {QStringLiteral("sessionModel"), QVariant::fromValue(context->sessions)},
+        {QStringLiteral("tabModel"), QVariant::fromValue(context->tabs)},
         {QStringLiteral("desktopIntegration"), QVariant::fromValue(context->desktop)},
-        {QStringLiteral("tabDragController"), QVariant::fromValue(this)},
+        {QStringLiteral("windowManager"), QVariant::fromValue(this)},
     });
 
     context->window = qobject_cast<QQuickWindow *>(root);
@@ -340,41 +502,39 @@ WindowManager::WindowContext *WindowManager::createWindow()
         }
     });
 
-    connect(context->sessions, &SessionModel::allClosed, context, [this, context] {
+    connect(context->tabs, &TabModel::allClosed, context, [this, context] {
         disposeWindow(context);
     });
 
-    connect(context->sessions, &SessionModel::currentIndexChanged, this, &WindowManager::updateProgress);
-    connect(context->sessions, &SessionModel::sessionAdded, context, [this, context](TerminalSession *session) {
-        connect(session, &TerminalSession::progressChanged, context, [this] {
-            updateProgress();
-        });
-    });
-    connect(context->sessions, &SessionModel::sessionRemoved, context, [context](TerminalSession *session) {
-        disconnect(session, nullptr, context, nullptr);
-    });
+    connect(context->tabs, &TabModel::currentTabStatusChanged, this, &WindowManager::updateProgress);
 
-    connect(context->sessions, &SessionModel::newWindowRequested, this, [this](const QString &presetName, const QString &contextDirectory) {
+    connect(context->tabs, &TabModel::newWindowRequested, this, [this](const QString &presetName, const QString &contextDirectory) {
         LaunchOptions options{};
         options.presetName = presetName;
         options.launch.contextDirectory = contextDirectory;
         launch(options);
     });
 
-    connect(context->sessions, &SessionModel::detachRequested, this, [this, context](TerminalSession *session) {
-        detach(context, session);
+    connect(context->tabs, &TabModel::detachRequested, this, [this, context](TerminalTab *tab) {
+        detach(context, tab);
     });
 
-    connect(context->sessions, &SessionModel::quitRequested, this, [this, context](bool force) {
+    connect(context->tabs, &TabModel::sessionAdded, this, [this] {
+        if (m_quitRequester) {
+            m_quitRequester->cancelClose();
+        }
+    });
+
+    connect(context->tabs, &TabModel::quitRequested, this, [this, context](bool force) {
         requestQuit(context, force);
     });
 
-    connect(context->sessions, &SessionModel::closeConfirmationRequested, context->window, [this, context] {
+    connect(context->tabs, &TabModel::closeConfirmationRequested, context->window, [this, context] {
         activate(context);
     });
 
-    connect(context->sessions, &SessionModel::closeRequestCancelled, this, [this, context] {
-        cancelQuit(context->sessions);
+    connect(context->tabs, &TabModel::closeRequestCancelled, this, [this, context] {
+        cancelQuit(context->tabs);
     });
 
     connect(context, &QObject::destroyed, this, [this, context] {
@@ -424,7 +584,7 @@ void WindowManager::initializeWindow(WindowContext *context)
 void WindowManager::updateProgress()
 {
     // Report the last active window, falling back to a surviving window after it closes.
-    const auto *model = sessions(m_activeWindow);
+    const auto *model = tabs(m_activeWindow);
 
     if (!model || model->count() == 0) {
         model = nullptr;
@@ -432,16 +592,17 @@ void WindowManager::updateProgress()
         for (auto candidate = m_windows.crbegin(); candidate != m_windows.crend(); ++candidate) {
             // Assign the model directly without find_if's end check and dereference.
             // cppcheck-suppress useStlAlgorithm
-            if ((*candidate)->sessions->count() > 0) {
-                model = (*candidate)->sessions;
+            if ((*candidate)->tabs->count() > 0) {
+                model = (*candidate)->tabs;
                 break;
             }
         }
     }
 
-    const auto *session = model ? model->currentSession() : nullptr;
-    const auto state = session ? session->progressState() : Session::ProgressState::None;
-    const int percent = session ? session->progressPercent() : -1;
+    const auto *tab = model ? model->currentTab() : nullptr;
+    const auto *session = tab ? tab->statusSession() : nullptr;
+    const auto state = session ? session->displayProgressState() : Session::ProgressState::None;
+    const int percent = session ? session->displayProgressPercent() : -1;
     // The Unity launcher protocol cannot display indeterminate progress.
     const bool visible =
         session && !session->isFinished() && state != Session::ProgressState::None && state != Session::ProgressState::Indeterminate && percent >= 0;
@@ -475,7 +636,7 @@ QList<QPointer<TerminalSession>> WindowManager::sessionSnapshot() const
     for (const auto *context : m_windows) {
         // Flatten session lists with Qt's bulk append; transform maps individual entries.
         // cppcheck-suppress useStlAlgorithm
-        snapshot.append(context->sessions->sessionSnapshot());
+        snapshot.append(context->tabs->sessionSnapshot());
     }
 
     return snapshot;
@@ -485,13 +646,12 @@ void WindowManager::requestQuit(WindowContext *context, bool force)
 {
     // Cancellation signals must finish before advancing the quit generation.
     for (auto *candidate : std::as_const(m_windows)) {
-        candidate->sessions->cancelClose();
+        candidate->tabs->cancelClose();
     }
 
     const auto serial = ++m_quitRequestSerial;
 
     if (!force && m_settings->confirmCloseRunning()) {
-        m_quitRequester = context->sessions;
         const auto snapshot = sessionSnapshot();
         const QPointer<WindowContext> requester{context};
         checkRunningCommands(snapshot, this, [this, snapshot, requester, serial](bool running) {
@@ -502,7 +662,8 @@ void WindowManager::requestQuit(WindowContext *context, bool force)
             if (snapshot != sessionSnapshot()) {
                 requestQuit(requester, false);
             } else if (m_settings->confirmCloseRunning() && running) {
-                requester->sessions->requestCloseConfirmation(SessionModel::CloseScope::Application);
+                m_quitRequester = requester->tabs;
+                requester->tabs->requestCloseConfirmation(TabModel::CloseScope::Application);
             } else {
                 requestQuit(requester, true);
             }
@@ -512,11 +673,11 @@ void WindowManager::requestQuit(WindowContext *context, bool force)
     }
 
     for (auto *candidate : std::as_const(m_windows)) {
-        candidate->sessions->closeAll(true);
+        candidate->tabs->closeAll(true);
     }
 }
 
-void WindowManager::cancelQuit(const SessionModel *source)
+void WindowManager::cancelQuit(const TabModel *source)
 {
     ++m_quitRequestSerial;
     const auto requester = std::exchange(m_quitRequester, {});
@@ -557,13 +718,39 @@ QQuickWindow *WindowManager::launch(const LaunchOptions &options)
         return nullptr;
     }
 
+    if (options.splitEdge) {
+        for (auto *candidate : std::as_const(m_windows)) {
+            const auto snapshot = candidate->tabs->sessionSnapshot();
+            const auto target = std::ranges::find_if(snapshot, [&options](const auto &session) {
+                return session && session->id() == options.targetId;
+            });
+
+            if (target == snapshot.cend()) {
+                continue;
+            }
+
+            if (!candidate->tabs->splitPane(*target, *options.splitEdge, options.launch, options.presetName, options.hold)) {
+                return nullptr;
+            }
+
+            activate(candidate);
+            QMetaObject::invokeMethod(candidate->window, "focusTerminal");
+
+            return candidate->window;
+        }
+
+        qWarning().noquote() << i18n("The target terminal pane is no longer available.");
+
+        return nullptr;
+    }
+
     WindowContext *context = nullptr;
 
     if (options.newTab && !m_windows.isEmpty()) {
         for (auto *candidate : std::as_const(m_windows)) {
             // Assign the context directly without find_if's end check and dereference.
             // cppcheck-suppress useStlAlgorithm
-            if (candidate->window == m_activeWindow && candidate->sessions->count() > 0) {
+            if (candidate->window == m_activeWindow && candidate->tabs->count() > 0) {
                 context = candidate;
                 break;
             }
@@ -574,7 +761,7 @@ QQuickWindow *WindowManager::launch(const LaunchOptions &options)
             for (auto candidate = m_windows.crbegin(); candidate != m_windows.crend(); ++candidate) {
                 // Assign the context directly without find_if's end check and dereference.
                 // cppcheck-suppress useStlAlgorithm
-                if ((*candidate)->sessions->count() > 0) {
+                if ((*candidate)->tabs->count() > 0) {
                     context = *candidate;
                     break;
                 }
@@ -595,8 +782,8 @@ QQuickWindow *WindowManager::launch(const LaunchOptions &options)
     LaunchRequest request{options.launch};
     QString presetName{options.presetName};
 
-    if (options.newTab && context->sessions->currentSession()) {
-        const auto *current = context->sessions->currentSession();
+    if (options.newTab && context->tabs->currentSession()) {
+        const auto *current = context->tabs->currentSession();
 
         if (request.contextDirectory.isEmpty()) {
             request.contextDirectory = current->workingDirectory();
@@ -607,7 +794,7 @@ QQuickWindow *WindowManager::launch(const LaunchOptions &options)
         }
     }
 
-    if (!context->sessions->launchSession(request, presetName, options.hold, options.title)) {
+    if (!context->tabs->launchTab(request, presetName, options.hold, options.title)) {
         return nullptr;
     }
 
@@ -620,9 +807,9 @@ QQuickWindow *WindowManager::launch(const LaunchOptions &options)
     return context->window;
 }
 
-void WindowManager::detach(WindowContext *source, TerminalSession *session)
+void WindowManager::detach(WindowContext *source, TerminalTab *tab)
 {
-    const int index{source->sessions->indexOf(session)};
+    const int index{source->tabs->indexOfTab(tab)};
 
     if (index < 0) {
         return;
@@ -634,8 +821,40 @@ void WindowManager::detach(WindowContext *source, TerminalSession *session)
         return;
     }
 
-    destination->sessions->adoptSession(source->sessions->takeSession(index));
+    destination->tabs->adoptTab(source->tabs->takeTab(index));
     initializeWindow(destination);
     activate(destination);
+    QMetaObject::invokeMethod(destination->window, "focusTerminal", Qt::QueuedConnection);
+}
+
+void WindowManager::detachPane(TabModel *source, TerminalSession *session)
+{
+    auto *sourceContext = contextForTabs(source);
+    auto *tab = sourceContext ? source->tabForSession(session) : nullptr;
+
+    if (!tab) {
+        return;
+    }
+
+    if (tab->paneCount() == 1) {
+        if (source->count() > 1) {
+            detach(sourceContext, tab);
+        }
+
+        return;
+    }
+
+    auto *destination = createWindow();
+
+    if (!destination) {
+        return;
+    }
+
+    auto *newTab = new TerminalTab{nullptr};
+    newTab->insertPane(source->takePane(session), nullptr, Qt::RightEdge);
+    destination->tabs->adoptTab(newTab);
+    initializeWindow(destination);
+    activate(destination);
+    QMetaObject::invokeMethod(destination->window, "focusTerminal", Qt::QueuedConnection);
 }
 }

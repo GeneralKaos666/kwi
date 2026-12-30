@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 15:09+0000\n"
-"PO-Revision-Date: 2026-11-15 10:40+0100\n"
+"POT-Creation-Date: 2026-12-27 21:11+0000\n"
+"PO-Revision-Date: 2026-12-11 18:18+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
 "Language: sr\n"
@@ -17,25 +17,25 @@ msgstr ""
 "X-Text-Markup: kde4\n"
 "X-Environment: kde\n"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:88
+#: libs/kwi-terminal/src/declarative/Terminal.qml:96
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal: %1"
 msgstr "Терминал: %1"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:88
+#: libs/kwi-terminal/src/declarative/Terminal.qml:96
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal"
 msgstr "Терминал"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:89
+#: libs/kwi-terminal/src/declarative/Terminal.qml:97
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal output and command input."
 msgstr "Излаз терминала и унос наредби."
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:137
+#: libs/kwi-terminal/src/declarative/Terminal.qml:145
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal bell"
@@ -94,27 +94,27 @@ msgstr "Не могу да нађем системску шкољку на до�
 msgid "Could not find the terminal command on the host: %1"
 msgstr "Не могу да нађем терминалску наредбу на домаћину: %1"
 
-#: libs/kwi-terminal/src/process/HostProcess.cpp:354
+#: libs/kwi-terminal/src/process/HostProcess.cpp:357
 #, kde-format
 msgid "Could not start the host terminal command: %1"
 msgstr "Не могу да покренем терминалску наредбу на домаћину: %1"
 
-#: libs/kwi-terminal/src/process/NativeProcess.cpp:142
+#: libs/kwi-terminal/src/process/NativeProcess.cpp:151
 #, kde-format
 msgid "Could not find executable: %1"
 msgstr "Не могу да нађем извршни фајл: %1"
 
-#: libs/kwi-terminal/src/process/NativeProcess.cpp:183
+#: libs/kwi-terminal/src/process/NativeProcess.cpp:193
 #, kde-format
 msgid "Could not run the terminal command: %1"
 msgstr "Не могу да извршим терминалску наредбу: %1"
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:68
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:90
 #, kde-format
 msgid "A terminal process is already running."
 msgstr "Процес терминала се већ извршава."
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:169
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:191
 #, kde-format
 msgid ""
 "The terminal input queue is full. Wait for the running program before "
@@ -123,60 +123,60 @@ msgstr ""
 "Ред уноса у терминал је пун. Сачекајте програм који се извршава пре него што "
 "налепите још текста."
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:200
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:222
 #, kde-format
 msgid "Could not write to the terminal: %1"
 msgstr "Не могу да пишем у терминал: %1"
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:281
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:303
 #, kde-format
 msgid "Could not resize the terminal: %1"
 msgstr "Не могу да променим величину терминала: %1"
 
-#: libs/kwi-terminal/src/ProcessLaunch.cpp:41
+#: libs/kwi-terminal/src/ProcessLaunch.cpp:45
 #, kde-format
 msgid "A terminal's initial directory must be an absolute path."
 msgstr "Почетна фасцикла терминала мора бити апсолутна путања."
 
-#: libs/kwi-terminal/src/ProcessLaunch.cpp:47
+#: libs/kwi-terminal/src/ProcessLaunch.cpp:51
 #, kde-format
 msgid "The command contains a null character."
 msgstr "Наредба садржи нулти знак."
 
-#: libs/kwi-terminal/src/ProcessLaunch.cpp:59
-#: libs/kwi-terminal/src/ProcessLaunch.cpp:64
-#: libs/kwi-terminal/src/Session.cpp:223
+#: libs/kwi-terminal/src/ProcessLaunch.cpp:63
+#: libs/kwi-terminal/src/ProcessLaunch.cpp:68
+#: libs/kwi-terminal/src/Session.cpp:230
 #, kde-format
 msgid "The terminal environment contains an invalid assignment."
 msgstr "Окружење терминала садржи лошу доделу."
 
-#: libs/kwi-terminal/src/Session.cpp:30
+#: libs/kwi-terminal/src/Session.cpp:39
 #, kde-format
 msgid "Could not allocate terminal state."
 msgstr "Не могу да резервишем стање терминала."
 
-#: libs/kwi-terminal/src/Session.cpp:32
+#: libs/kwi-terminal/src/Session.cpp:41
 #, kde-format
 msgid "Could not capture terminal render state."
 msgstr "Не могу да ухватим стање рендеровања терминала."
 
-#: libs/kwi-terminal/src/Session.cpp:42 libs/kwi-terminal/src/Session.cpp:264
+#: libs/kwi-terminal/src/Session.cpp:51 libs/kwi-terminal/src/Session.cpp:270
 #: libs/kwi-terminal/src/TerminalAccessible.cpp:146
 #, kde-format
 msgid "Terminal"
 msgstr "Терминал"
 
-#: libs/kwi-terminal/src/Session.cpp:388
+#: libs/kwi-terminal/src/Session.cpp:403
 #, kde-format
 msgid "Program '%1' crashed."
-msgstr ""
+msgstr "Програм „%1“ се срушио."
 
-#: libs/kwi-terminal/src/Session.cpp:671
+#: libs/kwi-terminal/src/Session.cpp:746
 #, kde-format
 msgid "Could not resize the terminal."
 msgstr "Не могу да променим величину терминала."
 
-#: libs/kwi-terminal/src/Session.cpp:694
+#: libs/kwi-terminal/src/Session.cpp:769
 #, kde-format
 msgid "The terminal could not process output."
 msgstr "Терминал није успео да обради излаз."
@@ -217,34 +217,34 @@ msgstr[3] "%1 поклапање"
 msgid "Could not search terminal history"
 msgstr "Не могу да претражим историјат терминала"
 
-#: libs/kwi-terminal/src/TitleFormat.cpp:22
+#: libs/kwi-terminal/src/TitleFormat.cpp:36
 #, kde-format
 msgid "Enter a title format."
 msgstr "Унесите формат наслова."
 
-#: libs/kwi-terminal/src/TitleFormat.cpp:28
+#: libs/kwi-terminal/src/TitleFormat.cpp:42
 #, kde-format
 msgid "Title formats can contain at most 256 characters."
 msgstr "Формат наслова може имати највише 256 знакова."
 
-#: libs/kwi-terminal/src/TitleFormat.cpp:41
+#: libs/kwi-terminal/src/TitleFormat.cpp:59
 #, kde-format
 msgid "Title formats cannot contain control characters."
 msgstr "Формат наслова не може садржати контролне знакове."
 
-#: libs/kwi-terminal/src/TitleFormat.cpp:56
+#: libs/kwi-terminal/src/TitleFormat.cpp:74
 #, kde-format
 msgid "Close each placeholder with }. Use {{ and }} for literal braces."
 msgstr ""
 "Затворите сваки местодржач знаком }. За дословне витичасте заграде користите "
 "{{ и }}."
 
-#: libs/kwi-terminal/src/TitleFormat.cpp:93
+#: libs/kwi-terminal/src/TitleFormat.cpp:111
 #, kde-format
 msgid "Unknown title placeholder: {%1}"
 msgstr "Непознат местодржач наслова: {%1}"
 
-#: libs/kwi-terminal/src/TitleFormat.cpp:101
+#: libs/kwi-terminal/src/TitleFormat.cpp:119
 #, kde-format
 msgid "Use }} for a literal closing brace."
 msgstr "За дословну затворену витичасту заграду користите }}."

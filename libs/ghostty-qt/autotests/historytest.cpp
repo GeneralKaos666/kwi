@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Eike Hein <hein@kde.org>
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
 
 #include "HistoryReader.h"
 #include "Terminal.h"
@@ -32,6 +32,9 @@ void HistoryTest::readsRetainedText_data()
     QTest::addColumn<QByteArray>("inputLine");
     QTest::addColumn<QByteArray>("textLine");
     QTest::newRow("plain") << QByteArray("line of text\r\n") << QByteArray("line of text\n");
+    const QByteArray prefix(78, 'x');
+    QTest::newRow("wrapped-spaces") << QByteArray(prefix + "   text  \r\n") << QByteArray(prefix + "   text\n");
+    QTest::newRow("wrapped-wide") << QByteArray(prefix + " 界\r\n") << QByteArray(prefix + " 界\n");
     QTest::newRow("unicode-and-color") << QByteArray("\x1b[31mline 界é\x1b[0m\r\n") << QByteArray("line 界é\n");
 }
 

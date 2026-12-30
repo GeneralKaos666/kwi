@@ -33,7 +33,7 @@ class TerminalPresets : public QObject
     QML_UNCREATABLE("Presets are shared by the application.")
     Q_PROPERTY(QStringList names READ names NOTIFY changed)
     Q_PROPERTY(QVariantList entries READ entries NOTIFY changed)
-    Q_PROPERTY(QString defaultPresetName READ defaultPresetName NOTIFY changed)
+    Q_PROPERTY(QString defaultPresetName READ defaultPresetName NOTIFY defaultPresetNameChanged)
     Q_PROPERTY(QString errorString READ errorString NOTIFY errorChanged)
 
 public:
@@ -57,6 +57,7 @@ public:
 
 Q_SIGNALS:
     void changed();
+    void defaultPresetNameChanged();
     void errorChanged();
 
 private:

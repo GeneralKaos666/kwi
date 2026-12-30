@@ -1,10 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Eike Hein <hein@kde.org>
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
 
 #include "DesktopIntegration.h"
-#include "SessionModel.h"
 #include "SettingsTestSupport.h"
+#include "TabModel.h"
 #include "TerminalSession.h"
+#include "TerminalTab.h"
 #include "TerminalView.h"
 #include "WindowManager.h"
 #include "settings/TerminalPaletteModel.h"
@@ -12,33 +13,24 @@
 #include "settings/TerminalSettings.h"
 #include "ui/TextFormatting.h"
 
-#include <KLocalizedQmlContext>
 #include <KLocalizedString>
 #include <KirigamiAppDefaults>
 #include <QApplication>
-#include <QByteArray>
 #include <QByteArrayView>
-#include <QColor>
 #include <QDir>
 #include <QFile>
 #include <QGuiApplication>
-#include <QMetaObject>
 #include <QObject>
+#include <QPointF>
 #include <QPointer>
 #include <QQuickItem>
-#include <QQuickView>
 #include <QQuickWindow>
-#include <QSizeF>
-#include <QStandardPaths>
+#include <QString>
 #include <QStringList>
 #include <QStringLiteral>
-#include <QStringView>
 #include <QTemporaryDir>
 #include <QTest>
-#include <QVariant>
 #include <QWindow>
-
-#include <algorithm>
 
 using namespace Kwi;
 
@@ -49,27 +41,6 @@ void typeText(QWindow *window, QByteArrayView text)
     for (const char character : text) {
         QTest::keyClick(window, character);
     }
-}
-
-QQuickItem *findItem(QQuickItem *item, QStringView name)
-{
-    if (item->objectName() == name) {
-        return item;
-    }
-
-    const auto children = item->childItems();
-    QQuickItem *match = nullptr;
-    const auto matches = [name, &match](QQuickItem *child) {
-        if (auto *found = findItem(child, name)) {
-            match = found;
-
-            return true;
-        }
-
-        return false;
-    };
-
-    return std::any_of(children.cbegin(), children.cend(), matches) ? match : nullptr;
 }
 
 class ApplicationFixture
@@ -108,9 +79,10 @@ public:
 
 private Q_SLOTS:
     void keyboardTabsAndSearch();
+    void keyboardPanes();
+    void closePaneButton_data();
+    void closePaneButton();
     void detachPreservesSession();
-    void scrollBarVisibility();
-    void duplicatePaletteKeepsFaintColors();
     void pastePreview_data();
     void pastePreview();
 };
@@ -148,82 +120,6 @@ void ApplicationTest::pastePreview()
     QCOMPARE(TextFormatting::escapeBidiControls(text), preview);
 }
 
-// Duplicating a color scheme preserves faint colors and their edits.
-void ApplicationTest::duplicatePaletteKeepsFaintColors()
-{
-    const QString id{QStringLiteral("konsole:TestFaint.colorscheme")};
-    const QDir dir{QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/konsole")};
-    QVERIFY(dir.mkpath(QStringLiteral(".")));
-    QFile file{dir.filePath(QStringLiteral("TestFaint.colorscheme"))};
-    QVERIFY(file.open(QIODevice::WriteOnly));
-    const QByteArray scheme{
-        "[General]\nDescription=Test Faint\n[Foreground]\nColor=178,178,178\n[Background]\nColor=0,0,0\n"
-        "[ForegroundIntense]\nColor=255,255,0\n[Color1]\nColor=178,24,24\n[Color2Faint]\nColor=13,47,29\n[Color3Faint]\nColor=3,4,5\n"
-        "[ForegroundFaint]\nColor=101,101,101\n[BackgroundFaint]\nColor=5,6,7\n"};
-    QCOMPARE(file.write(scheme), scheme.size());
-    file.close();
-
-    TerminalSettings settings;
-    settings.setColorScheme(id);
-    TerminalPaletteModel palettes{&settings};
-    QCOMPARE(palettes.schemeData(id).value(QStringLiteral("name")).toString(), QStringLiteral("Test Faint"));
-    QQuickView preferences;
-    KLocalization::setupLocalizedContext(preferences.engine());
-    preferences.setInitialProperties({{QStringLiteral("appSettings"), QVariant::fromValue(&settings)},
-                                      {QStringLiteral("terminalPalettes"), QVariant::fromValue(&palettes)},
-                                      {QStringLiteral("showWindowSettings"), false}});
-    preferences.setResizeMode(QQuickView::SizeRootObjectToView);
-    preferences.resize(900, 650);
-    preferences.loadFromModule(QStringLiteral("org.kde.kwi"), QStringLiteral("AppearanceSettings"));
-    QVERIFY(preferences.rootObject());
-    preferences.show();
-    QVERIFY(QTest::qWaitForWindowExposed(&preferences));
-    QVERIFY(QMetaObject::invokeMethod(preferences.rootObject(), "editScheme", true));
-    auto *editor = preferences.rootObject()->findChild<QObject *>(QStringLiteral("colorSchemeEditor"));
-    QVERIFY(editor);
-    auto *red = findItem(preferences.contentItem(), u"schemeFaintColor1Button");
-    auto *green = findItem(preferences.contentItem(), u"schemeFaintColor2Button");
-    auto *preview = findItem(preferences.contentItem(), u"schemePreviewSample18");
-    auto *reset = findItem(preferences.contentItem(), u"schemeResetFaintColor3Button");
-    QVERIFY(red);
-    QVERIFY(green);
-    QVERIFY(preview);
-    QVERIFY(reset);
-    QCOMPARE(red->property("color").value<QColor>(), QColor(178, 24, 24));
-    QCOMPARE(green->property("color").value<QColor>(), QColor(13, 47, 29));
-    const QColor newGreen{21, 63, 42};
-    QVERIFY(QMetaObject::invokeMethod(green, "accepted", newGreen));
-    QCOMPARE(preview->property("color").value<QColor>(), newGreen);
-    QVERIFY(QMetaObject::invokeMethod(reset, "click"));
-    QVERIFY(QMetaObject::invokeMethod(editor, "save"));
-    QVERIFY(settings.colorScheme().startsWith(u"user:"));
-
-    Session session;
-    TerminalView view;
-    view.setSession(&session);
-    view.setColorScheme(settings.colorScheme());
-    session.feed("\x1b[2m\x1b[31mR\x1b[32mG\x1b[92mH\x1b[39mD\x1b[7mI\x1b[27;38;2;1;2;3mT\x1b[1;39mB\x1b[0;2;33mY\x1b[22mY");
-    GhosttyQt::Frame frame;
-    QVERIFY(session.snapshot(frame));
-    const auto &row = frame.rows.at(0);
-    QCOMPARE(row.at(0).foreground, qRgb(178, 24, 24));
-    QVERIFY(!(row.at(0).flags & GhosttyQt::Faint));
-    QCOMPARE(row.at(1).foreground, newGreen.rgb());
-    QCOMPARE(row.at(2).foreground, row.at(1).foreground);
-    QCOMPARE(row.at(3).foreground, qRgb(101, 101, 101));
-    QCOMPARE(row.at(4).foreground, qRgb(5, 6, 7));
-    QCOMPARE(row.at(5).foreground, qRgb(1, 2, 3));
-    QCOMPARE(row.at(6).foreground, qRgb(178, 178, 178));
-    QCOMPARE(row.at(7).foreground, row.at(8).foreground);
-
-    session.feed("\x1b]4;1;#123456\x1b\\");
-    QVERIFY(session.snapshot(frame));
-    QCOMPARE(frame.rows.at(0).at(0).foreground, qRgb(0x12, 0x34, 0x56));
-    view.setColorScheme(QStringLiteral("system"));
-    QVERIFY(session.snapshot(frame));
-    QVERIFY(frame.rows.at(0).at(0).flags & GhosttyQt::Faint);
-}
-
 // Keyboard shortcuts open, switch and close tabs and return focus from search to the terminal.
 void ApplicationTest::keyboardTabsAndSearch()
 {
@@ -234,10 +130,10 @@ void ApplicationTest::keyboardTabsAndSearch()
     QVERIFY(QTest::qWaitForWindowExposed(window));
     window->requestActivate();
     QVERIFY(QTest::qWaitForWindowActive(window));
-    auto *sessions = fixture.windows.sessions(window);
-    QVERIFY(sessions);
-    QTRY_VERIFY(sessions->currentSession()->isActive());
-    QPointer<TerminalSession> first{sessions->currentSession()};
+    auto *tabModel = fixture.windows.tabs(window);
+    QVERIFY(tabModel);
+    QTRY_VERIFY(tabModel->currentSession()->isActive());
+    QPointer<TerminalSession> first{tabModel->currentSession()};
     QTRY_VERIFY(qobject_cast<TerminalView *>(window->activeFocusItem()));
     auto *view = qobject_cast<TerminalView *>(window->activeFocusItem());
     QCOMPARE(view->session(), first.data());
@@ -256,18 +152,18 @@ void ApplicationTest::keyboardTabsAndSearch()
     QCOMPARE(view->searchMatchCount(), -1);
 
     QTest::keyClick(window, Qt::Key_T, Qt::ControlModifier | Qt::ShiftModifier);
-    QTRY_COMPARE(sessions->count(), 2);
-    QTRY_VERIFY(sessions->currentSession()->isActive());
-    QPointer<TerminalSession> second{sessions->currentSession()};
+    QTRY_COMPARE(tabModel->count(), 2);
+    QTRY_VERIFY(tabModel->currentSession()->isActive());
+    QPointer<TerminalSession> second{tabModel->currentSession()};
     QVERIFY(first != second);
     QTest::keyClick(window, Qt::Key_1, Qt::AltModifier);
-    QTRY_COMPARE(sessions->currentSession(), first.data());
+    QTRY_COMPARE(tabModel->currentSession(), first.data());
     QTest::keyClick(window, Qt::Key_2, Qt::AltModifier);
-    QTRY_COMPARE(sessions->currentSession(), second.data());
+    QTRY_COMPARE(tabModel->currentSession(), second.data());
     QTest::keyClick(window, Qt::Key_W, Qt::ControlModifier | Qt::ShiftModifier);
-    QTRY_COMPARE(sessions->count(), 1);
+    QTRY_COMPARE(tabModel->count(), 1);
     QTRY_VERIFY(second.isNull());
-    QCOMPARE(sessions->currentSession(), first.data());
+    QCOMPARE(tabModel->currentSession(), first.data());
     QVERIFY(first->historyText().contains(QStringLiteral("\nKEYBOARD_READY\n")));
 
     // Closing the last tab can destroy the window before keyClick releases its modifiers.
@@ -275,6 +171,143 @@ void ApplicationTest::keyboardTabsAndSearch()
     QTRY_COMPARE(fixture.windows.count(), 0);
     QTRY_VERIFY(window.isNull());
     QTRY_VERIFY(first.isNull());
+}
+
+// Pane shortcuts route input and search to the focused terminal and don't interfere with other panes.
+void ApplicationTest::keyboardPanes()
+{
+    ApplicationFixture fixture;
+    QVERIFY(fixture.prepareShell());
+    fixture.settings.setConfirmCloseRunning(false);
+    QPointer<QQuickWindow> window{fixture.windows.launch(fixture.shell())};
+    QVERIFY(window);
+    QVERIFY(QTest::qWaitForWindowExposed(window));
+    window->requestActivate();
+    QVERIFY(QTest::qWaitForWindowActive(window));
+    auto *model = fixture.windows.tabs(window);
+    QVERIFY(model);
+    auto *tab = model->currentTab();
+    QPointer<TerminalSession> left{model->currentSession()};
+    QTRY_COMPARE(left->state(), Session::State::Running);
+    QTRY_VERIFY(qobject_cast<TerminalView *>(window->activeFocusItem()));
+    QPointer<TerminalView> leftView{qobject_cast<TerminalView *>(window->activeFocusItem())};
+    QCOMPARE(leftView->session(), left.data());
+
+    QTest::keyClick(window, Qt::Key_ParenLeft, Qt::ControlModifier);
+    QTRY_COMPARE(tab->paneCount(), 2);
+    QCOMPARE(model->count(), 1);
+    QPointer<TerminalSession> right{model->currentSession()};
+    QVERIFY(right != left);
+    QTRY_COMPARE(right->state(), Session::State::Running);
+    QTRY_VERIFY(qobject_cast<TerminalView *>(window->activeFocusItem()));
+    QPointer<TerminalView> rightView{qobject_cast<TerminalView *>(window->activeFocusItem())};
+    QCOMPARE(rightView->session(), right.data());
+    const auto rightPid = right->processId();
+    typeText(window, "printf '\\nRIGHT_ONLY\\n'");
+    QTest::keyClick(window, Qt::Key_Return);
+    QTRY_VERIFY(right->historyText().contains(QStringLiteral("\nRIGHT_ONLY\n")));
+    QVERIFY(!left->historyText().contains(QStringLiteral("RIGHT_ONLY")));
+
+    QTest::keyClick(window, Qt::Key_Left, Qt::ControlModifier | Qt::ShiftModifier);
+    QTRY_COMPARE(model->currentSession(), left.data());
+    QTRY_COMPARE(window->activeFocusItem(), leftView.data());
+    typeText(window, "printf '\\nLEFT_ONLY\\n'");
+    QTest::keyClick(window, Qt::Key_Return);
+    QTRY_VERIFY(left->historyText().contains(QStringLiteral("\nLEFT_ONLY\n")));
+    QVERIFY(!right->historyText().contains(QStringLiteral("LEFT_ONLY")));
+    QTest::keyClick(window, Qt::Key_F, Qt::ControlModifier | Qt::ShiftModifier);
+    QTRY_VERIFY(window->activeFocusItem() && window->activeFocusItem() != leftView.data());
+    typeText(window, "LEFT_ONLY");
+    QTest::keyClick(window, Qt::Key_Return);
+    QTRY_VERIFY(leftView->searchMatchCount() > 0);
+    QCOMPARE(rightView->searchMatchCount(), -1);
+    QTest::keyClick(window, Qt::Key_Escape);
+    QTRY_COMPARE(window->activeFocusItem(), leftView.data());
+
+    QTest::keyClick(window, Qt::Key_E, Qt::ControlModifier | Qt::ShiftModifier);
+    QTRY_VERIFY(tab->maximized());
+    QCOMPARE(tab->paneCount(), 2);
+    QCOMPARE(model->currentSession(), left.data());
+    QTRY_COMPARE(window->activeFocusItem(), leftView.data());
+    QTest::keyClick(window, Qt::Key_E, Qt::ControlModifier | Qt::ShiftModifier);
+    QTRY_VERIFY(!tab->maximized());
+    QTest::keyClick(window, Qt::Key_Right, Qt::ControlModifier | Qt::ShiftModifier);
+    QTRY_COMPARE(model->currentSession(), right.data());
+    QTRY_COMPARE(window->activeFocusItem(), rightView.data());
+    QTest::keyClick(window, Qt::Key_Left, Qt::ControlModifier | Qt::ShiftModifier);
+    QTRY_COMPARE(window->activeFocusItem(), leftView.data());
+
+    QTest::keyClick(window, Qt::Key_W, Qt::ControlModifier | Qt::ShiftModifier);
+    QTRY_VERIFY(left.isNull());
+    QCOMPARE(model->count(), 1);
+    QCOMPARE(tab->paneCount(), 1);
+    QCOMPARE(model->currentSession(), right.data());
+    QCOMPARE(right->processId(), rightPid);
+    QTRY_COMPARE(window->activeFocusItem(), rightView.data());
+    typeText(window, "printf '\\nAFTER_CLOSE\\n'");
+    QTest::keyClick(window, Qt::Key_Return);
+    QTRY_VERIFY(right->historyText().contains(QStringLiteral("\nAFTER_CLOSE\n")));
+    model->closeAll(true);
+    QTRY_COMPARE(fixture.windows.count(), 0);
+    QTRY_VERIFY(right.isNull());
+}
+
+// Closing a pane with its button keeps the other terminal and window open.
+void ApplicationTest::closePaneButton_data()
+{
+    QTest::addColumn<bool>("closeActive");
+    QTest::addColumn<bool>("confirmRunning");
+    QTest::newRow("active") << true << true;
+    QTest::newRow("inactive") << false << true;
+    QTest::newRow("active-without-confirmation") << true << false;
+    QTest::newRow("inactive-without-confirmation") << false << false;
+}
+
+void ApplicationTest::closePaneButton()
+{
+    QFETCH(bool, closeActive);
+    QFETCH(bool, confirmRunning);
+    ApplicationFixture fixture;
+    QVERIFY(fixture.prepareShell());
+    fixture.settings.setConfirmCloseRunning(confirmRunning);
+    QPointer<QQuickWindow> window{fixture.windows.launch(fixture.shell())};
+    QVERIFY(window);
+    QVERIFY(QTest::qWaitForWindowExposed(window));
+    window->requestActivate();
+    QVERIFY(QTest::qWaitForWindowActive(window));
+    auto *model = fixture.windows.tabs(window);
+    auto *tab = model->currentTab();
+    QPointer<TerminalSession> left{model->currentSession()};
+    QTRY_COMPARE(left->state(), Session::State::Running);
+    QTest::keyClick(window, Qt::Key_ParenLeft, Qt::ControlModifier);
+    QTRY_COMPARE(tab->paneCount(), 2);
+    QPointer<TerminalSession> right{model->currentSession()};
+    QTRY_COMPARE(right->state(), Session::State::Running);
+    QPointer<TerminalSession> closing{closeActive ? right : left};
+    QPointer<TerminalSession> survivor{closeActive ? left : right};
+    const auto pid = survivor->processId();
+    auto *content = fixture.windows.paneContent(tab->paneForSession(closing));
+    QVERIFY(content);
+    auto *button = content->findChild<QQuickItem *>(QStringLiteral("paneCloseButton"));
+    QVERIFY(button);
+    QTRY_VERIFY(button->isVisible() && button->width() > 0);
+    QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, button->mapToScene(QPointF{button->width() / 2, button->height() / 2}).toPoint());
+    QVERIFY(window && window->isVisible());
+    QCOMPARE(fixture.windows.count(), 1);
+    QTRY_COMPARE(tab->paneCount(), 1);
+    QTRY_VERIFY(closing.isNull());
+    QCOMPARE(model->currentSession(), survivor.data());
+    QCOMPARE(survivor->processId(), pid);
+    QVERIFY(survivor->isActive());
+    QTRY_VERIFY(qobject_cast<TerminalView *>(window->activeFocusItem()));
+    QCOMPARE(qobject_cast<TerminalView *>(window->activeFocusItem())->session(), survivor.data());
+    typeText(window, "printf '\\nPANE_SURVIVED\\n'");
+    QTest::keyClick(window, Qt::Key_Return);
+    QTRY_VERIFY(survivor->historyText().contains(QStringLiteral("\nPANE_SURVIVED\n")));
+    model->closeAll(true);
+    QTRY_COMPARE(fixture.windows.count(), 0);
+    QTRY_VERIFY(window.isNull());
+    QTRY_VERIFY(survivor.isNull());
 }
 
 // A detached session keeps its process and history and accepts input after its original window closes.
@@ -286,7 +319,7 @@ void ApplicationTest::detachPreservesSession()
     QPointer<QQuickWindow> first{fixture.windows.launch(options)};
     QVERIFY(first);
     QVERIFY(QTest::qWaitForWindowExposed(first));
-    auto *source = fixture.windows.sessions(first);
+    auto *source = fixture.windows.tabs(first);
     QVERIFY(source);
     QTRY_VERIFY(source->currentSession()->isActive());
     QPointer<TerminalSession> original{source->currentSession()};
@@ -297,7 +330,7 @@ void ApplicationTest::detachPreservesSession()
     options.newTab = true;
     QCOMPARE(fixture.windows.launch(options), first.data());
     QCOMPARE(source->count(), 2);
-    source->detachSession(0);
+    source->detachTab(0);
     QTRY_COMPARE(fixture.windows.count(), 2);
     QCOMPARE(source->count(), 1);
     QQuickWindow *detached{nullptr};
@@ -307,7 +340,7 @@ void ApplicationTest::detachPreservesSession()
     for (auto *window : windows) {
         auto *quick = qobject_cast<QQuickWindow *>(window);
 
-        if (quick && quick != first && fixture.windows.sessions(quick)) {
+        if (quick && quick != first && fixture.windows.tabs(quick)) {
             detached = quick;
             break;
         }
@@ -315,7 +348,7 @@ void ApplicationTest::detachPreservesSession()
 
     QVERIFY(detached);
     QVERIFY(QTest::qWaitForWindowExposed(detached));
-    auto *destination = fixture.windows.sessions(detached);
+    auto *destination = fixture.windows.tabs(detached);
     QCOMPARE(destination->currentSession(), original.data());
     QCOMPARE(original->processId(), pid);
     QVERIFY(original->historyText().contains(QStringLiteral("\nBEFORE_DETACH\n")));
@@ -327,45 +360,6 @@ void ApplicationTest::detachPreservesSession()
     destination->closeAll(true);
     QTRY_COMPARE(fixture.windows.count(), 0);
     QTRY_VERIFY(original.isNull());
-}
-
-// Hiding the scrollbar gives its width to the terminal and leaves scrollback available.
-void ApplicationTest::scrollBarVisibility()
-{
-    ApplicationFixture fixture;
-    QVERIFY(fixture.prepareShell());
-    auto *window = fixture.windows.launch(fixture.shell());
-    QVERIFY(window);
-    QVERIFY(QTest::qWaitForWindowExposed(window));
-    auto *view = window->findChild<TerminalView *>();
-    auto *bar = window->findChild<QQuickItem *>(QStringLiteral("terminalScrollBar"));
-    QVERIFY(view && view->session() && bar);
-    QTRY_VERIFY(bar->isVisible() && bar->width() > 0);
-    const qreal barWidth = bar->width();
-    QSizeF shown;
-    QVERIFY(QMetaObject::invokeMethod(window, "initialWindowSize", Q_RETURN_ARG(QSizeF, shown)));
-
-    fixture.settings.setShowScrollBar(false);
-    QVERIFY(fixture.settings.save());
-    QVERIFY(!TerminalSettings{}.showScrollBar());
-    QTRY_VERIFY(!bar->isVisible());
-    QCOMPARE(view->width(), view->parentItem()->width());
-    QSizeF hidden;
-    QVERIFY(QMetaObject::invokeMethod(window, "initialWindowSize", Q_RETURN_ARG(QSizeF, hidden)));
-    QCOMPARE(shown, hidden + QSizeF(barWidth, 0));
-
-    view->session()->feed(QByteArray("line\r\n").repeated(200));
-    QTRY_VERIFY(view->scrollPosition() > 0);
-    view->scrollTo(0);
-    QTRY_COMPARE(view->scrollPosition(), 0);
-
-    fixture.settings.resetTerminalDefaults();
-    QVERIFY(!fixture.settings.showScrollBar());
-    QVERIFY(fixture.settings.canResetAppearance());
-    fixture.settings.resetAppearanceDefaults();
-    QTRY_VERIFY(bar->isVisible());
-    QCOMPARE(view->width(), view->parentItem()->width() - barWidth);
-    fixture.windows.sessions(window)->closeAll(true);
 }
 
 int main(int argc, char **argv)

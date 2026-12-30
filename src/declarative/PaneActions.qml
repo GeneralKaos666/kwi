@@ -1,0 +1,238 @@
+// SPDX-FileCopyrightText: 2026 Eike Hein <hein@kde.org>
+// SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+
+pragma ComponentBehavior: Bound
+
+import QtQml
+import org.kde.kirigami as Kirigami
+import org.kde.kirigami.actioncollection as AC
+import org.kde.kwi
+
+QtObject {
+    id: root
+
+    required property TabModel tabModel
+    required property WindowManager windowManager
+    required property TerminalPane currentPane
+    required property bool enabled
+    readonly property TerminalTab currentTab: tabModel.currentTab
+    readonly property TerminalSession currentSession: currentTab ? currentTab.currentSession : null
+    readonly property bool multiplePanesEnabled: enabled && currentTab && currentTab.paneCount > 1
+
+    signal focusRequested
+
+    readonly property Kirigami.Action splitRight: Kirigami.Action {
+        objectName: "splitRightAction"
+        AC.ActionCollection.collection: "org.kde.kwi.panes"
+        AC.ActionCollection.action: "split_right"
+        enabled: root.enabled && root.currentTab
+
+        onTriggered: {
+            root.tabModel.splitPane(Qt.RightEdge);
+            root.focusRequested();
+        }
+    }
+
+    readonly property Kirigami.Action splitBelow: Kirigami.Action {
+        objectName: "splitDownAction"
+        AC.ActionCollection.collection: "org.kde.kwi.panes"
+        AC.ActionCollection.action: "split_below"
+        enabled: root.enabled && root.currentTab
+
+        onTriggered: {
+            root.tabModel.splitPane(Qt.BottomEdge);
+            root.focusRequested();
+        }
+    }
+
+    readonly property Kirigami.Action splitAutomatically: Kirigami.Action {
+        objectName: "splitAutomaticallyAction"
+        AC.ActionCollection.collection: "org.kde.kwi.panes"
+        AC.ActionCollection.action: "split_automatically"
+        enabled: root.enabled && root.currentTab && root.currentPane
+
+        onTriggered: {
+            root.tabModel.splitPane(root.currentPane.width > root.currentPane.height ? Qt.RightEdge : Qt.BottomEdge);
+            root.focusRequested();
+        }
+    }
+
+    readonly property Kirigami.Action close: Kirigami.Action {
+        objectName: "closePaneAction"
+        AC.ActionCollection.collection: "org.kde.kwi.panes"
+        AC.ActionCollection.action: "close_pane"
+        enabled: root.enabled && root.currentTab
+
+        onTriggered: root.tabModel.closePane(root.currentSession)
+    }
+
+    readonly property Kirigami.Action maximize: Kirigami.Action {
+        objectName: "maximizePaneAction"
+        AC.ActionCollection.collection: "org.kde.kwi.panes"
+        AC.ActionCollection.action: "maximize_pane"
+        enabled: root.multiplePanesEnabled
+        checkable: true
+        checked: root.currentTab && root.currentTab.maximized
+
+        onTriggered: {
+            root.currentTab.maximized = !root.currentTab.maximized;
+            root.focusRequested();
+        }
+    }
+
+    readonly property Kirigami.Action equalize: Kirigami.Action {
+        objectName: "equalizePanesAction"
+        AC.ActionCollection.collection: "org.kde.kwi.panes"
+        AC.ActionCollection.action: "equalize_panes"
+        enabled: root.multiplePanesEnabled
+
+        onTriggered: {
+            root.currentTab.equalize();
+            root.focusRequested();
+        }
+    }
+
+    readonly property Kirigami.Action detach: Kirigami.Action {
+        objectName: "detachPaneAction"
+        AC.ActionCollection.collection: "org.kde.kwi.panes"
+        AC.ActionCollection.action: "detach_pane"
+        enabled: root.multiplePanesEnabled
+
+        onTriggered: {
+            root.windowManager.detachPane(root.tabModel, root.currentSession);
+            root.focusRequested();
+        }
+    }
+
+    readonly property Kirigami.Action moveToTab: Kirigami.Action {
+        objectName: "movePaneToTabAction"
+        AC.ActionCollection.collection: "org.kde.kwi.panes"
+        AC.ActionCollection.action: "pane_to_tab"
+        enabled: root.multiplePanesEnabled
+
+        onTriggered: {
+            root.tabModel.movePaneToTab(root.currentSession);
+            root.focusRequested();
+        }
+    }
+
+    readonly property Kirigami.Action next: Kirigami.Action {
+        objectName: "nextPaneAction"
+        AC.ActionCollection.collection: "org.kde.kwi.panes"
+        AC.ActionCollection.action: "next_pane"
+        enabled: root.multiplePanesEnabled
+
+        onTriggered: {
+            root.currentTab.cyclePane();
+            root.focusRequested();
+        }
+    }
+
+    readonly property Kirigami.Action previous: Kirigami.Action {
+        objectName: "previousPaneAction"
+        AC.ActionCollection.collection: "org.kde.kwi.panes"
+        AC.ActionCollection.action: "previous_pane"
+        enabled: root.multiplePanesEnabled
+
+        onTriggered: {
+            root.currentTab.cyclePane(true);
+            root.focusRequested();
+        }
+    }
+
+    readonly property Kirigami.Action focusLeft: Kirigami.Action {
+        objectName: "focusPaneLeftAction"
+        AC.ActionCollection.collection: "org.kde.kwi.panes"
+        AC.ActionCollection.action: "focus_pane_left"
+        enabled: root.multiplePanesEnabled
+
+        onTriggered: {
+            root.currentTab.focusPane(Qt.LeftEdge);
+            root.focusRequested();
+        }
+    }
+
+    readonly property Kirigami.Action focusRight: Kirigami.Action {
+        objectName: "focusPaneRightAction"
+        AC.ActionCollection.collection: "org.kde.kwi.panes"
+        AC.ActionCollection.action: "focus_pane_right"
+        enabled: root.multiplePanesEnabled
+
+        onTriggered: {
+            root.currentTab.focusPane(Qt.RightEdge);
+            root.focusRequested();
+        }
+    }
+
+    readonly property Kirigami.Action focusUp: Kirigami.Action {
+        objectName: "focusPaneUpAction"
+        AC.ActionCollection.collection: "org.kde.kwi.panes"
+        AC.ActionCollection.action: "focus_pane_up"
+        enabled: root.multiplePanesEnabled
+
+        onTriggered: {
+            root.currentTab.focusPane(Qt.TopEdge);
+            root.focusRequested();
+        }
+    }
+
+    readonly property Kirigami.Action focusDown: Kirigami.Action {
+        objectName: "focusPaneDownAction"
+        AC.ActionCollection.collection: "org.kde.kwi.panes"
+        AC.ActionCollection.action: "focus_pane_down"
+        enabled: root.multiplePanesEnabled
+
+        onTriggered: {
+            root.currentTab.focusPane(Qt.BottomEdge);
+            root.focusRequested();
+        }
+    }
+
+    readonly property Kirigami.Action resizeLeft: Kirigami.Action {
+        objectName: "resizePaneLeftAction"
+        AC.ActionCollection.collection: "org.kde.kwi.panes"
+        AC.ActionCollection.action: "resize_pane_left"
+        enabled: root.multiplePanesEnabled
+
+        onTriggered: {
+            root.currentTab.resizePane(Qt.LeftEdge);
+            root.focusRequested();
+        }
+    }
+
+    readonly property Kirigami.Action resizeRight: Kirigami.Action {
+        objectName: "resizePaneRightAction"
+        AC.ActionCollection.collection: "org.kde.kwi.panes"
+        AC.ActionCollection.action: "resize_pane_right"
+        enabled: root.multiplePanesEnabled
+
+        onTriggered: {
+            root.currentTab.resizePane(Qt.RightEdge);
+            root.focusRequested();
+        }
+    }
+
+    readonly property Kirigami.Action resizeUp: Kirigami.Action {
+        objectName: "resizePaneUpAction"
+        AC.ActionCollection.collection: "org.kde.kwi.panes"
+        AC.ActionCollection.action: "resize_pane_up"
+        enabled: root.multiplePanesEnabled
+
+        onTriggered: {
+            root.currentTab.resizePane(Qt.TopEdge);
+            root.focusRequested();
+        }
+    }
+
+    readonly property Kirigami.Action resizeDown: Kirigami.Action {
+        objectName: "resizePaneDownAction"
+        AC.ActionCollection.collection: "org.kde.kwi.panes"
+        AC.ActionCollection.action: "resize_pane_down"
+        enabled: root.multiplePanesEnabled
+
+        onTriggered: {
+            root.currentTab.resizePane(Qt.BottomEdge);
+            root.focusRequested();
+        }
+    }
+}

@@ -10,6 +10,8 @@ set(kwi_stock_color_schemes
     color-schemes/Breeze.colorscheme
     color-schemes/Campbell.colorscheme
     color-schemes/DarkPastels.colorscheme
+    color-schemes/ForgeDarkHighContrast.colorscheme
+    color-schemes/ForgeLightHighContrast.colorscheme
     color-schemes/GreenOnBlack.colorscheme
     color-schemes/Linux.colorscheme
     color-schemes/RedOnBlack.colorscheme

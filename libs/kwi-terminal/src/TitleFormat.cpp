@@ -4,6 +4,7 @@
 #include "TitleFormat_p.h"
 
 #include <KLocalizedString>
+#include <QChar>
 #include <QDir>
 #include <QFileInfo>
 
@@ -12,6 +13,19 @@ namespace Kwi
 namespace
 {
 constexpr qsizetype maximumTitleLength{256};
+}
+
+void sanitizeTitle(QString &title)
+{
+    for (QChar &character : title) {
+        if (character.isNonCharacter() || character.category() == QChar::Other_Control) {
+            character = QLatin1Char(' ');
+        }
+    }
+
+    if (!title.isEmpty() && title.back().isHighSurrogate()) {
+        title.chop(1);
+    }
 }
 
 TitleFormatResult formatTitle(QStringView format, const TitleContext &context)
@@ -28,6 +42,10 @@ TitleFormatResult formatTitle(QStringView format, const TitleContext &context)
         result.error = i18nd("kwi-terminal", "Title formats can contain at most 256 characters.");
 
         return result;
+    }
+
+    if (context.path.isEmpty() && format == DefaultTitleFormat) {
+        format = u"{title}";
     }
 
     const auto append = [&result](QStringView text) {
@@ -110,15 +128,7 @@ TitleFormatResult formatTitle(QStringView format, const TitleContext &context)
         }
     }
 
-    for (QChar &character : result.text) {
-        if (character.isNonCharacter() || character.category() == QChar::Other_Control) {
-            character = QLatin1Char(' ');
-        }
-    }
-
-    if (!result.text.isEmpty() && result.text.back().isHighSurrogate()) {
-        result.text.chop(1);
-    }
+    sanitizeTitle(result.text);
 
     return result;
 }

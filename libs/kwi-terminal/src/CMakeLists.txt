@@ -38,6 +38,7 @@ ecm_add_qml_module(kwi-terminal
         process/SshMetadataResolver_p.h process/SshMetadataResolver.cpp
         TerminalView.h TerminalView.cpp
         TerminalAccessible.cpp
+        TerminalLinks_p.h TerminalLinks.cpp
         TerminalSearch.h TerminalSearch.cpp
 )
 target_include_directories(kwi-terminal PUBLIC

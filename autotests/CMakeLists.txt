@@ -4,35 +4,56 @@
 include(ECMAddTests)
 find_program(DBUS_RUN_SESSION_EXECUTABLE dbus-run-session REQUIRED)
 
-function(kwi_add_application_test name)
+function(kwi_add_test_executable name)
     add_executable(${name} ${name}.cpp)
     target_link_libraries(${name} PRIVATE Qt6::Test ${ARGN})
     target_compile_definitions(${name} PRIVATE QT_FORCE_ASSERTS)
     ecm_mark_as_test(${name})
+endfunction()
+
+function(kwi_add_application_test name)
+    kwi_add_test_executable(${name} ${ARGN})
     add_test(NAME ${name} COMMAND ${DBUS_RUN_SESSION_EXECUTABLE} -- $<TARGET_FILE:${name}>)
 endfunction()
 
-set(policy_tests launchsettingstest terminalpresetstest sessionmodeltest)
+function(kwi_add_workflow_tests name)
+    kwi_add_test_executable(${name}test kwi-ui Qt6::Widgets KirigamiApp)
+    foreach(workflow IN LISTS ARGN)
+        add_test(NAME ${name}-${workflow}
+            COMMAND ${DBUS_RUN_SESSION_EXECUTABLE} -- $<TARGET_FILE:${name}test> ${workflow})
+        set_tests_properties(${name}-${workflow} PROPERTIES
+            TIMEOUT 60 LABELS "integration;application;gui" RESOURCE_LOCK kwi_gui)
+    endforeach()
+endfunction()
+
+set(policy_tests launchsettingstest terminalpresetstest tabmodeltest terminaltabtest)
 foreach(test IN LISTS policy_tests)
     kwi_add_application_test(${test} kwi-core)
 endforeach()
-target_link_libraries(sessionmodeltest PRIVATE KF6::CoreAddons)
+target_link_libraries(tabmodeltest PRIVATE KF6::CoreAddons)
 set_tests_properties(${policy_tests} PROPERTIES TIMEOUT 60 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 set_tests_properties(launchsettingstest PROPERTIES LABELS "unit;launch")
 set_tests_properties(terminalpresetstest PROPERTIES LABELS "integration;settings")
-set_tests_properties(sessionmodeltest PROPERTIES LABELS "integration;application")
+set_tests_properties(tabmodeltest PROPERTIES LABELS "integration;application")
+set_tests_properties(terminaltabtest PROPERTIES LABELS "unit;application")
 
 if(BUILD_APP)
-    add_executable(applicationtest applicationtest.cpp)
-    target_link_libraries(applicationtest PRIVATE Qt6::Test kwi-ui Qt6::Widgets KirigamiApp KF6::I18nQml)
-    target_compile_definitions(applicationtest PRIVATE QT_FORCE_ASSERTS)
-    ecm_mark_as_test(applicationtest)
-    foreach(workflow IN ITEMS keyboardTabsAndSearch detachPreservesSession scrollBarVisibility duplicatePaletteKeepsFaintColors pastePreview)
-        add_test(NAME application-${workflow}
-            COMMAND ${DBUS_RUN_SESSION_EXECUTABLE} -- $<TARGET_FILE:applicationtest> ${workflow})
-        set_tests_properties(application-${workflow} PROPERTIES
-            TIMEOUT 60 LABELS "integration;application;gui" RESOURCE_LOCK kwi_gui)
-    endforeach()
+    kwi_add_workflow_tests(application keyboardTabsAndSearch keyboardPanes closePaneButton detachPreservesSession pastePreview)
+    kwi_add_workflow_tests(windowmanager
+        movesPaneWithinTab
+        movesPaneBetweenTabs
+        movesPaneToTabBar
+        tabClosesDuringReorder
+        mergesWholeTab
+        rejectsInvalidDrags
+        sourcePaneCloses
+        destinationChanges
+        splitTargetsPane
+        splitLaunchOptions
+        missingSplitTargets
+        splitPreservesDialogFocus
+        staleCloseConfirmation
+    )
 
     kwi_add_application_test(clitest KF6::ConfigCore)
     target_compile_definitions(clitest PRIVATE KWI_EXECUTABLE_PATH="$<TARGET_FILE:kwi>")

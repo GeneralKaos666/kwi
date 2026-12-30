@@ -19,6 +19,7 @@ Kirigami.ScrollablePage {
 
         contentItem: Controls.DialogButtonBox {
             objectName: "settingsDefaultsButtons"
+            alignment: Qt.AlignLeft
             padding: Kirigami.Units.largeSpacing
             standardButtons: Controls.DialogButtonBox.RestoreDefaults
             enabled: root.defaultsEnabled

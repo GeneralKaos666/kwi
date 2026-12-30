@@ -14,7 +14,11 @@ known_ssh_pid=$4
 known_ssh_start=$5
 known_ssh_executable=$6
 
-stat=$(cat "/proc/$pid/stat") || exit 1
+# The command name can contain newlines. The other fields are on the last line.
+stat=
+while IFS= read -r line; do
+    stat=$line
+done < "/proc/$pid/stat" || exit 1
 set -- ${stat##*) }
 
 [ "$4" = "$pid" ] || exit 1
@@ -50,7 +54,26 @@ if [ "$mode" = cleanup ]; then
     exit 0
 fi
 
-directory=$(readlink -- "/proc/$target/cwd") || directory=$(readlink -- "/proc/$pid/cwd") || directory=
+# Command substitution strips trailing newlines, which can be part of the name.
+for process in "$target" "$pid"; do
+    cwd=/proc/$process/cwd
+    if directory=$(readlink -n -- "$cwd" && printf .); then
+        directory=${directory%.}
+        break
+    fi
+
+    [ "$target" != "$pid" ] || break
+done
+
+case "$directory" in
+    *" (deleted)")
+        case $(stat -Lc %h "$cwd") in
+            0) directory=deleted ;;
+            '') directory= ;;
+        esac
+        ;;
+esac
+
 foreground_executable=$(readlink -- "/proc/$target/exe") || foreground_executable=
 
 # Startup observation also needs argv to distinguish the launcher from the command.

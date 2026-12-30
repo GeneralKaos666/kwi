@@ -119,23 +119,15 @@ TerminalLaunch resolveLaunch(const LaunchSettings &settings, const LaunchRequest
     }
 
     launch.arguments = std::move(command);
-    launch.directory = request.directory;
 
-    if (launch.directory.isEmpty()) {
-        switch (settings.directoryMode) {
-        case LaunchSettings::DirectoryMode::Current:
-            launch.directory = request.contextDirectory;
-            break;
-        case LaunchSettings::DirectoryMode::Home:
-            launch.directory = QDir::homePath();
-            break;
-        case LaunchSettings::DirectoryMode::Custom:
-            launch.directory = settings.directory;
-            break;
-        }
-    }
-
-    if (launch.directory.isEmpty()) {
+    if (!request.directory.isEmpty()) {
+        launch.directory = request.directory;
+    } else if (settings.directoryMode == LaunchSettings::DirectoryMode::Custom) {
+        launch.directory = settings.directory;
+    } else if (settings.directoryMode == LaunchSettings::DirectoryMode::Current && !request.contextDirectory.isEmpty()) {
+        launch.directory = request.contextDirectory;
+        launch.fallbackDirectory = QDir::homePath();
+    } else {
         launch.directory = QDir::homePath();
     }
 

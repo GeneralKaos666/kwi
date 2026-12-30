@@ -172,5 +172,24 @@ SettingsPage {
                 }
             }
         }
+
+        Forms.FormGroup {
+            title: KI18n.i18nc("@title:group", "Bell")
+
+            Forms.FormEntry {
+                contentItem: Controls.CheckBox {
+                    objectName: "visualBellSetting"
+                    Layout.fillWidth: true
+                    text: KI18n.i18nc("@option:check", "Flash the terminal border when the bell rings")
+                    enabled: !root.appSettings.isVisualBellImmutable
+                    checked: root.appSettings.visualBell
+
+                    onToggled: {
+                        root.appSettings.visualBell = checked;
+                        root.appSettings.save();
+                    }
+                }
+            }
+        }
     }
 }

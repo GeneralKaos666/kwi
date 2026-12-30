@@ -20,6 +20,8 @@ struct TerminalColors {
     QColor foreground{};
     QColor boldForeground{}; // Unset uses the default foreground, including OSC 10.
     QColor background{};
+    QColor cursor{}; // Unset uses the cell foreground.
+    QColor cursorText{}; // Unset uses the cell background.
     QColor selectionForeground{};
     QColor selectionBackground{};
     QVector<QRgb> ansi{};
@@ -32,13 +34,13 @@ struct TerminalPalette {
     TerminalColors colors{};
 };
 
-[[nodiscard]] KWI_TERMINAL_EXPORT TerminalColors terminalColors(QStringView scheme, const QPalette &applicationPalette);
+[[nodiscard]] KWI_TERMINAL_EXPORT TerminalColors terminalColors(QStringView scheme, const QPalette &applicationPalette, QString *path = nullptr);
 
 /** Resolve legacy dark/light settings IDs. */
 [[nodiscard]] KWI_TERMINAL_EXPORT QString canonicalTerminalPaletteId(QStringView id);
 [[nodiscard]] KWI_TERMINAL_EXPORT QString ownedTerminalPalettePath(QStringView id);
 [[nodiscard]] KWI_TERMINAL_EXPORT bool isValidTerminalPalette(QStringView id);
 [[nodiscard]] KWI_TERMINAL_EXPORT std::optional<TerminalPalette> loadTerminalPalette(QStringView id, const QPalette &applicationPalette);
-[[nodiscard]] KWI_TERMINAL_EXPORT std::optional<TerminalPalette> loadTerminalPaletteFile(const QString &path, const QPalette &applicationPalette);
+[[nodiscard]] KWI_TERMINAL_EXPORT std::optional<TerminalPalette> loadTerminalPaletteFile(const QString &path);
 
 }

@@ -3,10 +3,10 @@
 
 version = 1
 
-# Unmodified Konsole 26.08.2 data.
+# Schemes without a license header come from Konsole 26.08.2.
 [[annotations]]
 path = "libs/kwi-terminal/data/color-schemes/*.colorscheme"
-precedence = "aggregate"
+precedence = "closest"
 SPDX-FileCopyrightText = "Konsole contributors"
 SPDX-License-Identifier = "GPL-2.0-or-later"
 

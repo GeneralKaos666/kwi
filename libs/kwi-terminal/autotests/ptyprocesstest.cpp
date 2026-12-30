@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Eike Hein <hein@kde.org>
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
 
 #include "process/PtyProcess.h"
 #include "ProcessTestSupport.h"
@@ -558,12 +558,14 @@ void PtyProcessTest::resolvesCommandInChildContext_data()
 {
     QTest::addColumn<QString>("program");
     QTest::addColumn<QString>("path");
-    QTest::newRow("absolute-path-entry") << QStringLiteral("probe") << QStringLiteral("@tools");
-    QTest::newRow("relative-path-entry") << QStringLiteral("probe") << QStringLiteral("missing:tools");
-    QTest::newRow("empty-path-entry") << QStringLiteral("probe") << QStringLiteral("missing:");
-    QTest::newRow("empty-path") << QStringLiteral("probe") << QString();
-    QTest::newRow("relative-program") << QStringLiteral("./probe") << QStringLiteral("/not/a/search/path");
-    QTest::newRow("relative-program-subdirectory") << QStringLiteral("tools/probe") << QStringLiteral("/not/a/search/path");
+    QTest::addColumn<bool>("missingDirectory");
+    QTest::newRow("absolute-path-entry") << QStringLiteral("probe") << QStringLiteral("@tools") << false;
+    QTest::newRow("relative-path-entry") << QStringLiteral("probe") << QStringLiteral("missing:tools") << false;
+    QTest::newRow("empty-path-entry") << QStringLiteral("probe") << QStringLiteral("missing:") << false;
+    QTest::newRow("empty-path") << QStringLiteral("probe") << QString() << false;
+    QTest::newRow("relative-program") << QStringLiteral("./probe") << QStringLiteral("/not/a/search/path") << false;
+    QTest::newRow("relative-program-subdirectory") << QStringLiteral("tools/probe") << QStringLiteral("/not/a/search/path") << false;
+    QTest::newRow("fallback-directory") << QStringLiteral("probe") << QStringLiteral("tools") << true;
 }
 
 // Command lookup uses the child's directory and PATH, preserving literal arguments and environment overrides.
@@ -572,6 +574,7 @@ void PtyProcessTest::resolvesCommandInChildContext()
     const QByteArray previous = qgetenv("KWI_CHILD_VALUE");
     QFETCH(QString, program);
     QFETCH(QString, path);
+    QFETCH(bool, missingDirectory);
     QTemporaryDir temporary{QDir{QDir::tempPath()}.canonicalPath() + QStringLiteral("/ptyprocesstest-XXXXXX")};
     QVERIFY(temporary.isValid());
     const QString directory = temporary.filePath(QStringLiteral("project with spaces"));
@@ -594,6 +597,12 @@ void PtyProcessTest::resolvesCommandInChildContext()
     }
 
     auto launch = testLaunch(program, {QStringLiteral("literal $HOME")}, directory, {QStringLiteral("PATH=") + path, QStringLiteral("KWI_CHILD_VALUE=a=b")});
+
+    if (missingDirectory) {
+        launch.directory = temporary.filePath(QStringLiteral("missing"));
+        launch.fallbackDirectory = directory;
+    }
+
     PtyProcess process;
     QByteArray output;
     connect(&process, &PtyProcess::dataReceived, this, [&output](const QByteArray &bytes) {

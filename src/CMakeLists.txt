@@ -3,7 +3,8 @@
 
 add_library(kwi-core STATIC
     TerminalSession.cpp
-    SessionModel.cpp
+    TabModel.cpp
+    TerminalTab.cpp PaneNode.cpp
     RunningCommandCheck.cpp
     DesktopIntegration.cpp
     settings/TerminalSettings.cpp settings/SettingsConstraints_p.h
@@ -13,7 +14,7 @@ add_library(kwi-core STATIC
     settings/TerminalPaletteModel.cpp
 )
 kconfig_add_kcfg_files(kwi-core GENERATE_MOC settings/TerminalPreferences.kcfgc)
-install(FILES settings/TerminalPreferences.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})
+install(FILES settings/kwi.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})
 target_include_directories(kwi-core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}" "${CMAKE_CURRENT_BINARY_DIR}")
 target_link_libraries(kwi-core
     PUBLIC Qt6::Core Qt6::Gui Qt6::QmlIntegration KF6::ConfigCore KF6::ConfigGui
@@ -36,10 +37,12 @@ set(kwi_qml_files
     declarative/settings/BehaviorSettings.qml
     declarative/settings/ColorSchemeEditor.qml
     declarative/settings/PresetsSettings.qml
+    declarative/settings/SettingsMenuButton.qml
     declarative/settings/SettingsPage.qml
     declarative/settings/TerminalSettings.qml)
 
 set(kwi_ui_sources
+    ui/LinkActions.cpp ui/LinkActions.h
     ui/TextFormatting.cpp ui/TextFormatting.h
     settings/WindowColorSchemes.cpp settings/WindowColorSchemes.h
     ui/WebShortcutModel.cpp ui/WebShortcutModel.h)
@@ -51,13 +54,30 @@ if(BUILD_APP)
     list(APPEND kwi_qml_files
         declarative/ActionDefinitions.qml
         declarative/Main.qml
+        declarative/TerminalDropArea.qml
+        declarative/TerminalWorkspace.qml
+        declarative/PaneContent.qml
+        declarative/PaneDrag.qml
+        declarative/PaneDropArea.qml
+        declarative/PaneTree.qml
+        declarative/PaneHeader.qml
+        declarative/PaneActions.qml
+        declarative/SessionProgress.qml
+        declarative/SessionToolTip.qml
         declarative/TabCloseButton.qml
+        declarative/TabDrag.qml
         declarative/TerminalTabButton.qml
         declarative/TerminalTabs.qml
         declarative/+org.kde.desktop/TabCloseButton.qml
         declarative/+org.kde.union/TabCloseButton.qml
         declarative/components/NativeMenu.qml
         declarative/components/NativeMenuItem.qml
+        declarative/components/LinkMenuItems.qml
+        declarative/dialogs/CloseDialog.qml
+        declarative/dialogs/EntryChooser.qml
+        declarative/dialogs/PasteDialog.qml
+        declarative/dialogs/RenameTabDialog.qml
+        declarative/dialogs/SaveOutputDialog.qml
         declarative/settings/KeyboardSettings.qml)
     list(APPEND kwi_ui_sources
         WindowManager.h WindowManager.cpp
@@ -84,7 +104,7 @@ qt_add_qml_module(kwi-ui
     OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/qml/org/kde/kwi"
     CLASS_NAME KwiTerminalPlugin
     QML_FILES ${kwi_qml_files}
-    DEPENDENCIES org.kde.kwi.terminal
+    DEPENDENCIES TARGET kwi-terminal
     SOURCES ${kwi_ui_sources}
 )
 qt_generate_foreign_qml_types(kwi-core kwi-ui)
@@ -96,7 +116,7 @@ set_target_properties(kwi-ui kwi-uiplugin ${kwi_ui_generated_targets}
 target_link_libraries(kwi-ui INTERFACE kwi-uiplugin)
 target_compile_definitions(kwi-ui PRIVATE TRANSLATION_DOMAIN="kwi")
 target_link_libraries(kwi-ui PUBLIC kwi-core Qt6::Quick
-    PRIVATE Qt6::QuickControls2 Qt6::Widgets Qt6::DBus KF6::CoreAddons KF6::KIOGui KF6::I18nQml KF6::Kirigami KF6::KirigamiPlatform KF6::WindowSystem KF6::ColorScheme)
+    PRIVATE Qt6::QuickControls2 Qt6::Widgets Qt6::DBus KF6::CoreAddons KF6::GuiAddons KF6::KIOWidgets KF6::I18nQml KF6::Kirigami KF6::KirigamiPlatform KF6::WindowSystem KF6::ColorScheme)
 target_include_directories(kwi-ui PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}" PRIVATE settings ui)
 
 if(BUILD_APP)

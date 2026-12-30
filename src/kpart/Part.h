@@ -31,7 +31,7 @@ class QWidget;
 namespace Kwi
 {
 class DesktopIntegration;
-class SessionModel;
+class TabModel;
 class TerminalPresets;
 class TerminalSession;
 class TerminalSettings;
@@ -107,7 +107,7 @@ private:
     void addSessionWidget(TerminalSession *session);
     void removeSessionWidget(TerminalSession *session);
     void activateSession();
-    void startShell(TerminalSession *session, const QString &directory = {});
+    void startSession(TerminalSession *session, const QStringList &command = {}, const QString &directory = {});
 
     void setupActions();
     void updateActions();
@@ -123,7 +123,7 @@ private:
 
     TerminalSettings *m_settings;
     TerminalPresets *m_presets;
-    SessionModel *m_sessions;
+    TabModel *m_tabModel;
     DesktopIntegration *m_desktop;
     QTabWidget *m_tabs;
     std::unique_ptr<KXMLGUIClient> m_terminalClient;

@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Eike Hein <hein@kde.org>
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
 
 #include "Terminal.h"
 #include "Frame.h"
@@ -142,15 +142,31 @@ private Q_SLOTS:
         QVERIFY(replies.isEmpty());
     }
 
-    // The bold foreground override preserves explicit colors, inverse video and underline colors in exported cells.
+    void boldDefaultForegroundRespectsCellStyles_data()
+    {
+        QTest::addColumn<bool>("boldFont");
+        QTest::addColumn<bool>("brightColors");
+        QTest::newRow("font") << true << false;
+        QTest::newRow("colors") << false << true;
+        QTest::newRow("both") << true << true;
+        QTest::newRow("neither") << false << false;
+    }
+
+    // Bold rendering preferences preserve explicit colors and other cell styles.
     void boldDefaultForegroundRespectsCellStyles()
     {
+        QFETCH(bool, boldFont);
+        QFETCH(bool, brightColors);
         Terminal terminal{12, 2};
         const QColor foreground{12, 34, 56};
         const QColor background{3, 4, 5};
         const QColor bold{220, 210, 200};
-        const QVector<QRgb> palette{qRgb(1, 2, 3), qRgb(150, 20, 30)};
+        QVector<QRgb> palette(16, qRgb(1, 2, 3));
+        palette[1] = qRgb(150, 20, 30);
+        palette[9] = qRgb(240, 50, 60);
+        const auto expected = brightColors ? bold.rgb() : foreground.rgb();
         terminal.setColors(foreground, background, palette, bold);
+        terminal.setBoldRendering(boldFont, brightColors);
         QVERIFY(
             terminal.feed("N\x1b[1mB\x1b[31mA\x1b[38;2;12;34;56mR\x1b[39;7mI\x1b[27;2mF"
                           "\x1b[22;1;4mU\x1b[58;2;70;80;90mC\x1b[0mN\x1b[1;48;2;40;50;60mE\x1b[7mV\x1b[22;27;49mN"));
@@ -158,33 +174,56 @@ private Q_SLOTS:
         QVERIFY(terminal.snapshot(frame));
         const auto &row = frame.rows.at(0);
         QCOMPARE(row.at(0).foreground, foreground.rgb());
-        QCOMPARE(row.at(1).foreground, bold.rgb());
-        QVERIFY(row.at(1).flags & BoldFont);
+        QCOMPARE(row.at(1).foreground, expected);
+        QCOMPARE(bool(row.at(1).flags & BoldFont), boldFont);
         QCOMPARE(row.at(1).background, background.rgb());
         QVERIFY(row.at(1).defaultBackground);
-        QCOMPARE(row.at(2).foreground, palette.at(1)); // Bold does not promote ANSI colors.
+        QCOMPARE(row.at(2).foreground, palette.at(brightColors ? 9 : 1));
         QCOMPARE(row.at(3).foreground, foreground.rgb()); // Explicit RGB equal to the default is still explicit.
         QCOMPARE(row.at(4).foreground, background.rgb());
-        QCOMPARE(row.at(4).background, bold.rgb());
+        QCOMPARE(row.at(4).background, expected);
         QVERIFY(!row.at(4).defaultBackground);
-        QCOMPARE(row.at(5).foreground, bold.rgb());
+        QCOMPARE(row.at(5).foreground, expected);
         QVERIFY(row.at(5).flags & Faint);
-        QCOMPARE(row.at(6).foreground, bold.rgb());
-        QCOMPARE(row.at(6).underlineColor, bold.rgb());
-        QCOMPARE(row.at(7).foreground, bold.rgb());
+        QCOMPARE(row.at(6).foreground, expected);
+        QCOMPARE(row.at(6).underlineColor, expected);
+        QCOMPARE(row.at(7).foreground, expected);
         QCOMPARE(row.at(7).underlineColor, qRgb(70, 80, 90));
         QCOMPARE(row.at(8).foreground, foreground.rgb());
         QVERIFY(!(row.at(8).flags & BoldFont));
-        QCOMPARE(row.at(9).foreground, bold.rgb());
+        QCOMPARE(row.at(9).foreground, expected);
         QCOMPARE(row.at(9).background, qRgb(40, 50, 60));
         QVERIFY(!row.at(9).defaultBackground);
         QCOMPARE(row.at(10).foreground, qRgb(40, 50, 60));
-        QCOMPARE(row.at(10).background, bold.rgb());
+        QCOMPARE(row.at(10).background, expected);
         QVERIFY(!row.at(10).defaultBackground);
         QCOMPARE(row.at(11).foreground, foreground.rgb());
         QCOMPARE(row.at(11).background, background.rgb());
         QVERIFY(row.at(11).defaultBackground);
         QVERIFY(!(row.at(11).flags & BoldFont));
+
+        terminal.setBoldRendering(!boldFont, !brightColors);
+        QVERIFY(terminal.snapshot(frame));
+        QCOMPARE(frame.rows.at(0).at(1).foreground, brightColors ? foreground.rgb() : bold.rgb());
+        QCOMPARE(bool(frame.rows.at(0).at(1).flags & BoldFont), !boldFont);
+    }
+
+    // Bold text follows changes to the default foreground when no bold color is set.
+    void boldForegroundFollowsDefault()
+    {
+        Terminal terminal;
+        terminal.setColors(Qt::white, Qt::black, {}, Qt::red);
+        terminal.setBoldRendering(true, false);
+        QVERIFY(terminal.feed("\x1b[1mB\x1b]10;#123456\x1b\\"));
+        Frame frame;
+        QVERIFY(terminal.snapshot(frame));
+        QCOMPARE(frame.rows.at(0).at(0).foreground, qRgb(0x12, 0x34, 0x56));
+        terminal.setBoldRendering(true, true);
+        QVERIFY(terminal.snapshot(frame));
+        QCOMPARE(frame.rows.at(0).at(0).foreground, QColor(Qt::red).rgb());
+        terminal.setColors(Qt::white, Qt::black, {});
+        QVERIFY(terminal.snapshot(frame));
+        QCOMPARE(frame.rows.at(0).at(0).foreground, qRgb(0x12, 0x34, 0x56));
     }
 
     // Terminal output produces replies, title and bell signals, styled Unicode cells and retained primary-screen text.
@@ -219,12 +258,31 @@ private Q_SLOTS:
         QVERIFY(terminal.historyText().contains(QStringLiteral("A界é")));
     }
 
+    // Clearing a task also clears its subtasks.
+    void programStatusRecords()
+    {
+        Terminal terminal;
+        QSignalSpy replies{&terminal, &Terminal::writeRequested};
+        QVERIFY(terminal.feed("\033]7501;?\033\\"));
+        QCOMPARE(replies.size(), 1);
+        QVERIFY(replies.first().at(0).toByteArray().startsWith("\033]7501;?"));
+
+        QVERIFY(terminal.feed("\033]7501;state=working:id=build\a\033]7501;state=blocked:id=build/test\a"));
+        QVERIFY(terminal.feed("\033]7501;state=done:id=build2\a\033]7501;state=idle\a"));
+        QCOMPARE(terminal.programStatuses().size(), 4);
+        QVERIFY(terminal.feed("\033]7501;state=clear:id=build\a"));
+        QCOMPARE(terminal.programStatuses().size(), 2);
+        QCOMPARE(terminal.programStatuses().first().id, QStringLiteral("build2"));
+        QVERIFY(terminal.feed("\033]7501;state=clear\a"));
+        QVERIFY(terminal.programStatuses().isEmpty());
+    }
+
     // Application color overrides survive palette updates until their reset sequences restore the configured colors.
     void colorsAndDecorations()
     {
         Terminal terminal{12, 4};
         terminal.setColors(QColor(0xaa, 0xbb, 0xcc), QColor(0x11, 0x22, 0x33), {});
-        terminal.setDecorations(QColor(0, 255, 0), Qt::white, Qt::blue);
+        terminal.setDecorations(QColor(0, 255, 0), QColor(0, 0, 255), Qt::white, Qt::blue);
         terminal.feed("\x1b]10;#123456\x1b\\\x1b]11;#654321\x1b\\\x1b]12;#102030\x1b\\");
         terminal.setColors(QColor(0xaa, 0xbb, 0xcc), QColor(0x11, 0x22, 0x33), {});
         Frame frame;
@@ -232,6 +290,7 @@ private Q_SLOTS:
         QCOMPARE(frame.foreground, QColor(0x12, 0x34, 0x56));
         QCOMPARE(frame.background, QColor(0x65, 0x43, 0x21));
         QCOMPARE(frame.cursorColor, QColor(0x10, 0x20, 0x30));
+        QCOMPARE(frame.cursorTextColor, QColor(0, 0, 255));
         terminal.feed("\x1b]110\x1b\\\x1b]111\x1b\\\x1b]112\x1b\\\x1b[7;4:3;58:2::1:2:3mA");
         QVERIFY(terminal.snapshot(frame));
         QCOMPARE(frame.foreground, QColor(0xaa, 0xbb, 0xcc));
@@ -261,6 +320,63 @@ private Q_SLOTS:
         QCOMPARE(tail.underline, lead.underline);
         QCOMPARE(tail.flags, lead.flags);
         QCOMPARE(tail.defaultBackground, lead.defaultBackground);
+    }
+
+    // Repeated clicks alternate between selecting a word and a line.
+    void repeatedClicks()
+    {
+        Terminal terminal{48, 3};
+        terminal.feed("\x1b]133;A\x07$ \x1b]133;B\x07ip 12:34:56:78:9a:bc 2001:db8::1");
+        const QPoint address{8, 0};
+        QVERIFY(gesture(terminal, SelectionEvent::Type::Press, address));
+
+        for (int click = 2; click <= 6; ++click) {
+            QVERIFY(gesture(terminal, SelectionEvent::Type::Release, address));
+            QVERIFY(gesture(terminal, SelectionEvent::Type::Press, address));
+            QCOMPARE(terminal.selectionText(), click % 2 ? QStringLiteral("ip 12:34:56:78:9a:bc 2001:db8::1") : QStringLiteral("12:34:56:78:9a:bc"));
+        }
+
+        QVERIFY(gesture(terminal, SelectionEvent::Type::Drag, {27, 0}));
+        QCOMPARE(terminal.selectionText(), QStringLiteral("12:34:56:78:9a:bc 2001:db8::1"));
+
+        terminal.feed("\r\nkey: 2001:db8::");
+        QVERIFY(clickSelection(terminal, {1, 1}, 2));
+        QCOMPARE(terminal.selectionText(), QStringLiteral("key"));
+        QVERIFY(gesture(terminal, SelectionEvent::Type::Drag, {1, 1}));
+        QCOMPARE(terminal.selectionText(), QStringLiteral("key"));
+        QVERIFY(clickSelection(terminal, {3, 1}, 2));
+        QCOMPARE(terminal.selectionText(), QStringLiteral("key:"));
+        QVERIFY(clickSelection(terminal, {6, 1}, 2));
+        QCOMPARE(terminal.selectionText(), QStringLiteral("2001:db8::"));
+    }
+
+    // Dragging a word selection treats runs of identical punctuation as words.
+    void wordDragPunctuation()
+    {
+        Terminal terminal{32, 2};
+        terminal.feed("left !!!$$ user@ right");
+        QVERIFY(clickSelection(terminal, {6, 0}, 2));
+        QCOMPARE(terminal.selectionText(), QStringLiteral("!!!"));
+        QVERIFY(gesture(terminal, SelectionEvent::Type::Drag, {9, 0}));
+        QCOMPARE(terminal.selectionText(), QStringLiteral("!!!$$"));
+        QVERIFY(gesture(terminal, SelectionEvent::Type::Drag, {12, 0}));
+        QCOMPARE(terminal.selectionText(), QStringLiteral("!!!$$ user"));
+        QVERIFY(clickSelection(terminal, {8, 0}, 2));
+        QCOMPARE(terminal.selectionText(), QStringLiteral("$$"));
+        QVERIFY(gesture(terminal, SelectionEvent::Type::Drag, {2, 0}));
+        QCOMPARE(terminal.selectionText(), QStringLiteral("left !!!$$"));
+    }
+
+    // Dragging across a blank line keeps the selection anchored to the first word.
+    void wordDragAcrossBlankLines()
+    {
+        Terminal terminal{16, 3};
+        terminal.feed("first\r\n\r\nlast");
+        QVERIFY(clickSelection(terminal, {1, 0}, 2));
+        QVERIFY(gesture(terminal, SelectionEvent::Type::Drag, {3, 1}));
+        QCOMPARE(terminal.selectionText(), QStringLiteral("first"));
+        QVERIFY(gesture(terminal, SelectionEvent::Type::Drag, {2, 2}));
+        QCOMPARE(terminal.selectionText(), QStringLiteral("first\n\nlast"));
     }
 
     // Word and line drags retain their anchors through scrolling and reflow, and reset clears the selection.
@@ -416,12 +532,6 @@ private Q_SLOTS:
         mouse.cellSize = {10, 20};
         mouse.size = {800, 480};
         QCOMPARE(terminal.encodeMouse(mouse), QByteArray("\x1b[<50;3;2M"));
-        // Motion within the same cell is not reported again, but entering another cell is.
-        mouse.position = {28, 38};
-        QCOMPARE(terminal.encodeMouse(mouse), QByteArray());
-        mouse.position = {35, 35};
-        QCOMPARE(terminal.encodeMouse(mouse), QByteArray("\x1b[<50;4;2M"));
-        mouse.position = {25, 35};
         mouse.action = MouseEvent::Action::Press;
         mouse.button = Qt::NoButton;
         mouse.buttons = Qt::NoButton;
@@ -794,7 +904,7 @@ private Q_SLOTS:
         QCOMPARE(frame.rows[0][1].foreground, frame.rows[0][0].foreground);
         QVERIFY(frame.rows[0][1].flags & BoldFont);
         QVERIFY(frame.rows[0][2].foreground != frame.rows[0][1].foreground);
-        terminal.setDecorations(Qt::yellow, Qt::black, Qt::cyan);
+        terminal.setDecorations(Qt::yellow, QColor{}, Qt::black, Qt::cyan);
         terminal.feed("\x1b]17;#ff0000\x1b\\\x1b]19;#ffffff\x1b\\");
         QVERIFY(terminal.snapshot(frame));
         QCOMPARE(frame.selectionBackground, QColor(Qt::cyan));

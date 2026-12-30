@@ -12,6 +12,7 @@
         <entry name="fontFamily" key="FontFamily" type="String">
             <default></default>
         </entry>
+        <entry name="fontOptions" key="FontOptions" type="String"/>
         <entry name="fontPointSize" key="FontPointSize" type="Double">
             <default>0.0</default>
         </entry>
@@ -45,6 +46,9 @@
             <default>false</default>
         </entry>
         <entry name="showTabStatusIcons" key="ShowTabStatusIcons" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="showPaneHeaders" key="ShowPaneHeaders" type="Bool">
             <default>true</default>
         </entry>
         <entry name="showScrollBar" key="ShowScrollBar" type="Bool">
@@ -102,6 +106,9 @@
         </entry>
         <entry name="copyOnSelect" key="CopyOnSelect" type="Bool">
             <default>false</default>
+        </entry>
+        <entry name="visualBell" key="VisualBell" type="Bool">
+            <default>true</default>
         </entry>
         <entry name="requireCtrlForLinks" key="RequireCtrlForLinks" type="Bool">
             <default>true</default>

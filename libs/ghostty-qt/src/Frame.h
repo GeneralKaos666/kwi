@@ -11,6 +11,7 @@
 #include <QString>
 #include <QVector>
 #include <array>
+#include <optional>
 
 namespace GhosttyQt
 {
@@ -37,6 +38,7 @@ struct Cell {
     quint8 width{1}; // 0: wide spacer; 1: normal; 2: wide leader.
     quint8 underline{0}; // None, single, double, curly, dotted, dashed.
     bool defaultBackground{true};
+    bool prompt{false};
 
     bool operator==(const Cell &) const = default;
 };
@@ -72,6 +74,8 @@ struct Frame {
     quint64 terminalId{0}; // Producer identity. Generations are local to this terminal.
     QVector<QVector<Cell>> rows;
     QVector<bool> rowWrapped;
+    QVector<bool> rowHasLinks;
+    bool firstRowContinuation{false};
     QVector<quint64> rowVersions;
     QVector<std::array<quint64, 2>> rowIdentities;
     QVector<ImagePlacement> images; // Paint order: layer, z, imageId, placementId.
@@ -80,6 +84,7 @@ struct Frame {
 
     int columns{0};
     QSize cellPixels{1, 1};
+    std::optional<QPoint> selectionEnd;
     QPoint cursor{-1, -1};
     bool cursorVisible{false};
     bool cursorBlinking{false};
@@ -89,10 +94,23 @@ struct Frame {
     QColor foreground;
     QColor background;
     QColor cursorColor; // Invalid uses the cell foreground.
+    QColor cursorTextColor; // Invalid uses the cell background.
     QColor selectionForeground;
     QColor selectionBackground;
 
     quint64 scrollTotal{0};
     quint64 scrollOffset{0};
+
+    [[nodiscard]] QPoint glyphStart(QPoint cell) const
+    {
+        if (cell.y() >= 0 && cell.y() < rows.size() && cell.x() < rows[cell.y()].size()) {
+            const auto &row = rows[cell.y()];
+
+            while (cell.x() > 0 && row[cell.x()].width == 0)
+                --cell.rx();
+        }
+
+        return cell;
+    }
 };
 }

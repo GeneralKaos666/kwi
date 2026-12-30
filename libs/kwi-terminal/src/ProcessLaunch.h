@@ -17,6 +17,7 @@ struct KWI_TERMINAL_EXPORT TerminalLaunch {
     QString program{};
     QStringList arguments{};
     QString directory{};
+    QString fallbackDirectory{};
 
     // Capture the inherited native environment when the launch is requested.
     QProcessEnvironment inheritedEnvironment{QProcessEnvironment::systemEnvironment()};

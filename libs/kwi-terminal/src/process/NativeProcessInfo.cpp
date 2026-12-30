@@ -25,6 +25,8 @@
 #else
 #include <QDirListing>
 #include <QFile>
+#include <filesystem>
+#include <system_error>
 #endif
 
 namespace Kwi::NativeProcessInfo
@@ -89,10 +91,8 @@ ProcessInfo observe(int masterFd, qint64 leader, const QString &initialExecutabl
             continue;
         }
 
-        const QString currentDirectory{NativeProcessInfo::directory(pid_t(pid))};
-
-        if (!currentDirectory.isEmpty()) {
-            info.directory = currentDirectory;
+        if (const auto current = NativeProcessInfo::directory(pid_t(pid))) {
+            info.directory = *current;
             break;
         }
     }
@@ -121,7 +121,7 @@ ProcessInfo observe(int masterFd, qint64 leader, const QString &initialExecutabl
             const quint64 processStart{NativeProcessInfo::startTime(pid_t(target))};
 
             if (processStart) {
-                info.ssh = {target, processStart, currentExecutable, info.directory, {}};
+                info.ssh = {target, processStart, currentExecutable, info.directory.value_or(QString{}), {}};
 
                 if (previous.ssh.pid == target && previous.ssh.startTime == processStart && previous.ssh.executable == currentExecutable) {
                     info.ssh.arguments = previous.ssh.arguments;
@@ -146,17 +146,25 @@ bool query(pid_t pid, int field, void *data, size_t &size)
 }
 }
 
-QString directory(pid_t pid)
+std::optional<QString> directory(pid_t pid)
 {
     // KERN_PROC_CWD returns a packed kinfo_file.
     kinfo_file file{};
     size_t size{sizeof(file)};
 
     if (!query(pid, KERN_PROC_CWD, &file, size) || size <= offsetof(kinfo_file, kf_path)) {
-        return {};
+        return std::nullopt;
     }
 
-    return QString::fromLocal8Bit(file.kf_path);
+    if (file.kf_path[0]) {
+        return QString::fromLocal8Bit(file.kf_path);
+    }
+
+    if ((file.kf_status & KF_ATTR_VALID) && file.kf_un.kf_file.kf_file_nlink == 0) {
+        return QString{};
+    }
+
+    return std::nullopt;
 }
 
 QString executable(pid_t pid)
@@ -217,9 +225,29 @@ pid_t groupMember(pid_t group, pid_t session)
     return -1;
 }
 #else
-QString directory(pid_t pid)
+std::optional<QString> directory(pid_t pid)
 {
-    return QFileInfo(QStringLiteral("/proc/%1/cwd").arg(pid)).symLinkTarget();
+    const QFileInfo cwd{QStringLiteral("/proc/%1/cwd").arg(pid)};
+    const QString path = cwd.symLinkTarget();
+
+    if (path.isEmpty()) {
+        return std::nullopt;
+    }
+
+    // Linux appends " (deleted)" to unlinked paths. A directory can also have that name.
+    if (path.endsWith(QLatin1String(" (deleted)"))) {
+        std::error_code error;
+
+        if (std::filesystem::hard_link_count(cwd.filesystemFilePath(), error) == 0) {
+            return QString{};
+        }
+
+        if (error) {
+            return std::nullopt;
+        }
+    }
+
+    return path;
 }
 
 QString executable(pid_t pid)

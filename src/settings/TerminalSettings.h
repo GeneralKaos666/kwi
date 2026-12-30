@@ -6,6 +6,7 @@
 #include "TerminalPreferences.h"
 
 #include <KConfigWatcher>
+#include <QFont>
 #include <QString>
 #include <QStringList>
 #include <QtQmlIntegration/qqmlintegration.h>
@@ -23,6 +24,7 @@ class TerminalSettings : public TerminalPreferences
     Q_PROPERTY(bool useSystemFont READ useSystemFont WRITE setUseSystemFont NOTIFY useSystemFontChanged)
     Q_PROPERTY(QString fontFamily READ fontFamily WRITE setFontFamily NOTIFY fontFamilyChanged)
     Q_PROPERTY(qreal fontPointSize READ fontPointSize WRITE setFontPointSize NOTIFY fontPointSizeChanged)
+    Q_PROPERTY(QFont terminalFont READ terminalFont NOTIFY terminalFontChanged)
     Q_PROPERTY(QString colorScheme READ colorScheme WRITE setColorScheme NOTIFY colorSchemeChanged)
     Q_PROPERTY(qreal backgroundOpacity READ backgroundOpacity WRITE setBackgroundOpacity NOTIFY backgroundOpacityChanged)
     Q_PROPERTY(int scrollbackLines READ scrollbackLines WRITE setScrollbackLines NOTIFY scrollbackLinesChanged)
@@ -39,6 +41,7 @@ public:
 
     [[nodiscard]] QString fontFamily() const;
     [[nodiscard]] qreal fontPointSize() const;
+    [[nodiscard]] QFont terminalFont() const;
     [[nodiscard]] qreal backgroundOpacity() const;
     [[nodiscard]] int scrollbackLines() const;
     [[nodiscard]] QString titleFormat() const;
@@ -65,9 +68,11 @@ public:
     Q_INVOKABLE void resetBehaviorDefaults();
 
     [[nodiscard]] Q_INVOKABLE QString titleFormatError(const QString &value) const;
+    [[nodiscard]] Q_INVOKABLE bool validFontOptions(const QString &options) const;
     [[nodiscard]] Q_INVOKABLE QString previewTitleFormat(const QString &value, bool remote = false) const;
 
 Q_SIGNALS:
+    void terminalFontChanged();
     void fixedWidthFontsChanged();
     void defaultsStateChanged();
 
@@ -76,12 +81,12 @@ protected:
     void usrRead() override;
 
 private:
-    void refreshFixedWidthFonts();
+    void invalidateFixedWidthFonts();
     [[nodiscard]] bool canResetGroup(const QString &name) const;
     void resetGroupDefaults(const QString &name);
 
     KConfigWatcher::Ptr m_watcher{};
-    QStringList m_fixedWidthFonts{};
+    mutable QStringList m_fixedWidthFonts{};
 };
 
 }

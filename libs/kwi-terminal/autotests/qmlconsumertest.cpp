@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Eike Hein <hein@kde.org>
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
+#include <QAccessible>
+#include <QAccessibleEvent>
 #include <QByteArray>
 #include <QChar>
 #include <QCoreApplication>
@@ -20,12 +22,14 @@
 #include <QQmlProperty>
 #include <QQuickItem>
 #include <QQuickWindow>
+#include <QScopeGuard>
 #include <QSignalSpy>
 #include <QString>
 #include <QStringList>
 #include <QStringLiteral>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QTestAccessibility>
 #include <QUrl>
 #include <QVariant>
 #include <QVariantMap>
@@ -91,6 +95,7 @@ private Q_SLOTS:
     void invalidLaunchConfiguration_data();
     void invalidLaunchConfiguration();
     void deferredPasteUsesOriginSession();
+    void visualBell();
 
 private:
     std::unique_ptr<QObject> session(const QVariantMap &properties = {});
@@ -312,6 +317,38 @@ void ConsumerTest::deferredPasteUsesOriginSession()
     QVERIFY(history(other.get()).isEmpty());
     process.reset();
     QVERIFY(origin.isNull());
+}
+
+// The terminal announces bells even when the flash is disabled.
+void ConsumerTest::visualBell()
+{
+    auto process = session();
+    QVERIFY(process);
+    QQuickWindow window;
+    auto control = terminal(process.get(), window);
+    QVERIFY(control);
+    auto *flash = control->findChild<QQuickItem *>(QStringLiteral("visualBell"));
+    QVERIFY(flash);
+
+    QTestAccessibility::initialize();
+    const auto accessibilityCleanup = qScopeGuard(&QTestAccessibility::cleanup);
+    QTestAccessibility::clearEvents();
+    const auto announcements = [] {
+        return std::ranges::count(QTestAccessibility::events(), QAccessible::Announcement, &QAccessibleEvent::type);
+    };
+
+    QVERIFY(QMetaObject::invokeMethod(process.get(), "bell"));
+    QVERIFY(flash->isVisible());
+    QCOMPARE(announcements(), 1);
+    QTRY_VERIFY(!flash->isVisible());
+
+    QVERIFY(QQmlProperty::write(control.get(), QStringLiteral("visualBell"), false));
+    QVERIFY(QMetaObject::invokeMethod(process.get(), "bell"));
+    QVERIFY(!flash->isVisible());
+    QCOMPARE(announcements(), 2);
+
+    QVERIFY(QMetaObject::invokeMethod(process.get(), "bell"));
+    QCOMPARE(announcements(), 2);
 }
 
 int main(int argc, char **argv)

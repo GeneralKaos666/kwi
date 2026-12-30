@@ -25,6 +25,9 @@ include:
 
 .suse_tumbleweed_qt6next:
   before_script: !reference [.suse_tumbleweed_qt6stable, before_script]
+  # Drop this rule once the openSUSE image includes Qt::ImhTerminal.
+  rules:
+    - when: never
 
 freebsd150_qt611:
   before_script:
@@ -46,7 +49,11 @@ freebsd150_qt611:
       weston --backend=headless --renderer=pixman --fake-seat --no-config \
         --idle-time=0 --width=1280 --height=1024 --socket=wayland-0 &
       kwi_weston_pid=$!
-      trap 'kill "$kwi_weston_pid" 2>/dev/null || true; wait "$kwi_weston_pid" 2>/dev/null || true; rm -rf -- "$kwi_wayland_runtime"' EXIT
+      trap '
+        kill "$kwi_weston_pid" 2>/dev/null || true
+        wait "$kwi_weston_pid" 2>/dev/null || true
+        rm -rf -- "$kwi_wayland_runtime"
+      ' EXIT
 
       for ((kwi_wayland_attempt = 0; kwi_wayland_attempt < 100; ++kwi_wayland_attempt)); do
         test -S "$WAYLAND_DISPLAY" && break

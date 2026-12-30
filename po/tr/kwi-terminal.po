@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 15:09+0000\n"
-"PO-Revision-Date: 2026-11-22 19:07+0300\n"
+"POT-Creation-Date: 2026-12-27 21:11+0000\n"
+"PO-Revision-Date: 2026-12-24 17:57+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -15,27 +15,27 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:88
+#: libs/kwi-terminal/src/declarative/Terminal.qml:96
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal: %1"
 msgstr "Uçbirim: %1"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:88
+#: libs/kwi-terminal/src/declarative/Terminal.qml:96
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal"
 msgstr "Uçbirim"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:89
+#: libs/kwi-terminal/src/declarative/Terminal.qml:97
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal output and command input."
 msgstr "Uçbirim çıktısı ve komut girişi"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:137
+#: libs/kwi-terminal/src/declarative/Terminal.qml:145
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal bell"
@@ -77,44 +77,44 @@ msgstr "Bir uçbirim oluşturulamadı: %1"
 #: libs/kwi-terminal/src/process/HostProcess.cpp:303
 #, kde-format
 msgid "Could not start the host terminal query."
-msgstr "Makine uçbirim sorgusu başlatılamadı."
+msgstr "Ana bilgisayar uçbirim sorgusu başlatılamadı."
 
 #: libs/kwi-terminal/src/process/HostProcess.cpp:303
 #, kde-format
 msgid "Could not start a host helper: %1"
-msgstr "Bir makine yardımcısı başlatılamadı: %1"
+msgstr "Ana bilgisayar yardımcısı başlatılamadı: %1"
 
 #: libs/kwi-terminal/src/process/HostProcess.cpp:309
 #, kde-format
 msgid "Could not find the system shell on the host."
-msgstr "Makinede sistem kabuğu bulunamadı."
+msgstr "Ana bilgisayar üzerinde sistem kabuğu bulunamadı."
 
 #: libs/kwi-terminal/src/process/HostProcess.cpp:310
 #, kde-format
 msgid "Could not find the terminal command on the host: %1"
-msgstr "Makinede uçbirim komutu bulunamadı: %1"
+msgstr "Ana bilgisayar üzerinde uçbirim komutu bulunamadı: %1"
 
-#: libs/kwi-terminal/src/process/HostProcess.cpp:354
+#: libs/kwi-terminal/src/process/HostProcess.cpp:357
 #, kde-format
 msgid "Could not start the host terminal command: %1"
-msgstr "Makine uçbirim komutu başlatılamadı: %1"
+msgstr "Ana bilgisayar uçbirim komutu başlatılamadı: %1"
 
-#: libs/kwi-terminal/src/process/NativeProcess.cpp:142
+#: libs/kwi-terminal/src/process/NativeProcess.cpp:151
 #, kde-format
 msgid "Could not find executable: %1"
 msgstr "Yürütülebilir bulunamadı: %1"
 
-#: libs/kwi-terminal/src/process/NativeProcess.cpp:183
+#: libs/kwi-terminal/src/process/NativeProcess.cpp:193
 #, kde-format
 msgid "Could not run the terminal command: %1"
 msgstr "Uçbirim komutu çalıştırılamadı: %1"
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:68
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:90
 #, kde-format
 msgid "A terminal process is already running."
 msgstr "Hâlihazırda bir uçbirim süreci çalışıyor."
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:169
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:191
 #, kde-format
 msgid ""
 "The terminal input queue is full. Wait for the running program before "
@@ -123,60 +123,60 @@ msgstr ""
 "Uçbirim giriş kuyruğu tümüyle dolu. Daha fazla metin yapıştırmadan önce "
 "çalışan programın sonlanmasını bekleyin."
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:200
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:222
 #, kde-format
 msgid "Could not write to the terminal: %1"
 msgstr "Uçbirime yazılamadı: %1"
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:281
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:303
 #, kde-format
 msgid "Could not resize the terminal: %1"
 msgstr "Uçbirim yeniden boyutlandırılamadı: %1"
 
-#: libs/kwi-terminal/src/ProcessLaunch.cpp:41
+#: libs/kwi-terminal/src/ProcessLaunch.cpp:45
 #, kde-format
 msgid "A terminal's initial directory must be an absolute path."
 msgstr "Bir uçbirimin başlangıç dizini mutlak bir yol olmalıdır."
 
-#: libs/kwi-terminal/src/ProcessLaunch.cpp:47
+#: libs/kwi-terminal/src/ProcessLaunch.cpp:51
 #, kde-format
 msgid "The command contains a null character."
 msgstr "Komutta bir boş karakter var."
 
-#: libs/kwi-terminal/src/ProcessLaunch.cpp:59
-#: libs/kwi-terminal/src/ProcessLaunch.cpp:64
-#: libs/kwi-terminal/src/Session.cpp:223
+#: libs/kwi-terminal/src/ProcessLaunch.cpp:63
+#: libs/kwi-terminal/src/ProcessLaunch.cpp:68
+#: libs/kwi-terminal/src/Session.cpp:230
 #, kde-format
 msgid "The terminal environment contains an invalid assignment."
 msgstr "Uçbirim ortamı, geçersiz bir atama içeriyor."
 
-#: libs/kwi-terminal/src/Session.cpp:30
+#: libs/kwi-terminal/src/Session.cpp:39
 #, kde-format
 msgid "Could not allocate terminal state."
 msgstr "Uçbirim için durum ayrılamadı."
 
-#: libs/kwi-terminal/src/Session.cpp:32
+#: libs/kwi-terminal/src/Session.cpp:41
 #, kde-format
 msgid "Could not capture terminal render state."
 msgstr "Uçbirim oluşturma durumu yakalanamadı."
 
-#: libs/kwi-terminal/src/Session.cpp:42 libs/kwi-terminal/src/Session.cpp:264
+#: libs/kwi-terminal/src/Session.cpp:51 libs/kwi-terminal/src/Session.cpp:270
 #: libs/kwi-terminal/src/TerminalAccessible.cpp:146
 #, kde-format
 msgid "Terminal"
 msgstr "Uçbirim"
 
-#: libs/kwi-terminal/src/Session.cpp:388
+#: libs/kwi-terminal/src/Session.cpp:403
 #, kde-format
 msgid "Program '%1' crashed."
 msgstr "“%1” programı çöktü."
 
-#: libs/kwi-terminal/src/Session.cpp:671
+#: libs/kwi-terminal/src/Session.cpp:746
 #, kde-format
 msgid "Could not resize the terminal."
 msgstr "Uçbirim yeniden boyutlandırılamadı."
 
-#: libs/kwi-terminal/src/Session.cpp:694
+#: libs/kwi-terminal/src/Session.cpp:769
 #, kde-format
 msgid "The terminal could not process output."
 msgstr "Uçbirim çıktıyı işleyemedi."
@@ -215,34 +215,34 @@ msgstr[1] "%1 eşleşme"
 msgid "Could not search terminal history"
 msgstr "Uçbirim geçmişinde arama yapılamadı."
 
-#: libs/kwi-terminal/src/TitleFormat.cpp:22
+#: libs/kwi-terminal/src/TitleFormat.cpp:36
 #, kde-format
 msgid "Enter a title format."
 msgstr "Bir başlık biçimi girin."
 
-#: libs/kwi-terminal/src/TitleFormat.cpp:28
+#: libs/kwi-terminal/src/TitleFormat.cpp:42
 #, kde-format
 msgid "Title formats can contain at most 256 characters."
 msgstr "Başlık biçimleri en çok 256 karakter içerebilir."
 
-#: libs/kwi-terminal/src/TitleFormat.cpp:41
+#: libs/kwi-terminal/src/TitleFormat.cpp:59
 #, kde-format
 msgid "Title formats cannot contain control characters."
 msgstr "Başlık biçimlerinde denetim karakterleri bulunamaz."
 
-#: libs/kwi-terminal/src/TitleFormat.cpp:56
+#: libs/kwi-terminal/src/TitleFormat.cpp:74
 #, kde-format
 msgid "Close each placeholder with }. Use {{ and }} for literal braces."
 msgstr ""
 "Her bir yer tutucusunu “}” ile kapatın. Düz ayraçlar için “{{” ve “}}” "
 "kullanın."
 
-#: libs/kwi-terminal/src/TitleFormat.cpp:93
+#: libs/kwi-terminal/src/TitleFormat.cpp:111
 #, kde-format
 msgid "Unknown title placeholder: {%1}"
 msgstr "Bilinmeyen başlık yer tutucusu: “{%1}”"
 
-#: libs/kwi-terminal/src/TitleFormat.cpp:101
+#: libs/kwi-terminal/src/TitleFormat.cpp:119
 #, kde-format
 msgid "Use }} for a literal closing brace."
 msgstr "Düz kapatma ayracı olarak “}}” kullanın."

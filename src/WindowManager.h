@@ -5,32 +5,43 @@
 
 #include "settings/LaunchSettings.h"
 
+#include <QHash>
 #include <QList>
 #include <QObject>
 #include <QPointer>
 #include <QString>
+#include <QUuid>
 #include <QVariantMap>
 #include <QtQmlIntegration/qqmlintegration.h>
 #include <memory>
+#include <optional>
 
 class QQuickWindow;
+class QQuickItem;
 class QQmlApplicationEngine;
 
-Q_MOC_INCLUDE("SessionModel.h")
+Q_MOC_INCLUDE("TabModel.h")
+Q_MOC_INCLUDE("TerminalTab.h")
 Q_MOC_INCLUDE("TerminalSession.h")
+Q_MOC_INCLUDE("PaneNode.h")
+Q_MOC_INCLUDE(<QQuickItem>)
 
 namespace Kwi
 {
 class TerminalSettings;
 class TerminalPresets;
 class TerminalPaletteModel;
-class SessionModel;
+class TabModel;
 class TerminalSession;
+class TerminalTab;
+class PaneNode;
 
 struct LaunchOptions {
-    LaunchRequest launch;
+    LaunchRequest launch{};
     QString presetName{};
     QString title{};
+    std::optional<Qt::Edge> splitEdge{};
+    QUuid targetId{};
     bool hold{false};
     bool newTab{false};
     bool fullscreen{false};
@@ -41,7 +52,8 @@ class WindowManager final : public QObject
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Window managers are provided by the application.")
-    Q_PROPERTY(Kwi::TerminalSession *draggedSession READ draggedSession NOTIFY draggedSessionChanged)
+    Q_PROPERTY(Kwi::TerminalTab *draggedTab READ draggedTab NOTIFY dragChanged)
+    Q_PROPERTY(Kwi::PaneNode *draggedPane READ draggedPane NOTIFY dragChanged)
 
 public:
     WindowManager(TerminalSettings *settings, TerminalPresets *presets, TerminalPaletteModel *palettes, QObject *parent = nullptr);
@@ -49,51 +61,83 @@ public:
 
     QQuickWindow *launch(const LaunchOptions &options);
     [[nodiscard]] int count() const;
-    [[nodiscard]] SessionModel *sessions(const QQuickWindow *window) const;
+    [[nodiscard]] TabModel *tabs(const QQuickWindow *window) const;
+    [[nodiscard]] Q_INVOKABLE QQuickItem *paneContent(Kwi::PaneNode *pane);
+    Q_INVOKABLE void detachPane(Kwi::TabModel *source, Kwi::TerminalSession *session);
 
-    [[nodiscard]] TerminalSession *draggedSession() const;
-    [[nodiscard]] Q_INVOKABLE QString beginTabDrag(Kwi::SessionModel *source, Kwi::TerminalSession *session);
-    [[nodiscard]] Q_INVOKABLE bool acceptsTabDrag(const QString &token) const;
-    Q_INVOKABLE bool dropTab(const QString &token, Kwi::SessionModel *destination, int insertionIndex);
-    Q_INVOKABLE void finishTabDrag(const QString &token, int action);
+    [[nodiscard]] TerminalTab *draggedTab() const;
+    [[nodiscard]] PaneNode *draggedPane() const;
+    [[nodiscard]] Q_INVOKABLE QString beginTabDrag(Kwi::TabModel *source, Kwi::TerminalTab *tab);
+    [[nodiscard]] Q_INVOKABLE QString beginPaneDrag(Kwi::TabModel *source, Kwi::TerminalSession *session);
+    [[nodiscard]] Q_INVOKABLE bool acceptsDrag(const QString &token) const;
+    [[nodiscard]] Q_INVOKABLE bool acceptsPaneDrop(const QString &token, Kwi::TabModel *destination, Kwi::TerminalSession *target) const;
+    Q_INVOKABLE bool dropTab(const QString &token, Kwi::TabModel *destination, int insertionIndex);
+    Q_INVOKABLE bool dropPane(const QString &token, Kwi::TabModel *destination, Kwi::TerminalSession *target, Qt::Edge edge);
+    Q_INVOKABLE void finishDrag(const QString &token, int action);
 
 Q_SIGNALS:
-    void draggedSessionChanged();
+    void dragChanged();
+    void presetActionsChanged();
 
 private:
     class WindowContext;
+
+    struct Drag {
+        enum class Drop {
+            None,
+            BeforeTab,
+            AppendTab,
+            Pane
+        };
+
+        QString token;
+        QPointer<TabModel> source;
+        QPointer<TerminalTab> tab;
+        QPointer<PaneNode> pane;
+        // A destroyed leaf must not turn a pane drag into a whole-tab drag.
+        bool draggingPane{false};
+        bool finishing{false};
+
+        Drop drop{Drop::None};
+        QPointer<TabModel> destination;
+        QPointer<TerminalTab> targetTab;
+        QPointer<PaneNode> targetPane;
+        Qt::Edge edge{};
+
+        [[nodiscard]] bool hasValidSource() const;
+        [[nodiscard]] TerminalTab *dropOnTabBar() const;
+        [[nodiscard]] TerminalTab *dropOnPane() const;
+    };
+
     [[nodiscard]] WindowContext *createWindow();
     void initializeWindow(WindowContext *context);
-    [[nodiscard]] WindowContext *contextForSessions(const SessionModel *sessionModel) const;
+    [[nodiscard]] WindowContext *contextForTabs(const TabModel *tabModel) const;
     void activate(WindowContext *context, bool fullscreen = false);
     void setActiveWindow(QQuickWindow *window);
-    void detach(WindowContext *source, TerminalSession *session);
-    void completeTabDrop(const QString &token);
-    void clearTabDrag();
+    void detach(WindowContext *source, TerminalTab *tab);
+    [[nodiscard]] QString beginDrag(TabModel *source, TerminalTab *tab, PaneNode *pane);
+    Drag takeDrag();
+    void completeDrop(const Drag &drag);
     void disposeWindow(WindowContext *context);
     void updateProgress();
+    void updatePresetActions();
     void requestQuit(WindowContext *context, bool force);
-    void cancelQuit(const SessionModel *source);
+    void cancelQuit(const TabModel *source);
     [[nodiscard]] QList<QPointer<TerminalSession>> sessionSnapshot() const;
 
     TerminalSettings *m_settings;
     TerminalPresets *m_presets;
     TerminalPaletteModel *m_palettes;
     std::unique_ptr<QQmlApplicationEngine> m_engine;
+    QHash<QString, QObject *> m_presetActions{};
+    QHash<PaneNode *, QQuickItem *> m_paneContents{};
     QList<WindowContext *> m_windows{};
     QPointer<QQuickWindow> m_activeWindow{};
     QVariantMap m_lastProgress{};
 
-    QString m_dragToken{};
-    QPointer<SessionModel> m_dragSource{};
-    QPointer<TerminalSession> m_draggedSession{};
-    QPointer<SessionModel> m_dropDestination{};
-    QPointer<TerminalSession> m_dropBeforeSession{};
-    bool m_dropAtEnd{false};
-    bool m_dropRecorded{false};
-    bool m_dragFinishing{false};
+    Drag m_drag{};
 
     quint64 m_quitRequestSerial{0};
-    QPointer<SessionModel> m_quitRequester{};
+    QPointer<TabModel> m_quitRequester{};
 };
 }

@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <QColor>
 #include <QElapsedTimer>
+#include <QList>
 #include <QObject>
 #include <QPointer>
 #include <QProcess>
@@ -163,8 +164,9 @@ class KWI_TERMINAL_EXPORT Session : public QObject
      * \readonly
      * The last known local working directory. It is initially empty and is set to
      * the launch directory when start() accepts a launch. Later updates use shell
-     * integration and process information when available. Remote directories
-     * reported by an SSH session do not replace this local path.
+     * integration and process information when available. The path is cleared
+     * if the process reports a deleted directory. Remote directories reported
+     * by an SSH session do not replace this local path.
      */
     Q_PROPERTY(QString workingDirectory READ workingDirectory NOTIFY workingDirectoryChanged)
     /*!
@@ -312,7 +314,7 @@ class KWI_TERMINAL_EXPORT Session : public QObject
     /*!
      * \qmlproperty enumeration Session::progressState
      * \readonly
-     * The progress state reported by the terminal process.
+     * The progress state reported with OSC 9;4.
      *
      * \value Session.None No progress is being reported.
      * \value Session.Normal Work is progressing.
@@ -320,16 +322,66 @@ class KWI_TERMINAL_EXPORT Session : public QObject
      * \value Session.Indeterminate Work is in progress without a known percentage.
      * \value Session.Paused Work is paused.
      *
-     * \sa progressPercent
+     * \sa progressPercent, programStatus
      */
     Q_PROPERTY(ProgressState progressState READ progressState NOTIFY progressChanged)
     /*!
      * \qmlproperty int Session::progressPercent
      * \readonly
-     * The progress percentage reported by the process, from 0 to 100, or -1
-     * when unknown. Interpret it together with progressState.
+     * The percentage reported with OSC 9;4, from 0 to 100, or -1 if unknown.
+     *
+     * \sa progressState, programProgressPercent
      */
     Q_PROPERTY(int progressPercent READ progressPercent NOTIFY progressChanged)
+    /*!
+     * \qmlproperty enumeration Session::programStatus
+     * \readonly
+     * The program's status as reported with OSC 7501. Only reports without
+     * a task ID set this property.
+     *
+     * \value Session.NoProgramStatus No status is available.
+     * \value Session.ProgramIdle The program is waiting for its next instruction.
+     * \value Session.ProgramWorking The program is running a task.
+     * \value Session.ProgramDone The result is ready.
+     * \value Session.ProgramBlocked The program needs user input to continue.
+     * \value Session.ProgramError The program reported an error.
+     *
+     * A new shell prompt (OSC 133;A) or process exit clears the status unless
+     * it is ProgramDone or ProgramError. These are cleared when the terminal
+     * gains focus or the user types or pastes text.
+     *
+     * A new report replaces the previous one. Starting a new process or
+     * calling resetTerminal() clears all reports.
+     *
+     * \sa programStatusKind, programStatusMessage, programProgressPercent, progressState
+     */
+    Q_PROPERTY(ProgramStatus programStatus READ programStatus NOTIFY programStatusChanged)
+    /*!
+     * \qmlproperty enumeration Session::programStatusKind
+     * \readonly
+     * The type of input requested when \l programStatus is ProgramBlocked.
+     *
+     * \value Session.Unspecified The program did not specify the type of input.
+     * \value Session.Permission The program needs the user's approval.
+     * \value Session.Question The program is waiting for an answer.
+     * \value Session.Authentication The user needs to authenticate.
+     */
+    Q_PROPERTY(ProgramStatusKind programStatusKind READ programStatusKind NOTIFY programStatusChanged)
+    /*!
+     * \qmlproperty string Session::programStatusMessage
+     * \readonly
+     * The message sent with \l programStatus, or an empty string.
+     * This is untrusted program output. Display it as plain text.
+     */
+    Q_PROPERTY(QString programStatusMessage READ programStatusMessage NOTIFY programStatusChanged)
+    /*!
+     * \qmlproperty int Session::programProgressPercent
+     * \readonly
+     * The percentage reported with \l programStatus (OSC 7501), from 0 to 100,
+     * or -1 if unknown. A program can report progress while working or waiting
+     * for input. This value is independent of \l progressPercent (OSC 9;4).
+     */
+    Q_PROPERTY(int programProgressPercent READ programProgressPercent NOTIFY programStatusChanged)
 
 public:
     enum class State {
@@ -350,6 +402,24 @@ public:
         Paused
     };
     Q_ENUM(ProgressState)
+
+    enum class ProgramStatus {
+        NoProgramStatus,
+        ProgramIdle,
+        ProgramWorking,
+        ProgramDone,
+        ProgramBlocked,
+        ProgramError
+    };
+    Q_ENUM(ProgramStatus)
+
+    enum class ProgramStatusKind {
+        Unspecified,
+        Permission,
+        Question,
+        Authentication
+    };
+    Q_ENUM(ProgramStatusKind)
 
     explicit Session(QObject *parent = nullptr);
     ~Session() override;
@@ -432,6 +502,10 @@ public:
     void setSilenceSeconds(int seconds);
     [[nodiscard]] ProgressState progressState() const;
     [[nodiscard]] int progressPercent() const;
+    [[nodiscard]] ProgramStatus programStatus() const;
+    [[nodiscard]] ProgramStatusKind programStatusKind() const;
+    [[nodiscard]] QString programStatusMessage() const;
+    [[nodiscard]] int programProgressPercent() const;
 
     /*!
      * \qmlmethod bool Session::sendInput(string text)
@@ -488,6 +562,7 @@ public:
 
     // Private C++ integration.
     [[nodiscard]] SessionEvents *events();
+    [[nodiscard]] const QList<GhosttyQt::ProgramStatus> &programStatuses() const;
     /** Copy the launch configuration and start it. */
     bool start(const TerminalLaunch &launch, int masterFd = -1);
     bool attachTeletype(int masterFd);
@@ -558,10 +633,12 @@ Q_SIGNALS:
      */
     void silenceDetected();
     void progressChanged();
+    void programStatusChanged();
     /*!
      * \qmlsignal Session::bell()
      * Emitted when the process requests a terminal bell. The embedding application
-     * chooses how to notify the user. \l Terminal provides a visual bell.
+     * chooses how to notify the user. \l Terminal provides a
+     * \l {Terminal::visualBell}{visual bell}.
      */
     void bell();
     /*!
@@ -578,7 +655,8 @@ private:
 
     void setState(State newState);
     void finish(int code, QProcess::ExitStatus status = QProcess::NormalExit);
-    void updateProgress();
+    void updateStatus();
+    void acknowledgeProgramStatus();
     void refreshSessionMetadata();
     void reportError(const QString &message);
     [[nodiscard]] QString observedDirectory() const;
@@ -614,6 +692,7 @@ private:
     bool m_readOnly{false};
     qreal m_zoomOffset{0};
     GhosttyQt::Progress m_progress;
+    QList<GhosttyQt::ProgramStatus> m_programStatuses;
     int m_columns{80};
     int m_rows{24};
     QSize m_cellPixels;

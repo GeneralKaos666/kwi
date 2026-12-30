@@ -16,13 +16,15 @@ ecm_add_test(hostprocessprotocoltest.cpp
 target_compile_definitions(hostprocessprotocoltest PRIVATE QT_NO_KEYWORDS)
 ecm_add_test(outputsavejobtest.cpp LINK_LIBRARIES kwi-terminal ghostty-qt Qt6::Test KF6::CoreAddons)
 ecm_add_test(sessiontest.cpp LINK_LIBRARIES kwi-terminal Qt6::Test)
-set_tests_properties(ptyprocesstest hostprocessprotocoltest outputsavejobtest sessiontest
+ecm_add_test(terminalcolorstest.cpp LINK_LIBRARIES kwi-terminal Qt6::Test)
+set_tests_properties(ptyprocesstest hostprocessprotocoltest outputsavejobtest sessiontest terminalcolorstest
     PROPERTIES TIMEOUT 60
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 set_tests_properties(ptyprocesstest PROPERTIES LABELS "integration;process")
 set_tests_properties(hostprocessprotocoltest PROPERTIES LABELS "unit;process")
 set_tests_properties(outputsavejobtest PROPERTIES LABELS "integration;storage")
 set_tests_properties(sessiontest PROPERTIES LABELS "integration;terminal;process")
+set_tests_properties(terminalcolorstest PROPERTIES LABELS "unit;terminal")
 
 ecm_add_test(accessibilitytest.cpp LINK_LIBRARIES kwi-terminal ghostty-qt Qt6::Test KF6::I18n)
 ecm_add_test(clipboardtest.cpp LINK_LIBRARIES kwi-terminal ghostty-qt Qt6::Test)

@@ -16,7 +16,7 @@ import org.kde.kwi.terminal
     Set \l session to a \l Session to display its contents. The session must be
     started explicitly. Configure fonts, colors and input behavior through \l view.
 
-    Terminal provides a scrollbar, a visual bell and a keyboard
+    Terminal provides a scrollbar, an optional visual bell and a keyboard
     selection cursor. It forwards context menu, link activation and paste
     confirmation requests to the embedding application.
 */
@@ -42,6 +42,14 @@ FocusScope {
         Whether to show the scrollbar beside the terminal view. The default is true.
     */
     property bool showScrollBar: true
+
+    /*!
+        \qmlproperty bool Terminal::visualBell
+        Whether to flash the terminal border when the \l {Session::bell()}{bell}
+        rings. The default is true. Disabling the flash doesn't affect
+        accessibility announcements.
+    */
+    property bool visualBell: true
 
     /*!
         \qmlmethod size Terminal::sizeForGrid(int columns, int rows)
@@ -120,7 +128,7 @@ FocusScope {
         color: "transparent"
         border.color: Kirigami.Theme.highlightColor
         border.width: 2
-        visible: bellPulse.running
+        visible: root.visualBell && bellPulse.running
         Accessible.ignored: true
 
         Timer {
@@ -176,10 +184,20 @@ FocusScope {
         // middle clicks, without setting ScrollBar.pressed.
         onPositionChanged: terminal.scrollTo(position)
 
-        Binding {
-            target: scrollbar
-            property: "position"
-            value: terminal.scrollPosition
+        onPressedChanged: {
+            if (!pressed) {
+                terminal.scrollTo(position);
+            }
+        }
+
+        Connections {
+            target: terminal
+
+            function onScrollChanged(): void {
+                if (!scrollbar.pressed) {
+                    scrollbar.position = terminal.scrollPosition;
+                }
+            }
         }
 
         WheelHandler {

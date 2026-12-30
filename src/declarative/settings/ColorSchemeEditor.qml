@@ -4,6 +4,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick as Quick
 import QtQuick.Controls as Controls
 import QtQuick.Dialogs as Dialogs
 import QtQuick.Layouts
@@ -22,8 +23,12 @@ Controls.Dialog {
     property var originalScheme
     property bool creatingCopy: false
     property color foregroundColor: "white"
-    property var boldForegroundColor
+    property color boldForegroundColor
     property color backgroundColor: "black"
+    property color selectionForegroundColor
+    property color selectionBackgroundColor
+    property color cursorColor
+    property color cursorTextColor
     property var ansi: []
     property var faintColors: ({})
     readonly property var colorNames: [KI18n.i18nc("@label:color", "Black"), KI18n.i18nc("@label:color", "Red"), KI18n.i18nc("@label:color", "Green"), KI18n.i18nc("@label:color", "Yellow"), KI18n.i18nc("@label:color", "Blue"), KI18n.i18nc("@label:color", "Magenta"), KI18n.i18nc("@label:color", "Cyan"), KI18n.i18nc("@label:color", "White")]
@@ -35,14 +40,12 @@ Controls.Dialog {
 
         required property color color
         property string dialogTitle
-        property bool usesNormalColor: false
+        property bool usesDefaultColor: false
 
         signal accepted(color color)
 
-        Accessible.description: usesNormalColor ? KI18n.i18nc("@info:accessibility", "Uses the normal color, %1. Opens a color chooser.", color)
-                                                : KI18n.i18nc("@info:accessibility", "Current color: %1. Opens a color chooser.", color)
-
-        onActiveFocusChanged: if (activeFocus) root.revealControl(this)
+        Accessible.description: usesDefaultColor ? KI18n.i18nc("@info:accessibility", "Uses the default color, %1. Opens a color chooser.", color)
+                                                 : KI18n.i18nc("@info:accessibility", "Current color: %1. Opens a color chooser.", color)
 
         implicitWidth: Kirigami.Units.gridUnit * 3
 
@@ -68,44 +71,56 @@ Controls.Dialog {
         }
     }
 
-    component FaintColorControl: RowLayout {
-        id: faintEntry
+    component OptionalColorControl: RowLayout {
+        id: optionalEntry
 
-        required property string group
+        required property string colorId
         required property string colorName
-        required property color normalColor
-        readonly property bool inherited: root.faintColors[group] == null
+        required property color defaultColor
+        required property color customColor
+        readonly property bool inherited: !customColor.valid
+        readonly property color effectiveColor: inherited ? defaultColor : customColor
+
+        signal accepted(color color)
 
         Layout.maximumWidth: implicitWidth
         spacing: Kirigami.Units.smallSpacing
 
         PaletteColorButton {
-            objectName: "schemeFaint" + faintEntry.group + "Button"
+            objectName: "scheme" + optionalEntry.colorId + "Button"
             Layout.preferredWidth: colorForm.colorColumnWidth
-            color: root.faintColor(faintEntry.group, faintEntry.normalColor)
-            dialogTitle: faintEntry.colorName
-            usesNormalColor: faintEntry.inherited
+            color: optionalEntry.effectiveColor
+            dialogTitle: optionalEntry.colorName
+            usesDefaultColor: optionalEntry.inherited
             Accessible.name: dialogTitle
-            Controls.ToolTip.text: KI18n.i18nc("@info:tooltip", "Uses the normal color")
-            Controls.ToolTip.visible: hovered && usesNormalColor
+            Controls.ToolTip.text: KI18n.i18nc("@info:tooltip", "Uses the default color")
+            Controls.ToolTip.visible: hovered && usesDefaultColor
             Controls.ToolTip.delay: Kirigami.Units.toolTipDelay
 
-            onAccepted: color => root.setFaintColor(faintEntry.group, color)
+            onAccepted: color => optionalEntry.accepted(color)
         }
 
         Controls.ToolButton {
-            objectName: "schemeResetFaint" + faintEntry.group + "Button"
-            text: KI18n.i18nc("@action:button %1 is a color name", "Use normal color for %1", faintEntry.colorName)
+            objectName: "schemeReset" + optionalEntry.colorId + "Button"
+            text: KI18n.i18nc("@action:button %1 is a color name", "Use default color for %1", optionalEntry.colorName)
             icon.name: "edit-undo"
             display: Controls.AbstractButton.IconOnly
-            enabled: !faintEntry.inherited
+            enabled: !optionalEntry.inherited
             Controls.ToolTip.text: text
             Controls.ToolTip.visible: hovered
             Controls.ToolTip.delay: Kirigami.Units.toolTipDelay
 
-            onActiveFocusChanged: if (activeFocus) root.revealControl(this)
-            onClicked: root.setFaintColor(faintEntry.group, null)
+            onClicked: optionalEntry.accepted(new Quick.color())
         }
+    }
+
+    component FaintColorControl: OptionalColorControl {
+        required property string group
+
+        colorId: "Faint" + group
+        customColor: root.faintColors[group] ?? new Quick.color()
+
+        onAccepted: color => root.setFaintColor(group, color.valid ? color : null)
     }
 
     component AnsiColorRow: RowLayout {
@@ -141,7 +156,7 @@ Controls.Dialog {
         FaintColorControl {
             group: "Color" + colorEntry.colorIndex
             colorName: root.faintColorNames[colorEntry.colorIndex]
-            normalColor: root.ansi.length === 16 ? root.ansi[colorEntry.colorIndex] : "black"
+            defaultColor: root.ansi.length === 16 ? root.ansi[colorEntry.colorIndex] : "black"
         }
     }
 
@@ -157,6 +172,10 @@ Controls.Dialog {
         foregroundColor = scheme.foreground;
         boldForegroundColor = scheme.boldForeground;
         backgroundColor = scheme.background;
+        selectionForegroundColor = scheme.selectionForeground;
+        selectionBackgroundColor = scheme.selectionBackground;
+        cursorColor = scheme.cursor;
+        cursorTextColor = scheme.cursorText;
         ansi = scheme.ansi;
         faintColors = scheme.faintColors;
         root.terminalPalettes.clearError();
@@ -169,8 +188,8 @@ Controls.Dialog {
         ansi = updated;
     }
 
-    function faintColor(group: string, normalColor: color): color {
-        return faintColors[group] ?? normalColor;
+    function faintColor(group: string, defaultColor: color): color {
+        return faintColors[group] ?? defaultColor;
     }
 
     function setFaintColor(group: string, value: var): void {
@@ -179,16 +198,11 @@ Controls.Dialog {
         faintColors = updated;
     }
 
-    function revealControl(item: Item): void {
-        const position = item.mapToItem(editorContent, 0, 0);
-        editorPage.ensureVisible(item,
-                               position.x - item.x + editorPage.leftPadding,
-                               position.y - item.y + editorPage.topPadding);
-    }
-
     function save(): void {
         const copy = creatingCopy || !originalScheme.editable;
-        if (root.terminalPalettes.saveScheme(originalScheme.id, nameField.text, foregroundColor, backgroundColor, ansi, boldForegroundColor, copy, faintColors))
+        if (root.terminalPalettes.saveScheme(originalScheme.id, nameField.text, foregroundColor, backgroundColor,
+                                             ansi, boldForegroundColor, copy, faintColors, cursorColor, cursorTextColor,
+                                             selectionForegroundColor, selectionBackgroundColor))
             accept();
     }
 
@@ -235,13 +249,9 @@ Controls.Dialog {
     onRejected: root.terminalPalettes.clearError()
 
     contentItem: Kirigami.ScrollablePage {
-        id: editorPage
-
         padding: Kirigami.Units.largeSpacing
 
         ColumnLayout {
-            id: editorContent
-
             spacing: Kirigami.Units.largeSpacing
 
             Kirigami.InlineMessage {
@@ -279,7 +289,37 @@ Controls.Dialog {
                         text: KI18n.i18nc("@info color scheme preview. Keep the shell command syntax intact.", "user@host:~/Documents $ echo \"Hello, world\"")
                         color: root.foregroundColor
                         font.family: root.appSettings.fontFamily
+                        font.features: root.appSettings.terminalFont.features
                         elide: Text.ElideRight
+                    }
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        Layout.maximumWidth: implicitWidth
+                        spacing: Kirigami.Units.largeSpacing
+
+                        Controls.Label {
+                            objectName: "schemePreviewBold"
+                            Layout.fillWidth: true
+                            text: KI18n.i18nc("@info color scheme preview", "Bold text")
+                            color: root.boldForegroundColor.valid ? root.boldForegroundColor : root.foregroundColor
+                            font.family: root.appSettings.fontFamily
+                            font.features: root.appSettings.terminalFont.features
+                            font.bold: true
+                            elide: Text.ElideRight
+                        }
+
+                        Controls.Label {
+                            Layout.fillWidth: true
+                            text: KI18n.i18nc("@info color scheme preview", "Selected text")
+                            color: selectionForeground.effectiveColor
+                            background: Rectangle {
+                                color: selectionBackground.effectiveColor
+                            }
+                            font.family: root.appSettings.fontFamily
+                            font.features: root.appSettings.terminalFont.features
+                            elide: Text.ElideRight
+                        }
                     }
 
                     GridLayout {
@@ -297,6 +337,7 @@ Controls.Dialog {
                                 text: KI18n.i18nc("@info short color sample", "Aa")
                                 color: index < 16 ? root.ansi[index] : root.faintColor("Color" + (index - 16), root.ansi[index - 16])
                                 font.family: root.appSettings.fontFamily
+                                font.features: root.appSettings.terminalFont.features
                                 font.bold: index >= 8 && index < 16
                                 Accessible.name: index < 8 ? root.colorNames[index] : index < 16 ? root.brightColorNames[index - 8] : root.faintColorNames[index - 16]
                             }
@@ -323,7 +364,6 @@ Controls.Dialog {
                     Layout.fillWidth: true
                     maximumLength: 80
 
-                    onActiveFocusChanged: if (activeFocus) root.revealControl(this)
                     onAccepted: root.save()
                 }
 
@@ -338,11 +378,21 @@ Controls.Dialog {
                     onAccepted: color => root.foregroundColor = color
                 }
 
+                OptionalColorControl {
+                    Kirigami.FormData.label: KI18n.i18nc("@label:color", "Bold text:")
+                    colorId: "BoldForeground"
+                    colorName: KI18n.i18nc("@label:color", "Bold Text")
+                    defaultColor: root.foregroundColor
+                    customColor: root.boldForegroundColor
+
+                    onAccepted: color => root.boldForegroundColor = color
+                }
+
                 FaintColorControl {
                     Kirigami.FormData.label: KI18n.i18nc("@label:color", "Faint text:")
                     group: "Foreground"
                     colorName: KI18n.i18nc("@label:color", "Faint Text")
-                    normalColor: root.foregroundColor
+                    defaultColor: root.foregroundColor
                 }
 
                 PaletteColorButton {
@@ -360,7 +410,51 @@ Controls.Dialog {
                     Kirigami.FormData.label: KI18n.i18nc("@label:color", "Faint background:")
                     group: "Background"
                     colorName: KI18n.i18nc("@label:color", "Faint Background")
-                    normalColor: root.backgroundColor
+                    defaultColor: root.backgroundColor
+                }
+
+                OptionalColorControl {
+                    id: selectionForeground
+
+                    Kirigami.FormData.label: KI18n.i18nc("@label:color", "Selection text:")
+                    colorId: "SelectionForeground"
+                    colorName: KI18n.i18nc("@label:color", "Selection Text")
+                    defaultColor: root.palette.active.highlightedText
+                    customColor: root.selectionForegroundColor
+
+                    onAccepted: color => root.selectionForegroundColor = color
+                }
+
+                OptionalColorControl {
+                    id: selectionBackground
+
+                    Kirigami.FormData.label: KI18n.i18nc("@label:color", "Selection background:")
+                    colorId: "SelectionBackground"
+                    colorName: KI18n.i18nc("@label:color", "Selection Background")
+                    defaultColor: root.palette.active.highlight
+                    customColor: root.selectionBackgroundColor
+
+                    onAccepted: color => root.selectionBackgroundColor = color
+                }
+
+                OptionalColorControl {
+                    Kirigami.FormData.label: KI18n.i18nc("@label:color", "Cursor:")
+                    colorId: "Cursor"
+                    colorName: KI18n.i18nc("@label:color", "Cursor")
+                    defaultColor: root.foregroundColor
+                    customColor: root.cursorColor
+
+                    onAccepted: color => root.cursorColor = color
+                }
+
+                OptionalColorControl {
+                    Kirigami.FormData.label: KI18n.i18nc("@label:color", "Text under cursor:")
+                    colorId: "CursorText"
+                    colorName: KI18n.i18nc("@label:color", "Text Under Cursor")
+                    defaultColor: root.backgroundColor
+                    customColor: root.cursorTextColor
+
+                    onAccepted: color => root.cursorTextColor = color
                 }
 
                 Kirigami.Separator {

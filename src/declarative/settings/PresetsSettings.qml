@@ -178,25 +178,12 @@ SettingsPage {
                         onClicked: root.openEditor()
                     }
 
-                    Controls.ToolButton {
-                        id: presetMenuButton
-
+                    SettingsMenuButton {
                         objectName: "presetActionsButton"
                         text: KI18n.i18nc("@action:button", "More Preset Actions")
-                        icon.name: "overflow-menu"
-                        display: Controls.AbstractButton.IconOnly
-                        down: pressed || presetMenu.visible
-                        Controls.ToolTip.text: text
-                        Controls.ToolTip.visible: hovered && !presetMenu.visible
-                        Controls.ToolTip.delay: Kirigami.Units.toolTipDelay
 
-                        onClicked: presetMenu.open()
-
-                        Controls.Menu {
-                            id: presetMenu
-
+                        menu: Controls.Menu {
                             objectName: "presetActionsMenu"
-                            y: presetMenuButton.height
 
                             Controls.MenuItem {
                                 text: KI18n.i18nc("@action:inmenu", "Duplicate…")

@@ -7,7 +7,6 @@
 #include "settings/LaunchSettings.h"
 #include "settings/TerminalSettings.h"
 #include <QDir>
-#include <QFont>
 #include <QStringList>
 #include <QStringView>
 #include <array>
@@ -102,10 +101,7 @@ QVariant property(const TerminalSession *session, const QString &name)
     }
 
     if (name == u"Font") {
-        QFont font{settings->fontFamily()};
-        font.setPointSizeF(settings->fontPointSize());
-
-        return font;
+        return settings->terminalFont();
     }
 
     if (name == u"ColorScheme") {

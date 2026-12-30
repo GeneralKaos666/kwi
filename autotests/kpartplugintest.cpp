@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Eike Hein <hein@kde.org>
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
 #include <KLocalizedString>
 #include <KParts/ReadOnlyPart>
 #include <KPluginFactory>
@@ -142,17 +142,18 @@ void KwiPartPluginTest::multipleInstancesAndChildTeardown()
     m_children.removeAll(secondPid);
 }
 
-// Deleting a Part leaves the caller's PTY and child available for further input.
+// Attaching and deleting a Part preserve the caller's PTY and KWI_SESSION_ID.
 void KwiPartPluginTest::callerOwnedPty()
 {
     QTemporaryDir directory{QDir{QDir::tempPath()}.canonicalPath() + QStringLiteral("/kpartplugintest-XXXXXX")};
     QVERIFY(directory.isValid());
     const QString output{directory.filePath(QStringLiteral("received-input"))};
     KPtyProcess process;
+    process.setEnv(QStringLiteral("KWI_SESSION_ID"), QStringLiteral("caller-owned"));
     process.setProgram(QStringLiteral("/bin/sh"),
                        {QStringLiteral("-c"),
-                        QStringLiteral("IFS= read -r line; printf '%s\\n' \"$line\" > \"$1\"; "
-                                       "IFS= read -r line; printf '%s\\n' \"$line\" >> \"$1\"; exec sleep 30"),
+                        QStringLiteral("IFS= read -r line; printf '%s\\n' \"$KWI_SESSION_ID\" \"$line\" > \"$1\"; "
+                                       "IFS= read -r line; printf '%s\\n' \"$KWI_SESSION_ID\" \"$line\" >> \"$1\"; exec sleep 30"),
                         QStringLiteral("external-pty"),
                         output});
     process.setPtyChannels(KPtyProcess::AllChannels);
@@ -177,11 +178,11 @@ void KwiPartPluginTest::callerOwnedPty()
 
         return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray{};
     };
-    QTRY_COMPARE(received(), QByteArray("caller-owned 水\n"));
+    QTRY_COMPARE(received(), QByteArray("caller-owned\ncaller-owned 水\n"));
     delete part;
     const QByteArray callerInput{"after detach\n"};
     QCOMPARE(process.pty()->write(callerInput), callerInput.size());
-    QTRY_COMPARE(received(), QByteArray("caller-owned 水\nafter detach\n"));
+    QTRY_COMPARE(received(), QByteArray("caller-owned\ncaller-owned 水\ncaller-owned\nafter detach\n"));
     process.kill();
     QVERIFY(process.waitForFinished(5000));
 }

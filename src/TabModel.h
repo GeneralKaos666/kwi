@@ -14,6 +14,7 @@
 #include <optional>
 
 Q_MOC_INCLUDE("TerminalSession.h")
+Q_MOC_INCLUDE("TerminalTab.h")
 
 namespace Kwi
 {
@@ -21,29 +22,33 @@ struct LaunchRequest;
 class TerminalSettings;
 class TerminalPresets;
 class TerminalSession;
+class TerminalTab;
+class PaneNode;
 
-class SessionModel final : public QAbstractListModel
+class TabModel final : public QAbstractListModel
 {
     Q_OBJECT
     QML_ELEMENT
-    QML_UNCREATABLE("Session models are provided by the application.")
+    QML_UNCREATABLE("Tab models are provided by the application.")
     Q_PROPERTY(int count READ count NOTIFY countChanged)
     Q_PROPERTY(int currentIndex READ currentIndex WRITE setCurrentIndex NOTIFY currentIndexChanged)
-    Q_PROPERTY(Kwi::TerminalSession *currentSession READ currentSession NOTIFY currentIndexChanged)
+    Q_PROPERTY(Kwi::TerminalTab *currentTab READ currentTab NOTIFY currentIndexChanged)
+    Q_PROPERTY(Kwi::TerminalSession *currentSession READ currentSession NOTIFY currentSessionChanged)
 
 public:
     enum Roles {
-        SessionRole = Qt::UserRole + 1
+        TabRole = Qt::UserRole + 1
     };
 
     enum class CloseScope {
         Session,
+        Tab,
         Window,
         Application
     };
     Q_ENUM(CloseScope)
 
-    SessionModel(TerminalSettings *settings, TerminalPresets *presets, QObject *parent = nullptr);
+    TabModel(TerminalSettings *settings, TerminalPresets *presets, QObject *parent = nullptr);
 
     [[nodiscard]] int rowCount(const QModelIndex &parent = {}) const override;
     [[nodiscard]] QVariant data(const QModelIndex &index, int role) const override;
@@ -52,34 +57,48 @@ public:
     [[nodiscard]] int count() const;
     [[nodiscard]] int currentIndex() const;
     void setCurrentIndex(int index);
+    [[nodiscard]] TerminalTab *currentTab() const;
     [[nodiscard]] TerminalSession *currentSession() const;
-    [[nodiscard]] Q_INVOKABLE int indexOf(Kwi::TerminalSession *session) const;
+    [[nodiscard]] Q_INVOKABLE Kwi::TerminalTab *tabAt(int index) const;
+    [[nodiscard]] Q_INVOKABLE Kwi::TerminalTab *tabForSession(Kwi::TerminalSession *session) const;
+    [[nodiscard]] Q_INVOKABLE int indexOfTab(Kwi::TerminalTab *tab) const;
+    [[nodiscard]] Q_INVOKABLE int indexOfSession(Kwi::TerminalSession *session) const;
+    Q_INVOKABLE void activateSession(Kwi::TerminalSession *session);
     [[nodiscard]] Q_INVOKABLE QVariantList entries() const;
     [[nodiscard]] QList<QPointer<TerminalSession>> sessionSnapshot() const;
 
-    bool launchSession(const LaunchRequest &request, const QString &presetName = {}, bool hold = false, const QString &title = {});
+    bool launchTab(const LaunchRequest &request, const QString &presetName = {}, bool hold = false, const QString &title = {});
     void adoptSession(TerminalSession *session, int index = -1);
-    [[nodiscard]] TerminalSession *takeSession(int index);
+    void adoptTab(TerminalTab *tab, int index = -1);
+    [[nodiscard]] TerminalTab *takeTab(int index);
+    [[nodiscard]] PaneNode *takePane(TerminalSession *session);
+    bool adoptPane(PaneNode *pane, TerminalSession *target, Qt::Edge edge);
+    bool splitPane(TerminalSession *target, Qt::Edge edge, const LaunchRequest &request, const QString &presetName = {}, bool hold = false);
+    Q_INVOKABLE bool splitPane(Qt::Edge edge);
+    Q_INVOKABLE void movePaneToTab(Kwi::TerminalSession *session);
+    Q_INVOKABLE void closePane(Kwi::TerminalSession *session);
 
-    Q_INVOKABLE void newSession();
-    Q_INVOKABLE bool newSessionWithPreset(const QString &name);
+    Q_INVOKABLE void newTab();
+    Q_INVOKABLE bool newTabWithPreset(const QString &name);
     Q_INVOKABLE void newWindow();
     Q_INVOKABLE void closeApplication(bool force = false);
-    Q_INVOKABLE void detachSession(int index);
-    Q_INVOKABLE void moveSession(int from, int to);
+    Q_INVOKABLE void detachTab(int index);
+    Q_INVOKABLE void moveTab(int from, int to);
     Q_INVOKABLE void activateLastUsed(bool reverse = false);
     void finishHistoryTraversal();
 
     Q_INVOKABLE void confirmClose(quint64 requestId, bool doNotAskAgain = false);
     Q_INVOKABLE void cancelClose(quint64 requestId = 0);
-    Q_INVOKABLE void closeSession(int index);
+    Q_INVOKABLE void closeTab(int index);
     Q_INVOKABLE void closeAll(bool force = false);
     void requestCloseConfirmation(CloseScope scope, TerminalSession *session = nullptr);
 
 Q_SIGNALS:
     void countChanged();
     void currentIndexChanged();
-    void closeConfirmationRequested(quint64 requestId, Kwi::SessionModel::CloseScope scope, const QString &title);
+    void currentSessionChanged();
+    void currentTabStatusChanged();
+    void closeConfirmationRequested(quint64 requestId, Kwi::TabModel::CloseScope scope, const QString &title);
     void closeConfirmationCancelled(quint64 requestId);
     void closeRequestCancelled();
     void allClosed();
@@ -87,22 +106,30 @@ Q_SIGNALS:
     void sessionRemoved(Kwi::TerminalSession *session);
     void newWindowRequested(const QString &presetName, const QString &contextDirectory);
     void quitRequested(bool force);
-    void detachRequested(Kwi::TerminalSession *session);
+    void detachRequested(Kwi::TerminalTab *tab);
 
 private:
     struct CloseRequest {
         quint64 id{0};
         CloseScope scope{CloseScope::Session};
         QPointer<TerminalSession> session{};
+        QPointer<TerminalTab> tab{};
     };
 
-    void eraseSession(TerminalSession *session);
+    void eraseTab(TerminalTab *tab);
+    void removeTab(TerminalTab *tab);
     void removeSession(TerminalSession *session);
+    void closeProcesses(const QList<TerminalSession *> &sessions);
+    void watchSession(TerminalSession &session);
+    void clearVisibleUnreadOutput();
+    void unwatchSession(TerminalSession *session);
+    void closeTab(TerminalTab *tab, bool force);
+    void checkAllClosed();
 
     TerminalSettings *m_settings;
     TerminalPresets *m_presets;
-    QList<TerminalSession *> m_sessions{};
-    QList<TerminalSession *> m_activationHistory{};
+    QList<TerminalTab *> m_tabs{};
+    QList<TerminalTab *> m_activationHistory{};
     QList<QPointer<TerminalSession>> m_closing{};
     std::optional<CloseRequest> m_pendingClose;
     quint64 m_closeRequestSerial{0};

@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Eike Hein <hein@kde.org>
 # SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
 
-File=TerminalPreferences.kcfg
+File=kwi.kcfg
 ClassName=TerminalPreferences
 NameSpace=Kwi
 Inherits=KCoreConfigSkeleton

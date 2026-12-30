@@ -13,13 +13,13 @@ import org.kde.kwi
 RowLayout {
     id: root
 
-    required property SessionModel sessions
+    required property TabModel tabModel
     property WindowManager dragController: null
     property int position: Controls.TabBar.Header
     property real outerPadding: 0
     property bool showStatusIcons: true
     readonly property int count: tabBar.count
-    readonly property int currentIndex: sessions.currentIndex
+    readonly property int currentIndex: tabModel.currentIndex
     readonly property ListView view: tabBar.contentItem as ListView
     readonly property bool overflowing: count * Kirigami.Units.gridUnit * 4 > width
 
@@ -31,7 +31,7 @@ RowLayout {
         if (!current)
             return 0;
 
-        return dragHelper.local && dragHelper.tab === current ? dragHelper.tabX : current.x - view.contentX;
+        return tabDrag.local && tabDrag.button === current ? tabDrag.tabX : current.x - view.contentX;
     }
     readonly property real selectedTabLeft: viewportLeft + Math.max(0, Math.min(view.width, currentTabX))
     readonly property real selectedTabRight: viewportLeft + Math.max(0, Math.min(view.width, currentTabX + (tabBar.currentItem ? tabBar.currentItem.width : 0)))
@@ -41,107 +41,26 @@ RowLayout {
     readonly property real occupiedRight: occupiedLeft + view.contentWidth
 
     signal activated(int index)
-    signal contextRequested(TerminalSession session)
+    signal contextRequested(TerminalTab tab)
     signal renameRequested(int index)
     signal newTabRequested
 
     objectName: "terminalTabs"
     spacing: 0
 
-    onEnabledChanged: {
-        if (!enabled && dragHelper.local)
-            dragHelper.finish(Qt.IgnoreAction);
-    }
-
     // The drag must survive removal of its source tab delegate.
-    Item {
-        id: dragHelper
+    TabDrag {
+        id: tabDrag
 
-        objectName: "terminalTabDrag"
-        visible: false
-
-        property string token: ""
-        property var preview: null
-        property TerminalTabButton tab: null
-        property point hotSpot
-        property point pointerPosition
-        property bool exporting: false
-        readonly property bool local: tab !== null && !exporting
-        readonly property real tabX: tab ? Math.max(0, Math.min(root.view.width - tab.width, pointerPosition.x - hotSpot.x)) : 0
-
-        onTabChanged: {
-            if (!tab && token.length > 0 && !exporting)
-                finish(Qt.IgnoreAction);
-        }
-
-        Drag.source: dragHelper
-        Drag.dragType: Drag.Automatic
-        Drag.supportedActions: Qt.MoveAction
-        Drag.proposedAction: Qt.MoveAction
-        Drag.mimeData: ({ "application/x-kwi-terminal-tab": token })
-
-        Drag.onDragFinished: action => finish(action)
-
-        function finish(action: int): void {
-            root.dragController.finishTabDrag(token, action);
-            token = "";
-            tab = null;
-            exporting = false;
-            dragHelper.Drag.imageSource = "";
-            preview = null;
-        }
-
-        function start(button: Item, session: TerminalSession, hotSpot: point, scenePosition: point): void {
-            const token = root.dragController.beginTabDrag(root.sessions, session);
-
-            if (token.length === 0)
-                return;
-
-            dragHelper.token = token;
-            dragHelper.hotSpot = hotSpot;
-            tab = button;
-            move(scenePosition);
-        }
-
-        function release(button: Item, accepted: bool): void {
-            if (tab !== button || !local)
-                return;
-
-            const dropped = accepted && root.dragController.dropTab(token, root.sessions, tabDrop.insertionIndex);
-            finish(dropped ? Qt.MoveAction : Qt.IgnoreAction);
-        }
-
-        function move(scenePosition: point): void {
-            if (!local)
-                return;
-
-            pointerPosition = root.view.mapFromItem(null, scenePosition);
-            const centerX = pointerPosition.x - hotSpot.x + tab.width / 2;
-            const centerY = pointerPosition.y - hotSpot.y + tab.height / 2;
-            const margin = 2 * tab.height;
-
-            if (centerX >= 0 && centerX <= root.view.width && centerY >= -margin && centerY <= root.view.height + margin)
-                return;
-
-            exporting = true;
-            tab.grabToImage(result => {
-                if (!dragHelper.tab || !dragHelper.tab.dragGestureActive || !root.enabled) {
-                    dragHelper.finish(Qt.IgnoreAction);
-                    return;
-                }
-
-                dragHelper.preview = result;
-                dragHelper.Drag.imageSource = result.url;
-                dragHelper.Drag.hotSpot = dragHelper.hotSpot;
-                dragHelper.Drag.active = true;
-            });
-        }
+        windowManager: root.dragController
+        tabModel: root.tabModel
+        viewport: root.view
     }
 
     Shortcut {
         sequence: "Escape"
-        enabled: dragHelper.local
-        onActivated: dragHelper.finish(Qt.IgnoreAction)
+        enabled: tabDrag.local
+        onActivated: tabDrag.finish(Qt.IgnoreAction)
     }
 
     function scrollTabs(distance: real): void {
@@ -172,11 +91,13 @@ RowLayout {
         background: null
         Layout.fillWidth: true
         Layout.fillHeight: true
-        Layout.topMargin: position === Controls.TabBar.Header ? root.outerPadding : -root.outerPadding
-        Layout.bottomMargin: -Layout.topMargin
+        // Keep the outer inset from being rounded to a whole logical pixel.
+        Layout.preferredHeight: Math.ceil(implicitHeight - root.outerPadding) + root.outerPadding
+        Layout.topMargin: position === Controls.TabBar.Footer ? -root.outerPadding : 0
+        Layout.bottomMargin: position === Controls.TabBar.Header ? -root.outerPadding : 0
         clip: true
         position: root.position
-        currentIndex: root.sessions.currentIndex
+        currentIndex: root.tabModel.currentIndex
         contentItem.objectName: "terminalTabList"
 
         Binding {
@@ -190,10 +111,27 @@ RowLayout {
         implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset, contentItem.implicitHeight + topPadding + bottomPadding)
         contentHeight: availableHeight
 
+        // Use Qt's clip rounding for the outer margin.
+        Item {
+            parent: tabBar
+            width: parent.width
+            height: root.outerPadding
+            y: root.position === Controls.TabBar.Header ? 0 : parent.height - height
+            z: 2
+            clip: true
+
+            Rectangle {
+                y: -parent.y
+                width: tabBar.width
+                height: tabBar.height
+                color: root.Kirigami.Theme.backgroundColor
+            }
+        }
+
         readonly property real tabWidth: Math.max(Kirigami.Units.gridUnit * 4, Math.min(Kirigami.Units.gridUnit * 14, width / Math.max(1, count)))
 
         function revealCurrent(): void {
-            setCurrentIndex(root.sessions.currentIndex);
+            setCurrentIndex(root.tabModel.currentIndex);
 
             if (currentIndex >= 0)
                 root.view.positionViewAtIndex(currentIndex, ListView.Contain);
@@ -213,7 +151,7 @@ RowLayout {
         onWidthChanged: Qt.callLater(revealCurrent)
 
         Connections {
-            target: root.sessions
+            target: root.tabModel
 
             function onCurrentIndexChanged(): void {
                 tabBar.revealCurrent();
@@ -244,22 +182,26 @@ RowLayout {
         Keys.onPressed: event => event.accepted = navigateKey(event.key)
 
         Repeater {
-            model: root.sessions
+            model: root.tabModel
 
             delegate: TerminalTabButton {
                 id: tabButton
 
                 width: tabBar.tabWidth
                 height: tabBar.availableHeight
+                outerPadding: root.outerPadding
+                // Keep the native background height exact at fractional scales.
+                topInset: root.position === Controls.TabBar.Header ? height - root.height : 0
+                bottomInset: root.position === Controls.TabBar.Footer ? root.outerPadding : 0
                 showStatusIcons: root.showStatusIcons
-                checked: index === root.sessions.currentIndex
+                checked: index === root.tabModel.currentIndex
                 draggable: root.dragController !== null
-                dragging: dragHelper.Drag.active && dragHelper.tab === tabButton
-                readonly property bool moving: dragHelper.local && dragHelper.tab === tabButton
+                dragging: tabDrag.Drag.active && tabDrag.button === tabButton
+                readonly property bool moving: tabDrag.local && tabDrag.button === tabButton
                 z: moving ? 1 : 0
 
                 transform: Translate {
-                    x: tabButton.moving ? dragHelper.tabX - tabButton.x + root.view.contentX : 0
+                    x: tabButton.moving ? tabDrag.tabX - tabButton.x + root.view.contentX : 0
                 }
 
                 // Carry the toolbar surface behind the moving tab's styled background.
@@ -280,6 +222,7 @@ RowLayout {
 
                         if ((event.supportedActions & Qt.CopyAction) !== 0
                             && !event.formats.includes("application/x-kwi-terminal-tab")
+                            && !event.formats.includes("application/x-kwi-terminal-pane")
                             && (event.hasText || event.hasUrls || event.formats.includes("application/vnd.portal.filetransfer"))) {
                             event.accept(Qt.CopyAction);
                         }
@@ -296,12 +239,12 @@ RowLayout {
                 }
 
                 onClicked: root.activated(index)
-                onCloseRequested: root.sessions.closeSession(index)
-                onContextRequested: root.contextRequested(session)
+                onCloseRequested: root.tabModel.closeTab(index)
+                onContextRequested: root.contextRequested(tab)
                 onRenameRequested: root.renameRequested(index)
-                onDragRequested: (hotSpot, scenePosition) => dragHelper.start(tabButton, session, hotSpot, scenePosition)
-                onDragMoved: scenePosition => dragHelper.move(scenePosition)
-                onDragReleased: accepted => dragHelper.release(tabButton, accepted)
+                onDragRequested: (hotSpot, scenePosition) => tabDrag.start(tabButton, hotSpot, scenePosition)
+                onDragMoved: scenePosition => tabDrag.move(scenePosition)
+                onDragReleased: accepted => tabDrag.release(tabButton, accepted, tabDrop.insertionIndex)
                 onNavigationRequested: key => tabBar.navigateKey(key)
             }
         }
@@ -329,16 +272,17 @@ RowLayout {
             }
         }
 
-        MouseArea {
+        Item {
             parent: root.view
             width: Math.max(0, Math.min(root.view.width, root.occupiedLeft))
             height: root.view.height
-            acceptedButtons: Qt.LeftButton
 
-            onDoubleClicked: root.newTabRequested()
+            TapHandler {
+                onDoubleTapped: root.newTabRequested()
+            }
         }
 
-        DropArea {
+        TerminalDropArea {
             id: tabDrop
 
             objectName: "terminalTabDropArea"
@@ -347,11 +291,32 @@ RowLayout {
             parent: root.view
             anchors.fill: parent
             z: 2
-            keys: ["application/x-kwi-terminal-tab"]
 
-            readonly property real pointerX: dragHelper.local ? dragHelper.pointerPosition.x : drag.x
-            readonly property bool reordering: containsDrag || dragHelper.local
+            readonly property real pointerX: tabDrag.local ? tabDrag.pointerPosition.x : drag.x
+            readonly property bool reordering: containsDrag || tabDrag.local
             readonly property int insertionIndex: insertionAt(pointerX)
+            readonly property TerminalTab hoveredTab: {
+                if (!containsDrag)
+                    return null;
+
+                const x = drag.x + root.view.contentX;
+
+                for (let index = 0; index < root.count; ++index) {
+                    const button = tabBar.itemAt(index) as TerminalTabButton;
+
+                    if (button && x >= button.x && x < button.x + button.width)
+                        return button.tab;
+                }
+
+                return null;
+            }
+
+            onHoveredTabChanged: {
+                transferHoverTimer.stop();
+
+                if (hoveredTab && hoveredTab !== root.tabModel.currentTab)
+                    transferHoverTimer.start();
+            }
 
             function insertionAt(position: real): int {
                 for (let index = 0; index < root.count; ++index) {
@@ -379,13 +344,13 @@ RowLayout {
             readonly property int scrollDirection: !reordering || !root.overflowing ? 0 : pointerX < Kirigami.Units.gridUnit ? -1 : pointerX > width - Kirigami.Units.gridUnit ? 1 : 0
 
             onEntered: event => {
-                event.accepted = root.dragController !== null && root.dragController.acceptsTabDrag(event.getDataAsString("application/x-kwi-terminal-tab"));
+                event.accepted = root.dragController !== null && root.dragController.acceptsDrag(dragToken(event));
             }
 
             onDropped: event => {
                 event.accepted = false;
 
-                if (root.dragController !== null && root.dragController.dropTab(event.getDataAsString("application/x-kwi-terminal-tab"), root.sessions, insertionAt(event.x)))
+                if (root.dragController !== null && root.dragController.dropTab(dragToken(event), root.tabModel, insertionAt(event.x)))
                     event.accept(Qt.MoveAction);
             }
 
@@ -400,6 +365,19 @@ RowLayout {
             }
 
             Timer {
+                id: transferHoverTimer
+
+                interval: 800 // Matches the file/text tab hover delay above.
+
+                onTriggered: {
+                    const index = root.tabModel.indexOfTab(tabDrop.hoveredTab);
+
+                    if (index >= 0)
+                        root.activated(index);
+                }
+            }
+
+            Timer {
                 interval: 60
                 repeat: true
                 running: tabDrop.scrollDirection !== 0
@@ -408,14 +386,15 @@ RowLayout {
             }
         }
 
-        MouseArea {
+        Item {
             parent: root.view
             x: Math.max(0, Math.min(root.view.width, root.occupiedRight))
             width: root.view.width - x
             height: root.view.height
-            acceptedButtons: Qt.LeftButton
 
-            onDoubleClicked: root.newTabRequested()
+            TapHandler {
+                onDoubleTapped: root.newTabRequested()
+            }
         }
     }
 

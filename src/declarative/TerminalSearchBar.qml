@@ -18,6 +18,7 @@ Controls.ToolBar {
     property alias text: findField.text
 
     signal closeRequested()
+    signal queryEdited(string query)
 
     Keys.onEscapePressed: root.closeRequested()
 
@@ -37,10 +38,13 @@ Controls.ToolBar {
 
     function search(forward: bool): void {
         findTimer.stop();
+        queryEdited(findField.text);
 
-        if (findField.text.length > 0)
+        if (terminal && findField.text.length > 0)
             terminal.find(findField.text, forward);
     }
+
+    onTerminalChanged: cancelPendingSearch()
 
     Connections {
         target: root.terminal
@@ -63,13 +67,13 @@ Controls.ToolBar {
             id: findField
 
             objectName: "findField"
-            matchCount: root.terminal.searchMatchCount
+            matchCount: root.terminal ? root.terminal.searchMatchCount : -1
             // The status padding depends on width, so exclude it from implicitWidth.
             implicitWidth: Kirigami.Units.gridUnit * 24
             Layout.fillWidth: true
             placeholderText: KI18n.i18nc("@info:placeholder", "Find in terminal…")
             Accessible.name: KI18n.i18nc("@label:textbox", "Find in terminal")
-            Accessible.description: root.terminal.searchStatus
+            Accessible.description: (root.terminal ? root.terminal.searchStatus : "")
             Accessible.searchEdit: true
             Kirigami.Theme.colorSet: Kirigami.Theme.View
             Kirigami.Theme.inherit: false
@@ -81,11 +85,14 @@ Controls.ToolBar {
             rightPadding: root.mirrored ? padding : feedback.width + padding + Kirigami.Units.smallSpacing
 
             onTextEdited: {
+                root.queryEdited(text);
+
                 if (text.length > 0) {
                     findTimer.restart();
                 } else {
                     findTimer.stop();
-                    root.terminal.clearSearch();
+                    if (root.terminal)
+                        root.terminal.clearSearch();
                 }
             }
 
@@ -109,7 +116,7 @@ Controls.ToolBar {
 
                     Layout.fillWidth: true
                     Layout.minimumWidth: 0
-                    text: root.terminal.searchStatus
+                    text: (root.terminal ? root.terminal.searchStatus : "")
                     textFormat: Text.PlainText
                     font: findField.font
                     color: findField.color
@@ -129,7 +136,7 @@ Controls.ToolBar {
 
                 Controls.BusyIndicator {
                     objectName: "searchProgress"
-                    running: root.terminal.searchBusy
+                    running: root.terminal && root.terminal.searchBusy
                     implicitWidth: Kirigami.Units.iconSizes.smallMedium
                     implicitHeight: implicitWidth
                     Accessible.name: KI18n.i18nc("@info:accessibility", "Searching terminal output")

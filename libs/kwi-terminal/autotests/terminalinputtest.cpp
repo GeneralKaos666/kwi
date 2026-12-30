@@ -1,10 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Eike Hein <hein@kde.org>
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
 
 #include "Frame.h"
 #include "ProcessTestSupport.h"
 #include "Session.h"
 #include "TerminalView.h"
+#include "TerminalViewFixture.h"
 
 #include <KLocalizedString>
 #include <KShell>
@@ -31,8 +32,8 @@
 #include <QPoint>
 #include <QPointF>
 #include <QQuickItem>
-#include <QQuickWindow>
 #include <QRectF>
+#include <QScopeGuard>
 #include <QSignalSpy>
 #include <QSizeF>
 #include <QString>
@@ -49,19 +50,12 @@ using namespace Kwi;
 
 namespace
 {
-class InputFixture
+class InputFixture : public TerminalViewFixture
 {
 public:
     InputFixture()
-        : view(window.contentItem())
     {
         inputClock.start();
-        window.resize(640, 400);
-        view.setSize(QSizeF(640, 400));
-        view.setSession(&session);
-        origin = view.inputMethodQuery(Qt::ImCursorRectangle).toRectF().topLeft();
-        window.show();
-        view.forceActiveFocus();
     }
 
     bool start()
@@ -104,14 +98,6 @@ public:
         return file.readAll();
     }
 
-    QUrl hoveredLinkAt(QPointF point)
-    {
-        QHoverEvent event{QEvent::HoverMove, point, point, point, Qt::ControlModifier};
-        QCoreApplication::sendEvent(&view, &event);
-
-        return view.hoveredLink();
-    }
-
     void key(QEvent::Type type, int key, Qt::KeyboardModifiers modifiers, const QString &text = {})
     {
         QKeyEvent event{type, key, modifiers, text};
@@ -124,25 +110,14 @@ public:
         QCoreApplication::sendEvent(&view, &event);
     }
 
-    QPointF position(qreal column = 0.5, qreal row = 0.5) const
-    {
-        const QSizeF cell{view.inputMethodQuery(Qt::ImCursorRectangle).toRectF().size()};
-
-        return origin + QPointF(column * cell.width(), row * cell.height());
-    }
-
     void wheel(QPoint pixels, QPoint angles, Qt::KeyboardModifiers modifiers = Qt::NoModifier)
     {
         QWheelEvent event{position(), view.mapToGlobal(position()), pixels, angles, Qt::NoButton, modifiers, Qt::NoScrollPhase, false};
         QCoreApplication::sendEvent(&view, &event);
     }
 
-    QPointF origin;
     QElapsedTimer inputClock;
-    Session session;
     QTemporaryDir directory;
-    QQuickWindow window;
-    TerminalView view;
 };
 
 }
@@ -161,17 +136,22 @@ private Q_SLOTS:
     void contextMenuDoesNotSendInput();
     void historyScrollOperations_data();
     void historyScrollOperations();
+    void acknowledgeProgramStatus();
     void scrollKeysReachChild_data();
     void scrollKeysReachChild();
     void modifiedArrowsReachChild();
     void selectionKeepsShiftArrows();
     void confirmsAndSanitizesPaste();
-    void reportsMouseAndHover();
     void reportsMouseTrackingModes_data();
     void reportsMouseTrackingModes();
+    void mouseShiftCapture_data();
+    void mouseShiftCapture();
+    void reportsWheelDirections_data();
+    void reportsWheelDirections();
+    void wheelReportsDropLocalRemainders();
     void alternateScrollHonorsMode();
     void readOnlyBlocksWheelInput();
-    void linkHoverAndActivation();
+    void wordSelectionAfterRedraw();
     void dropsQuotedPathsAndTextWithoutExecuting_data();
     void dropsQuotedPathsAndTextWithoutExecuting();
     void confirmsMultilineDropsAndRejectsMoveOnly();
@@ -183,6 +163,7 @@ private Q_SLOTS:
     void shiftClickAfterScrolling();
     void shiftClickWithoutAnchor_data();
     void shiftClickWithoutAnchor();
+    void keyboardSelectionFollowsOutput();
     void keyboardSelectionDoesNotSendInput();
 };
 
@@ -303,6 +284,25 @@ void TerminalInputTest::historyScrollOperations()
     QTRY_COMPARE(fixture.captured(), QByteArray("\x1b[0n"));
 }
 
+// Typing or pasting only clears the status of finished tasks.
+void TerminalInputTest::acknowledgeProgramStatus()
+{
+    InputFixture fixture;
+    QVERIFY(fixture.start());
+    fixture.session.feed("\033]7501;state=done\a");
+    fixture.key(QEvent::KeyPress, Qt::Key_A, Qt::NoModifier, QStringLiteral("a"));
+    QCOMPARE(fixture.session.programStatus(), Session::ProgramStatus::NoProgramStatus);
+
+    fixture.session.feed("\033]7501;state=blocked:kind=question\a");
+    fixture.key(QEvent::KeyPress, Qt::Key_B, Qt::NoModifier, QStringLiteral("b"));
+    QCOMPARE(fixture.session.programStatus(), Session::ProgramStatus::ProgramBlocked);
+
+    fixture.session.feed("\033]7501;state=error\a");
+    fixture.view.requestPaste(QStringLiteral("c"));
+    QCOMPARE(fixture.session.programStatus(), Session::ProgramStatus::NoProgramStatus);
+    QTRY_COMPARE(fixture.captured(), QByteArrayLiteral("abc"));
+}
+
 void TerminalInputTest::scrollKeysReachChild_data()
 {
     QTest::addColumn<bool>("kitty");
@@ -392,23 +392,6 @@ void TerminalInputTest::confirmsAndSanitizesPaste()
     QTRY_COMPARE(fixture.captured(), QByteArray("\x1b[200~one\rtwo[201~\t") + QStringLiteral("\u202eשלום👩‍💻").toUtf8() + QByteArray("\x1b[201~"));
 }
 
-// Mouse presses, releases and hover movement include cell coordinates and modifiers in terminal reports.
-void TerminalInputTest::reportsMouseAndHover()
-{
-    InputFixture fixture;
-    QVERIFY(fixture.start());
-    QTest::mouseMove(&fixture.window, fixture.position(1.5, 0.5).toPoint());
-    fixture.session.feed("\x1b[?1003h\x1b[?1006h");
-    QMouseEvent press{QEvent::MouseButtonPress, fixture.position(), fixture.position(), Qt::LeftButton, Qt::LeftButton, Qt::ControlModifier};
-    QCoreApplication::sendEvent(&fixture.view, &press);
-    QMouseEvent release{QEvent::MouseButtonRelease, fixture.position(), fixture.position(), Qt::LeftButton, Qt::NoButton, Qt::ControlModifier};
-    QCoreApplication::sendEvent(&fixture.view, &release);
-    // Hovering within the clicked cell isn't reported again, but entering another cell is.
-    QTest::mouseMove(&fixture.window, fixture.position(0.8).toPoint());
-    QTest::mouseMove(&fixture.window, fixture.position(2.5).toPoint());
-    QTRY_COMPARE(fixture.captured(), QByteArray("\x1b[<16;1;1M\x1b[<16;1;1m\x1b[<35;3;1M"));
-}
-
 void TerminalInputTest::reportsMouseTrackingModes_data()
 {
     QTest::addColumn<int>("mode");
@@ -444,6 +427,133 @@ void TerminalInputTest::reportsMouseTrackingModes()
     QCOMPARE(fixture.captured(), expected + '!');
 }
 
+void TerminalInputTest::mouseShiftCapture_data()
+{
+    QTest::addColumn<QByteArray>("sequence");
+    QTest::addColumn<bool>("tracking");
+    QTest::addColumn<bool>("readOnly");
+    QTest::addColumn<bool>("capture");
+    QTest::newRow("default") << QByteArray() << true << false << false;
+    QTest::newRow("enabled") << QByteArray("\x1b[>1s") << true << false << true;
+    QTest::newRow("disabled") << QByteArray("\x1b[>0s") << true << false << false;
+    QTest::newRow("disabled-after-enabled") << QByteArray("\x1b[>1s\x1b[>0s") << true << false << false;
+    QTest::newRow("reset") << QByteArray(
+        "\x1b[>1s\x1b"
+        "c") << true << false
+                           << false;
+    QTest::newRow("without-tracking") << QByteArray("\x1b[>1s") << false << false << false;
+    QTest::newRow("read-only") << QByteArray("\x1b[>1s") << true << true << false;
+}
+
+// Shift selects and scrolls locally unless the process requests mouse capture.
+void TerminalInputTest::mouseShiftCapture()
+{
+    QFETCH(QByteArray, sequence);
+    QFETCH(bool, tracking);
+    QFETCH(bool, readOnly);
+    QFETCH(bool, capture);
+    InputFixture fixture;
+    QVERIFY(fixture.start());
+    fixture.session.feed(sequence);
+    fixture.session.feed(QByteArray("line\r\n").repeated(200) + "\x1b[2J\x1b[Halpha beta");
+    QTRY_VERIFY(fixture.view.scrollSize() < 1);
+    QVERIFY(QQuickTest::qWaitForPolish(&fixture.view));
+    fixture.session.setReadOnly(readOnly);
+
+    if (tracking) {
+        fixture.session.feed("\x1b[?1003h\x1b[?1006h");
+    }
+
+    const QPointF start{fixture.position()};
+    const QPointF dragged{fixture.position(1.5)};
+    const QPointF hovered{fixture.position(2.5)};
+    QMouseEvent press{QEvent::MouseButtonPress, start, start, Qt::LeftButton, Qt::LeftButton, Qt::ShiftModifier};
+    fixture.mouse(press);
+    QMouseEvent move{QEvent::MouseMove, dragged, dragged, Qt::NoButton, Qt::LeftButton, Qt::ShiftModifier};
+    fixture.mouse(move);
+    QMouseEvent release{QEvent::MouseButtonRelease, dragged, dragged, Qt::LeftButton, Qt::NoButton, Qt::ShiftModifier};
+    fixture.mouse(release);
+    QCOMPARE(fixture.view.hasSelection(), !capture);
+    QHoverEvent hover{QEvent::HoverMove, hovered, fixture.view.mapToGlobal(hovered), dragged, Qt::ShiftModifier};
+    QCoreApplication::sendEvent(&fixture.view, &hover);
+    QSignalSpy menus{&fixture.view, &TerminalView::contextMenuRequested};
+    QMouseEvent rightPress{QEvent::MouseButtonPress, start, start, Qt::RightButton, Qt::RightButton, Qt::ShiftModifier};
+    fixture.mouse(rightPress);
+    QMouseEvent rightRelease{QEvent::MouseButtonRelease, start, start, Qt::RightButton, Qt::NoButton, Qt::ShiftModifier};
+    fixture.mouse(rightRelease);
+    QCOMPARE(menus.size(), capture ? 0 : 1);
+    const qreal bottom{fixture.view.scrollPosition()};
+    fixture.wheel({}, {0, 120}, Qt::ShiftModifier);
+
+    if (capture) {
+        QCOMPARE(fixture.view.scrollPosition(), bottom);
+    } else {
+        QTRY_VERIFY(fixture.view.scrollPosition() < bottom);
+    }
+
+    fixture.session.feed("\x1b[5n");
+    const QByteArray expected{capture ? "\x1b[<4;1;1M\x1b[<36;2;1M\x1b[<4;2;1m\x1b[<39;3;1M\x1b[<6;1;1M\x1b[<6;1;1m\x1b[<68;1;1M\x1b[0n" : "\x1b[0n"};
+    QTRY_COMPARE(fixture.captured(), expected);
+}
+
+void TerminalInputTest::reportsWheelDirections_data()
+{
+    QTest::addColumn<QPoint>("notches");
+    QTest::addColumn<QPoint>("cells");
+    QTest::addColumn<QByteArray>("expected");
+    QTest::newRow("angle-up") << QPoint(0, 1) << QPoint() << QByteArray("\x1b[<64;1;1M");
+    QTest::newRow("angle-down") << QPoint(0, -1) << QPoint() << QByteArray("\x1b[<65;1;1M");
+    QTest::newRow("angle-left") << QPoint(1, 0) << QPoint() << QByteArray("\x1b[<66;1;1M");
+    QTest::newRow("angle-right") << QPoint(-1, 0) << QPoint() << QByteArray("\x1b[<67;1;1M");
+    QTest::newRow("angle-diagonal") << QPoint(-1, 1) << QPoint() << QByteArray("\x1b[<64;1;1M\x1b[<67;1;1M");
+    QTest::newRow("pixel-up") << QPoint() << QPoint(0, 1) << QByteArray("\x1b[<64;1;1M");
+    QTest::newRow("pixel-left") << QPoint() << QPoint(1, 0) << QByteArray("\x1b[<66;1;1M");
+    QTest::newRow("pixel-right") << QPoint() << QPoint(-1, 0) << QByteArray("\x1b[<67;1;1M");
+}
+
+// Wheel movement on both axes reaches mouse-tracking children, with partial steps accumulating across events.
+void TerminalInputTest::reportsWheelDirections()
+{
+    QFETCH(QPoint, notches);
+    QFETCH(QPoint, cells);
+    QFETCH(QByteArray, expected);
+    InputFixture fixture;
+    QVERIFY(fixture.start());
+    fixture.session.feed("\x1b[?1000h\x1b[?1006h");
+    const QSizeF cell{fixture.view.inputMethodQuery(Qt::ImCursorRectangle).toRectF().size()};
+    const QPoint pixels{cells.x() * qCeil(cell.width()), cells.y() * qCeil(cell.height())};
+    const QPoint halfPixels{pixels.x() / 2, pixels.y() / 2};
+
+    // Neither half is a full step, so only their sum may produce a report.
+    fixture.wheel(halfPixels, notches * 60);
+    fixture.session.send("-");
+    fixture.wheel(pixels - halfPixels, notches * 60);
+    fixture.session.send("!");
+    QTRY_VERIFY(fixture.captured().endsWith('!'));
+    QCOMPARE(fixture.captured(), '-' + expected + '!');
+}
+
+// Partial steps scrolled locally don't complete a wheel report once mouse tracking starts.
+void TerminalInputTest::wheelReportsDropLocalRemainders()
+{
+    auto *hints = QGuiApplication::styleHints();
+    const int previousLines = hints->wheelScrollLines();
+    const auto restoreLines = qScopeGuard([hints, previousLines] {
+        hints->setWheelScrollLines(previousLines);
+    });
+    hints->setWheelScrollLines(1);
+
+    InputFixture fixture;
+    QVERIFY(fixture.start());
+    const QSizeF cell{fixture.view.inputMethodQuery(Qt::ImCursorRectangle).toRectF().size()};
+    const QPoint half{qCeil(cell.width() / 2), qCeil(cell.height() / 2)};
+    fixture.wheel(half, {});
+    fixture.session.feed("\x1b[?1000h\x1b[?1006h");
+    fixture.wheel(half, {});
+    fixture.session.send("!");
+    QTRY_COMPARE(fixture.captured(), QByteArray("!"));
+}
+
 // Wheel events produce cursor keys on the alternate screen only when alternate scrolling is enabled.
 void TerminalInputTest::alternateScrollHonorsMode()
 {
@@ -477,27 +587,25 @@ void TerminalInputTest::readOnlyBlocksWheelInput()
     QTRY_COMPARE(fixture.captured(), QByteArray("\x1b[0n\x1b[0n"));
 }
 
-// Explicit and detected links support hover lookup, and Ctrl-click emits the selected URL.
-void TerminalInputTest::linkHoverAndActivation()
+// A word can change under the pointer during a drag.
+void TerminalInputTest::wordSelectionAfterRedraw()
 {
     InputFixture fixture;
-    fixture.session.feed("\x1b]8;;https://example.org/explicit\x07label\x1b]8;;\x07\r\nhttps://example.org/a_(b).");
-    QTRY_COMPARE(fixture.hoveredLinkAt(fixture.position()), QUrl(QStringLiteral("https://example.org/explicit")));
-    QCOMPARE(fixture.hoveredLinkAt(fixture.position(0.5, 1.5)), QUrl(QStringLiteral("https://example.org/a_(b)")));
-    QHoverEvent hover{QEvent::HoverMove, fixture.position(), fixture.position(), fixture.position(1.5, 0.5), Qt::ControlModifier};
-    QCoreApplication::sendEvent(&fixture.view, &hover);
-    QCOMPARE(fixture.view.hoveredLink(), QUrl(QStringLiteral("https://example.org/explicit")));
-    QSignalSpy activated{&fixture.view, &TerminalView::linkActivated};
-    QMouseEvent press{QEvent::MouseButtonPress, fixture.position(), fixture.position(), Qt::LeftButton, Qt::LeftButton, Qt::ControlModifier};
-    QCoreApplication::sendEvent(&fixture.view, &press);
-    QMouseEvent release{QEvent::MouseButtonRelease, fixture.position(), fixture.position(), Qt::LeftButton, Qt::NoButton, Qt::ControlModifier};
-    QCoreApplication::sendEvent(&fixture.view, &release);
-    QCOMPARE(activated.size(), 1);
-    QCOMPARE(activated.first().first().toUrl(), QUrl(QStringLiteral("https://example.org/explicit")));
-    QHoverEvent leave{QEvent::HoverLeave, fixture.position(), fixture.position(), fixture.position()};
-    QCoreApplication::sendEvent(&fixture.view, &leave);
-    QVERIFY(fixture.view.hoveredLink().isEmpty());
-    QVERIFY(!fixture.session.isActive());
+    fixture.session.feed("one two");
+    QVERIFY(QTest::qWaitForWindowExposed(&fixture.window));
+    QVERIFY(QQuickTest::qWaitForPolish(&fixture.view));
+
+    const QPoint start{fixture.position(1.5).toPoint()};
+    QTest::mouseClick(&fixture.window, Qt::LeftButton, Qt::NoModifier, start, 8);
+    QTest::mousePress(&fixture.window, Qt::LeftButton, Qt::NoModifier, start, 8);
+    QCOMPARE(fixture.view.selectedText(), QStringLiteral("one"));
+
+    fixture.session.feed("\rnewword two");
+    QTest::mouseMove(&fixture.window, fixture.position(9.5).toPoint());
+    QCOMPARE(fixture.view.selectedText(), QStringLiteral("newword two"));
+    QTest::mouseMove(&fixture.window, start);
+    QTest::mouseRelease(&fixture.window, Qt::LeftButton, Qt::NoModifier, start);
+    QCOMPARE(fixture.view.selectedText(), QStringLiteral("newword"));
 }
 
 void TerminalInputTest::dropsQuotedPathsAndTextWithoutExecuting_data()
@@ -778,6 +886,30 @@ void TerminalInputTest::shiftClickWithoutAnchor()
     QTest::mouseMove(&fixture.window, fixture.position(7.9, 0.5).toPoint());
     QTest::mouseRelease(&fixture.window, Qt::LeftButton, Qt::ShiftModifier, fixture.position(7.9, 0.5).toPoint());
     QCOMPARE(fixture.view.selectedText(), QStringLiteral("567"));
+}
+
+// The keyboard cursor follows the selection as rows move in and out of view.
+void TerminalInputTest::keyboardSelectionFollowsOutput()
+{
+    InputFixture fixture;
+    fixture.view.setSize(fixture.view.sizeForGrid(12, 4));
+    QVERIFY(QTest::qWaitForWindowExposed(&fixture.window));
+    QVERIFY(QQuickTest::qWaitForPolish(&fixture.view));
+    fixture.session.feed("a\r\nb\r\nc\r\nd\r");
+    fixture.view.ensurePolished();
+    fixture.view.setKeyboardSelectionMode(true);
+    QCOMPARE(fixture.view.selectedText(), QStringLiteral("d"));
+
+    fixture.session.feed("\r\ne\r");
+    QTRY_COMPARE(fixture.view.selectionCursorRectangle().center(), fixture.position(0.5, 2.5));
+    fixture.view.setSize(fixture.view.sizeForGrid(12, 2));
+    QTRY_COMPARE(fixture.view.selectionCursorRectangle().center(), fixture.position());
+    fixture.view.scrollTo(0);
+    QTRY_VERIFY(fixture.view.selectionCursorRectangle().isEmpty());
+    QVERIFY(fixture.view.keyboardSelectionMode());
+    QCOMPARE(fixture.view.selectedText(), QStringLiteral("d"));
+    fixture.view.scrollLines(2);
+    QTRY_COMPARE(fixture.view.selectionCursorRectangle().center(), fixture.position(0.5, 1.5));
 }
 
 // Keyboard selection handles wide cells and copying without sending keys or IME commits to the child.

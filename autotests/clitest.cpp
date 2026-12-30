@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Eike Hein <hein@kde.org>
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
 
 #include <KConfig>
 #include <KConfigGroup>
@@ -16,6 +16,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 #include <QUrl>
+#include <QUuid>
 #include <memory>
 
 namespace
@@ -64,6 +65,10 @@ private Q_SLOTS:
     void cleanup();
     void literalArgumentsAndWorkingDirectory();
     void forwardingAndCommandLineErrors();
+    void invalidSplitOptions_data();
+    void invalidSplitOptions();
+    void splitWithoutInstance();
+    void forwardsSplitRequests();
 
 private:
     void prepare(QProcess &process);
@@ -104,6 +109,7 @@ void CliTest::init()
     m_environment.insert(QStringLiteral("SHELL"), QStringLiteral("/bin/sh"));
     m_environment.insert(QStringLiteral("ENV"), QString{});
     m_environment.insert(QStringLiteral("BASH_ENV"), QString{});
+    m_environment.insert(QStringLiteral("KWI_SESSION_ID"), QStringLiteral("inherited-parent"));
     prepare(m_primary);
 }
 
@@ -136,6 +142,8 @@ void CliTest::literalArgumentsAndWorkingDirectory()
     const QStringList arguments{QStringLiteral("--version"),
                                 QStringLiteral("--hold"),
                                 QStringLiteral("--new-tab"),
+                                QStringLiteral("--split"),
+                                QStringLiteral("--target"),
                                 QStringLiteral("--tab-title"),
                                 QStringLiteral("child title"),
                                 QStringLiteral("--"),
@@ -205,6 +213,110 @@ void CliTest::forwardingAndCommandLineErrors()
 
         QCOMPARE(m_primary.state(), QProcess::Running);
     }
+}
+
+void CliTest::invalidSplitOptions_data()
+{
+    QTest::addColumn<QStringList>("arguments");
+    const QString target{QUuid::createUuid().toString(QUuid::WithoutBraces)};
+    QTest::newRow("missing-target") << QStringList{QStringLiteral("--split"), QStringLiteral("right")};
+    QTest::newRow("missing-direction") << QStringList{QStringLiteral("--target"), target};
+    QTest::newRow("unknown-direction") << QStringList{QStringLiteral("--split"), QStringLiteral("diagonal"), QStringLiteral("--target"), target};
+    QTest::newRow("empty-direction") << QStringList{QStringLiteral("--split"), QString{}, QStringLiteral("--target"), target};
+    QTest::newRow("invalid-target") << QStringList{QStringLiteral("--split"),
+                                                   QStringLiteral("right"),
+                                                   QStringLiteral("--target"),
+                                                   QStringLiteral("not-a-uuid")};
+    QTest::newRow("empty-target") << QStringList{QStringLiteral("--split"), QStringLiteral("right"), QStringLiteral("--target"), QString{}};
+    QTest::newRow("null-target") << QStringList{QStringLiteral("--split"), QStringLiteral("right"), QStringLiteral("--target"), QUuid{}.toString()};
+
+    for (const auto *option : {"--new-tab", "--fullscreen", "--tab-title"}) {
+        QStringList arguments{QStringLiteral("--split"), QStringLiteral("right"), QStringLiteral("--target"), target, QString::fromLatin1(option)};
+
+        if (QByteArray{option} == "--tab-title") {
+            arguments.append(QStringLiteral("Title"));
+        }
+
+        QTest::newRow(option) << arguments;
+    }
+}
+
+// Invalid split options fail before launching a terminal command.
+void CliTest::invalidSplitOptions()
+{
+    QFETCH(QStringList, arguments);
+    const QString output{m_directory->filePath(QStringLiteral("unexpected-command"))};
+    m_primary.setArguments(arguments + captureCommand(output));
+    m_primary.start();
+    QVERIFY2(m_primary.waitForFinished(10000), qPrintable(m_primary.errorString()));
+    QCOMPARE(m_primary.exitStatus(), QProcess::NormalExit);
+    QCOMPARE(m_primary.exitCode(), 2);
+    QVERIFY(!QFile::exists(output));
+}
+
+// A split request without a running instance fails without launching its command.
+void CliTest::splitWithoutInstance()
+{
+    const QString output{m_directory->filePath(QStringLiteral("unexpected-command"))};
+    m_primary.setArguments(QStringList{QStringLiteral("--split"), QStringLiteral("right"), QStringLiteral("--target"), QUuid::createUuid().toString()}
+                           + captureCommand(output));
+    m_primary.start();
+    QVERIFY2(m_primary.waitForFinished(10000), qPrintable(m_primary.errorString()));
+    QCOMPARE(m_primary.exitStatus(), QProcess::NormalExit);
+    QCOMPARE(m_primary.exitCode(), 1);
+    QVERIFY(!QFile::exists(output));
+}
+
+// Forwarded split requests to an existing instance preserve their target, arguments and caller directory.
+void CliTest::forwardsSplitRequests()
+{
+    KConfig settings{m_directory->filePath(QStringLiteral("CONFIG/kwiterminalrc")), KConfig::SimpleConfig};
+    KConfigGroup{&settings, QStringLiteral("Behavior")}.writeEntry("OpenNewInstancesInTabs", true);
+    QVERIFY(settings.sync());
+    const QString targetOutput{m_directory->filePath(QStringLiteral("target-id"))};
+    m_primary.setArguments({QStringLiteral("--hold"),
+                            QStringLiteral("-e"),
+                            QStringLiteral("/bin/sh"),
+                            QStringLiteral("-c"),
+                            QStringLiteral("printf '%s' \"$KWI_SESSION_ID\" > \"$1\""),
+                            QStringLiteral("capture"),
+                            targetOutput});
+    m_primary.start();
+    QTRY_VERIFY(!readFile(targetOutput).isEmpty());
+    const QString target{QString::fromUtf8(readFile(targetOutput))};
+    QVERIFY(!QUuid{target}.isNull());
+    QCOMPARE(m_primary.state(), QProcess::Running);
+    const QString callerDirectory{m_directory->filePath(QStringLiteral("split caller"))};
+    QVERIFY(QDir{}.mkpath(callerDirectory));
+    const QStringList childArguments{QStringLiteral("--split"), QStringLiteral("--target"), QStringLiteral("argument with spaces")};
+
+    for (const auto *direction : {"right", "below", "left", "above"}) {
+        const QString output{m_directory->filePath(QString::fromLatin1(direction))};
+        QProcess request;
+        prepare(request);
+        request.setWorkingDirectory(callerDirectory);
+        request.setArguments(
+            QStringList{QStringLiteral("--split"), QString::fromLatin1(direction), QStringLiteral("--target"), target, QStringLiteral("--hold")}
+            + captureCommand(output, childArguments));
+        request.start();
+        QVERIFY2(request.waitForFinished(10000), qPrintable(request.errorString()));
+        QCOMPARE(request.exitStatus(), QProcess::NormalExit);
+        QCOMPARE(request.exitCode(), 0);
+        QTRY_COMPARE(readFile(output), capturedFields(callerDirectory, childArguments));
+        QCOMPARE(m_primary.state(), QProcess::Running);
+    }
+
+    const QString rejectedOutput{m_directory->filePath(QStringLiteral("unknown-target"))};
+    QProcess rejected;
+    prepare(rejected);
+    rejected.setArguments(QStringList{QStringLiteral("--split"), QStringLiteral("right"), QStringLiteral("--target"), QUuid::createUuid().toString()}
+                          + captureCommand(rejectedOutput));
+    rejected.start();
+    QVERIFY2(rejected.waitForFinished(10000), qPrintable(rejected.errorString()));
+    QCOMPARE(rejected.exitStatus(), QProcess::NormalExit);
+    QCOMPARE(rejected.exitCode(), 1);
+    QVERIFY(!QFile::exists(rejectedOutput));
+    QCOMPARE(m_primary.state(), QProcess::Running);
 }
 
 QTEST_GUILESS_MAIN(CliTest)

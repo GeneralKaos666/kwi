@@ -6,6 +6,7 @@
 #include <QString>
 #include <QStringList>
 #include <QtTypes>
+#include <optional>
 
 namespace Kwi
 {
@@ -20,7 +21,8 @@ struct SshProcessInfo {
 };
 
 struct ProcessInfo {
-    QString directory;
+    // Unset if the path is unknown, empty if the directory was deleted.
+    std::optional<QString> directory;
     qint64 foregroundPid{-1};
     QString foregroundName;
     SshProcessInfo ssh;

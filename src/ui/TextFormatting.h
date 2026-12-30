@@ -18,7 +18,8 @@ class TextFormatting : public QObject
 public:
     using QObject::QObject;
 
-    [[nodiscard]] Q_INVOKABLE QString plainTextToHtml(const QString &text) const;
+    [[nodiscard]] Q_INVOKABLE static QString plainTextToHtml(const QString &text);
+    [[nodiscard]] Q_INVOKABLE static QString sessionToolTip(const QString &title, const QString &description);
     [[nodiscard]] Q_INVOKABLE static QString escapeBidiControls(const QString &text);
 };
 }

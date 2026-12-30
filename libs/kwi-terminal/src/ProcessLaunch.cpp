@@ -37,7 +37,11 @@ QMap<QString, std::optional<QString>> TerminalLaunch::resolvedEnvironmentChanges
 
 QString TerminalLaunch::validationError() const
 {
-    if ((!directory.isEmpty() && !QDir::isAbsolutePath(directory)) || directory.contains(QChar::Null)) {
+    const auto validDirectory = [](const QString &path) {
+        return path.isEmpty() || (QDir::isAbsolutePath(path) && !path.contains(QChar::Null));
+    };
+
+    if (!validDirectory(directory) || !validDirectory(fallbackDirectory)) {
         return i18nd("kwi-terminal", "A terminal's initial directory must be an absolute path.");
     }
 

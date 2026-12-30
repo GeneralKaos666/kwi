@@ -1,0 +1,590 @@
+// SPDX-FileCopyrightText: 2026 Eike Hein <hein@kde.org>
+// SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+#include "TabModel.h"
+#include "PaneNode.h"
+#include "Session.h"
+#include "TerminalSession.h"
+#include "TerminalTab.h"
+#include "settings/LaunchSettings.h"
+#include "settings/TerminalPresets.h"
+#include "settings/TerminalSettings.h"
+
+#include <KLocalizedString>
+#include <KShell>
+#include <QAbstractItemModelTester>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QGuiApplication>
+#include <QLatin1String>
+#include <QObject>
+#include <QPointer>
+#include <QSignalSpy>
+#include <QStringList>
+#include <QStringLiteral>
+#include <QTemporaryDir>
+#include <QTest>
+#include <memory>
+#include <signal.h>
+
+using namespace Kwi;
+
+class TabModelTest : public QObject
+{
+    Q_OBJECT
+
+public:
+    using QObject::QObject;
+
+private Q_SLOTS:
+    void initTestCase();
+    void closesAsynchronously();
+    void holdsExitedSession();
+    void keepsActiveTabWhenRemovingAnother();
+
+    void confirmsForegroundWork();
+    void confirmsDirectCommandAndClosesIdleShell();
+
+    void preservesLaunchErrors();
+    void preservesCrashedSession_data();
+    void preservesCrashedSession();
+
+    void removesNaturallyExitedSession_data();
+    void removesNaturallyExitedSession();
+    void inheritsWorkingDirectory();
+    void removedWorkingDirectory();
+    void moveAndLastUsedPreserveIdentity();
+    void closesMixedPaneStates_data();
+    void closesMixedPaneStates();
+    void confirmsAllPanesInTab();
+    void closingPaneKeepsSiblingRunning();
+    void transfersRunningPane();
+
+private:
+    QString m_shellPreset;
+};
+
+void TabModelTest::initTestCase()
+{
+    TerminalSettings settings;
+    TerminalPresets presets{&settings};
+    QVERIFY(presets.savePreset(
+        QStringLiteral("Test shell"),
+        {.command = {QStringLiteral("/bin/sh"), QStringLiteral("-i")}, .environment = {QStringLiteral("ENV="), QStringLiteral("BASH_ENV=")}}));
+    const auto preset = presets.preset(QStringLiteral("Test shell"));
+    QVERIFY(preset);
+    m_shellPreset = preset->id;
+}
+
+// Closing a tab finishes asynchronously after terminating a child that ignores HUP and TERM.
+void TabModelTest::closesAsynchronously()
+{
+    TerminalSettings settings;
+    settings.setDefaultPreset(m_shellPreset);
+    settings.setConfirmCloseRunning(false);
+    TerminalPresets presets{&settings};
+    TabModel model{&settings, &presets};
+
+    QSignalSpy closed{&model, &TabModel::allClosed};
+    model.launchTab(
+        {.command = QStringList{QStringLiteral("/bin/sh"), QStringLiteral("-c"), QStringLiteral("trap '' HUP TERM; printf 'READY\\n'; while :; do :; done")},
+         .directory = QDir::tempPath()},
+        {},
+        false);
+    QPointer<TerminalSession> session = model.currentSession();
+    QSignalSpy exited{session, &TerminalSession::exited};
+    connect(session, &TerminalSession::exited, this, [session] {
+        QCOMPARE(session->state(), Session::State::Exited);
+        QVERIFY(session->errorString().isEmpty());
+    });
+    QTRY_VERIFY_WITH_TIMEOUT(session->historyText().contains(QStringLiteral("READY")), 5000);
+    model.closeTab(0);
+    QCOMPARE(model.count(), 0);
+    QVERIFY(session);
+    QCOMPARE(closed.size(), 0);
+    QTRY_COMPARE_WITH_TIMEOUT(closed.size(), 1, 5000);
+    QCOMPARE(exited.size(), 1);
+    QCOMPARE(exited.first().first().toInt(), 128 + SIGKILL);
+    QTRY_VERIFY(session.isNull());
+}
+
+// A held tab retains its child's exit status and output until the user closes it.
+void TabModelTest::holdsExitedSession()
+{
+    TerminalSettings settings;
+    settings.setDefaultPreset(m_shellPreset);
+    TerminalPresets presets{&settings};
+    TabModel model{&settings, &presets};
+
+    QSignalSpy closed{&model, &TabModel::allClosed};
+    model.launchTab({.command = QStringList{QStringLiteral("/bin/sh"), QStringLiteral("-c"), QStringLiteral("printf 'completed\\n'; read -r ack; exit 9")},
+                     .directory = QDir::tempPath()},
+                    {},
+                    true);
+    QSignalSpy exited{model.currentSession(), &TerminalSession::exited};
+    QTRY_VERIFY(model.currentSession()->historyText().contains(QStringLiteral("completed")));
+    QVERIFY(model.currentSession()->sendInput(QStringLiteral("\x04")));
+    QTRY_COMPARE_WITH_TIMEOUT(exited.size(), 1, 5000);
+    QCOMPARE(exited.first().first().toInt(), 9);
+    QCOMPARE(model.count(), 1);
+    QVERIFY(!model.currentSession()->isActive());
+    QVERIFY(model.currentSession()->historyText().contains(QStringLiteral("completed")));
+    QCOMPARE(closed.size(), 0);
+    model.closeAll(true);
+    QCOMPARE(closed.size(), 1);
+}
+
+// Removing a tab preserves the active session through the resulting index changes.
+void TabModelTest::keepsActiveTabWhenRemovingAnother()
+{
+    TerminalSettings settings;
+    settings.setDefaultPreset(m_shellPreset);
+    TerminalPresets presets{&settings};
+    TabModel model{&settings, &presets};
+    QAbstractItemModelTester tester{&model, QAbstractItemModelTester::FailureReportingMode::QtTest};
+    model.newTab();
+    model.newTab();
+    QPointer<TerminalSession> middle = model.currentSession();
+    model.newTab();
+    QPointer<TerminalSession> last = model.currentSession();
+    QCOMPARE(model.currentIndex(), 2);
+    model.setCurrentIndex(1);
+    model.closeTab(0);
+    QCOMPARE(model.count(), 2);
+    QCOMPARE(model.currentIndex(), 0);
+    QCOMPARE(model.currentSession(), middle.data());
+    model.closeTab(0);
+    QCOMPARE(model.currentIndex(), 0);
+    QCOMPARE(model.currentSession(), last.data());
+    model.closeAll(true);
+    QCOMPARE(model.count(), 0);
+    QCOMPARE(model.currentIndex(), -1);
+    QVERIFY(!model.currentSession());
+}
+
+// Closing a tab or window with foreground work requests confirmation before stopping its process.
+void TabModelTest::confirmsForegroundWork()
+{
+    TerminalSettings settings;
+    settings.setDefaultPreset(m_shellPreset);
+    TerminalPresets presets{&settings};
+    settings.setConfirmCloseRunning(true);
+    TabModel model{&settings, &presets};
+
+    QSignalSpy confirmation{&model, &TabModel::closeConfirmationRequested};
+    QSignalSpy closed{&model, &TabModel::allClosed};
+    model.launchTab({.command = QStringList{QStringLiteral("/bin/sh"), QStringLiteral("-i")}, .directory = QDir::tempPath()}, {}, false);
+    auto *session = model.currentSession();
+    QTRY_COMPARE_WITH_TIMEOUT(session->state(), Session::State::Running, 5000);
+    QVERIFY(session->send("sleep 30\n"));
+    QTRY_VERIFY_WITH_TIMEOUT(session->foregroundCommandName() == QLatin1String("sleep"), 5000);
+    model.closeTab(0);
+    QTRY_COMPARE(confirmation.size(), 1);
+    QCOMPARE(confirmation.first().at(1).value<TabModel::CloseScope>(), TabModel::CloseScope::Tab);
+    QCOMPARE(model.count(), 1);
+    model.closeAll();
+    QTRY_COMPARE(confirmation.size(), 2);
+    QCOMPARE(confirmation.last().at(1).value<TabModel::CloseScope>(), TabModel::CloseScope::Window);
+    QCOMPARE(model.count(), 1);
+    model.closeAll(true);
+    QTRY_COMPARE_WITH_TIMEOUT(closed.size(), 1, 5000);
+}
+
+// Direct commands require close confirmation and idle shells close immediately.
+void TabModelTest::confirmsDirectCommandAndClosesIdleShell()
+{
+    TerminalSettings settings;
+    settings.setDefaultPreset(m_shellPreset);
+    TerminalPresets presets{&settings};
+    settings.setConfirmCloseRunning(true);
+    TabModel model{&settings, &presets};
+
+    QSignalSpy confirmation{&model, &TabModel::closeConfirmationRequested};
+    QSignalSpy closed{&model, &TabModel::allClosed};
+    model.launchTab({.command = QStringList{QStringLiteral("sleep"), QStringLiteral("30")}, .directory = QDir::tempPath()}, {}, false);
+    QTRY_VERIFY_WITH_TIMEOUT(model.currentSession()->foregroundCommandName() == QLatin1String("sleep"), 5000);
+    model.closeTab(0);
+    QTRY_COMPARE(confirmation.size(), 1);
+    QCOMPARE(model.count(), 1);
+    model.confirmClose(confirmation.constLast().constFirst().toULongLong());
+    QTRY_COMPARE_WITH_TIMEOUT(closed.size(), 1, 5000);
+
+    model.newTab();
+    auto *shell = model.currentSession();
+    QTRY_COMPARE_WITH_TIMEOUT(shell->state(), Session::State::Running, 5000);
+    QVERIFY(shell->send("printf 'READY%s\\n' '-idle'\n"));
+    QTRY_VERIFY_WITH_TIMEOUT(shell->historyText().contains(QStringLiteral("READY-idle")), 5000);
+    QTRY_VERIFY(!shell->isBusy());
+    model.closeTab(0);
+    QTRY_COMPARE_WITH_TIMEOUT(closed.size(), 2, 5000);
+    QCOMPARE(confirmation.size(), 1);
+}
+
+// A failed launch leaves its tab available for inspection until explicitly closed.
+void TabModelTest::preservesLaunchErrors()
+{
+    QTemporaryDir directory{QDir{QDir::tempPath()}.canonicalPath() + QStringLiteral("/tabmodeltest-XXXXXX")};
+    QVERIFY(directory.isValid());
+    TerminalSettings settings;
+    settings.setDefaultPreset(m_shellPreset);
+    TerminalPresets presets{&settings};
+    TabModel model{&settings, &presets};
+
+    QSignalSpy closed{&model, &TabModel::allClosed};
+    model.launchTab({.command = QStringList{directory.filePath(QStringLiteral("missing-program"))}, .directory = QDir::tempPath()}, {}, false);
+    QTRY_VERIFY_WITH_TIMEOUT(!model.currentSession()->errorString().isEmpty(), 5000);
+    QCOMPARE(model.count(), 1);
+    QVERIFY(!model.currentSession()->isActive());
+    QCOMPARE(closed.size(), 0);
+    model.closeAll(true);
+    QCOMPARE(closed.size(), 1);
+}
+
+void TabModelTest::preservesCrashedSession_data()
+{
+    QTest::addColumn<QString>("signal");
+    QTest::newRow("abort") << QStringLiteral("ABRT");
+    QTest::newRow("kill") << QStringLiteral("KILL");
+}
+
+// A crashed process leaves its tab and output available until explicitly closed.
+void TabModelTest::preservesCrashedSession()
+{
+    QFETCH(QString, signal);
+    TerminalSettings settings;
+    TerminalPresets presets{&settings};
+    TabModel model{&settings, &presets};
+    QSignalSpy closed{&model, &TabModel::allClosed};
+    QSignalSpy confirmation{&model, &TabModel::closeConfirmationRequested};
+    model.launchTab({.command = QStringList{QStringLiteral("/bin/sh"),
+                                            QStringLiteral("-c"),
+                                            QStringLiteral("ulimit -c 0; printf 'final-output\\n'; read -r ack; kill -%1 $$").arg(signal)},
+                     .directory = QDir::tempPath()},
+                    {},
+                    false);
+    const QPointer<TerminalSession> session{model.currentSession()};
+    // Receive the output before the child revokes its FreeBSD controlling TTY.
+    QTRY_VERIFY(session && session->historyText().contains(QStringLiteral("final-output")));
+    QSignalSpy exited{session, &Session::exited};
+    QVERIFY(session->sendInput(QStringLiteral("\n")));
+    QTRY_COMPARE(exited.size(), 1);
+    QVERIFY(session);
+    QCOMPARE(session->state(), Session::State::Failed);
+    QCOMPARE(model.count(), 1);
+    QCOMPARE(model.currentSession(), session);
+    QVERIFY(!session->errorString().isEmpty());
+    QCOMPARE(session->iconName(), QStringLiteral("dialog-error"));
+    QVERIFY(session->historyText().contains(QStringLiteral("final-output")));
+    QCOMPARE(closed.size(), 0);
+    model.closeTab(0);
+    QTRY_COMPARE(closed.size(), 1);
+    QCOMPARE(model.count(), 0);
+    QCOMPARE(confirmation.size(), 0);
+}
+
+void TabModelTest::removesNaturallyExitedSession_data()
+{
+    QTest::addColumn<int>("exitCode");
+    QTest::newRow("success") << 0;
+    QTest::newRow("failure") << 1;
+    QTest::newRow("exit-134") << 134;
+    QTest::newRow("exit-137") << 137;
+}
+
+// Normal process exits close their tabs regardless of the exit code.
+void TabModelTest::removesNaturallyExitedSession()
+{
+    QFETCH(int, exitCode);
+    TerminalSettings settings;
+    settings.setDefaultPreset(m_shellPreset);
+    TerminalPresets presets{&settings};
+    TabModel model{&settings, &presets};
+
+    QSignalSpy closed{&model, &TabModel::allClosed};
+    model.launchTab(
+        {.command = QStringList{QStringLiteral("/bin/sh"), QStringLiteral("-c"), QStringLiteral("exit %1").arg(exitCode)}, .directory = QDir::tempPath()},
+        {},
+        false);
+    QTRY_COMPARE_WITH_TIMEOUT(closed.size(), 1, 5000);
+    QCOMPARE(model.count(), 0);
+    QCOMPARE(model.currentIndex(), -1);
+    QVERIFY(!model.currentSession());
+}
+
+// A new session starts in the directory reported by the active shell.
+void TabModelTest::inheritsWorkingDirectory()
+{
+    QTemporaryDir directory{QDir{QDir::tempPath()}.canonicalPath() + QStringLiteral("/tabmodeltest-XXXXXX")};
+    QVERIFY(directory.isValid());
+    TerminalSettings settings;
+    settings.setDefaultPreset(m_shellPreset);
+    TerminalPresets presets{&settings};
+    TabModel model{&settings, &presets};
+
+    model.launchTab({.command = QStringList{QStringLiteral("/bin/sh"), QStringLiteral("-i")}, .directory = QDir::tempPath()}, {}, false);
+    auto *first = model.currentSession();
+    QTRY_COMPARE_WITH_TIMEOUT(first->state(), Session::State::Running, 5000);
+    QVERIFY(first->send(QStringLiteral("cd %1\n").arg(KShell::quoteArg(directory.path())).toUtf8()));
+    QTRY_COMPARE_WITH_TIMEOUT(first->workingDirectory(), directory.path(), 5000);
+    model.newTab();
+    auto *second = model.currentSession();
+    QVERIFY(second != first);
+    QTRY_COMPARE_WITH_TIMEOUT(second->state(), Session::State::Running, 5000);
+    QTRY_COMPARE_WITH_TIMEOUT(second->workingDirectory(), directory.path(), 5000);
+    QVERIFY(model.splitPane(Qt::RightEdge));
+    auto *third = model.currentSession();
+    QVERIFY(third != second);
+    QTRY_COMPARE_WITH_TIMEOUT(third->state(), Session::State::Running, 5000);
+    QTRY_COMPARE_WITH_TIMEOUT(third->workingDirectory(), directory.path(), 5000);
+    QSignalSpy closed{&model, &TabModel::allClosed};
+    model.closeAll(true);
+    QTRY_COMPARE_WITH_TIMEOUT(closed.size(), 1, 5000);
+}
+
+// New tabs and panes start at home after the shell's directory is removed, even if its name is reused.
+void TabModelTest::removedWorkingDirectory()
+{
+    QTemporaryDir directory{QDir{QDir::tempPath()}.canonicalPath() + QStringLiteral("/tabmodeltest-XXXXXX")};
+    QVERIFY(directory.isValid());
+    const auto path = directory.filePath(QStringLiteral("project (deleted)"));
+    QVERIFY(QDir().mkdir(path));
+    QVERIFY(QDir().mkdir(path + QStringLiteral(" (deleted)")));
+    const auto home = QDir::home().canonicalPath();
+
+    TerminalSettings settings;
+    settings.setDefaultPreset(m_shellPreset);
+    TerminalPresets presets{&settings};
+    TabModel model{&settings, &presets};
+    QVERIFY(model.launchTab({.directory = path}));
+    auto *first = model.currentSession();
+    QTRY_COMPARE(first->state(), Session::State::Running);
+    QSignalSpy refreshed{first, &Session::processInfoRefreshed};
+    first->refreshProcessInfo();
+    QTRY_COMPARE(refreshed.size(), 1);
+    QCOMPARE(first->workingDirectory(), path);
+
+    QVERIFY(QDir().rmdir(path));
+    model.newTab();
+    auto *second = model.currentSession();
+    QVERIFY(second != first);
+    QTRY_COMPARE(second->state(), Session::State::Running);
+    QTRY_COMPARE(QFileInfo(second->workingDirectory()).canonicalFilePath(), home);
+
+    QVERIFY(QDir().mkdir(path));
+    model.activateSession(first);
+    first->refreshProcessInfo();
+    QTRY_COMPARE(refreshed.size(), 2);
+    QVERIFY(first->workingDirectory().isEmpty());
+
+    QVERIFY(model.splitPane(Qt::RightEdge));
+    auto *pane = model.currentSession();
+    QVERIFY(pane != first);
+    QTRY_COMPARE(pane->state(), Session::State::Running);
+    QTRY_COMPARE(QFileInfo(pane->workingDirectory()).canonicalFilePath(), home);
+    QCOMPARE(first->state(), Session::State::Running);
+
+    QSignalSpy closed{&model, &TabModel::allClosed};
+    model.closeAll(true);
+    QTRY_COMPARE(closed.size(), 1);
+}
+
+// Reordering tabs preserves the active session and the identity of the last-used tab.
+void TabModelTest::moveAndLastUsedPreserveIdentity()
+{
+    TerminalSettings settings;
+    settings.setDefaultPreset(m_shellPreset);
+    TerminalPresets presets{&settings};
+    TabModel model{&settings, &presets};
+    QAbstractItemModelTester tester{&model, QAbstractItemModelTester::FailureReportingMode::QtTest};
+    model.newTab();
+    auto *first = model.currentSession();
+    model.newTab();
+    auto *second = model.currentSession();
+    model.newTab();
+    auto *third = model.currentSession();
+    model.setCurrentIndex(0);
+    model.moveTab(0, 2);
+    QCOMPARE(model.currentSession(), first);
+    QCOMPARE(model.currentIndex(), 2);
+    QCOMPARE(model.indexOfSession(second), 0);
+    QCOMPARE(model.indexOfSession(third), 1);
+    model.activateLastUsed();
+    QCOMPARE(model.currentSession(), third);
+    model.activateLastUsed();
+    QCOMPARE(model.currentSession(), first);
+    model.moveTab(2, 0);
+    QCOMPARE(model.currentSession(), first);
+    QCOMPARE(model.currentIndex(), 0);
+    model.closeAll(true);
+}
+
+void TabModelTest::closesMixedPaneStates_data()
+{
+    QTest::addColumn<bool>("runningSibling");
+    QTest::newRow("dormant-and-starting") << false;
+    QTest::newRow("dormant-running-and-starting") << true;
+}
+
+// Closing a tab signals once.
+void TabModelTest::closesMixedPaneStates()
+{
+    QFETCH(bool, runningSibling);
+    TerminalSettings settings;
+    settings.setDefaultPreset(m_shellPreset);
+    settings.setConfirmCloseRunning(false);
+    TerminalPresets presets{&settings};
+    bool closedWhileStarting{false};
+    TabModel model{&settings, &presets};
+    QSignalSpy closed{&model, &TabModel::allClosed};
+    QPointer<TerminalSession> dormant{new TerminalSession{&settings, &presets}};
+    model.adoptSession(dormant);
+    QPointer<TerminalSession> running;
+
+    if (runningSibling) {
+        QVERIFY(model.splitPane(Qt::RightEdge));
+        running = model.currentSession();
+        QTRY_COMPARE_WITH_TIMEOUT(running->state(), Session::State::Running, 5000);
+        QVERIFY(running->send("printf 'READY%s\\n' '-mixed'; exec sleep 30\n"));
+        QTRY_VERIFY_WITH_TIMEOUT(running->historyText().contains(QStringLiteral("READY-mixed")), 5000);
+    }
+
+    QVERIFY(model.splitPane(Qt::RightEdge));
+    QPointer<TerminalSession> starting{model.currentSession()};
+    connect(starting, &Session::stateChanged, &model, [&model, starting, &closedWhileStarting] {
+        if (starting->state() == Session::State::Starting) {
+            closedWhileStarting = true;
+            model.closeAll(true);
+        }
+    });
+    QTRY_COMPARE_WITH_TIMEOUT(closed.size(), 1, 5000);
+    QVERIFY(closedWhileStarting);
+    QCOMPARE(model.count(), 0);
+    QTRY_VERIFY(dormant.isNull());
+    QTRY_VERIFY(starting.isNull());
+    QTRY_VERIFY(running.isNull());
+    QCOMPARE(closed.size(), 1);
+}
+
+// Closing a split tab checks all panes and keeps processes running when cancelled.
+void TabModelTest::confirmsAllPanesInTab()
+{
+    TerminalSettings settings;
+    settings.setDefaultPreset(m_shellPreset);
+    settings.setConfirmCloseRunning(true);
+    TerminalPresets presets{&settings};
+    TabModel model{&settings, &presets};
+    model.newTab();
+    auto *idle = model.currentSession();
+    QTRY_COMPARE_WITH_TIMEOUT(idle->state(), Session::State::Running, 5000);
+    QVERIFY(model.splitPane(Qt::RightEdge));
+    auto *busy = model.currentSession();
+    QTRY_COMPARE_WITH_TIMEOUT(busy->state(), Session::State::Running, 5000);
+    QVERIFY(busy->send("sleep 30\n"));
+    QTRY_COMPARE_WITH_TIMEOUT(busy->foregroundCommandName(), QStringLiteral("sleep"), 5000);
+    model.activateSession(idle);
+    QSignalSpy confirmation{&model, &TabModel::closeConfirmationRequested};
+    QSignalSpy closed{&model, &TabModel::allClosed};
+    model.closeTab(0);
+    QTRY_COMPARE(confirmation.size(), 1);
+    QCOMPARE(confirmation.constLast().at(1).value<TabModel::CloseScope>(), TabModel::CloseScope::Tab);
+    const auto requestId = confirmation.constLast().constFirst().toULongLong();
+    model.cancelClose(requestId);
+    model.confirmClose(requestId);
+    QCOMPARE(model.currentTab()->paneCount(), 2);
+    QCOMPARE(model.currentSession(), idle);
+    QVERIFY(idle->isActive());
+    QVERIFY(busy->isActive());
+    QCOMPARE(closed.size(), 0);
+    model.closeAll(true);
+    QTRY_COMPARE_WITH_TIMEOUT(closed.size(), 1, 5000);
+}
+
+// Closing a pane waits for its process and keeps the neighboring pane running.
+void TabModelTest::closingPaneKeepsSiblingRunning()
+{
+    TerminalSettings settings;
+    settings.setDefaultPreset(m_shellPreset);
+    settings.setConfirmCloseRunning(false);
+    TerminalPresets presets{&settings};
+    TabModel model{&settings, &presets};
+    model.newTab();
+    QPointer<TerminalSession> closing{model.currentSession()};
+    QTRY_COMPARE_WITH_TIMEOUT(closing->state(), Session::State::Running, 5000);
+    QVERIFY(closing->send("trap '' HUP TERM; printf 'READY%s\\n' '-leaf'; exec sleep 30\n"));
+    QTRY_VERIFY_WITH_TIMEOUT(closing->historyText().contains(QStringLiteral("READY-leaf")), 5000);
+    QVERIFY(model.splitPane(Qt::RightEdge));
+    QPointer<TerminalSession> sibling{model.currentSession()};
+    QTRY_COMPARE_WITH_TIMEOUT(sibling->state(), Session::State::Running, 5000);
+    QSignalSpy closed{&model, &TabModel::allClosed};
+    model.closePane(closing);
+    QCOMPARE(model.count(), 1);
+    QCOMPARE(model.currentTab()->paneCount(), 1);
+    QCOMPARE(model.currentSession(), sibling.data());
+    QVERIFY(closing);
+    QCOMPARE(closing->state(), Session::State::Closing);
+    QTRY_VERIFY_WITH_TIMEOUT(closing.isNull(), 5000);
+    QVERIFY(sibling->isActive());
+    QCOMPARE(closed.size(), 0);
+    model.closeAll(true);
+    QTRY_COMPARE_WITH_TIMEOUT(closed.size(), 1, 5000);
+    QTRY_VERIFY(sibling.isNull());
+}
+
+// Moving a pane to another window retains its process and later exit ownership.
+void TabModelTest::transfersRunningPane()
+{
+    TerminalSettings settings;
+    settings.setDefaultPreset(m_shellPreset);
+    settings.setConfirmCloseRunning(false);
+    TerminalPresets presets{&settings};
+    TabModel source{&settings, &presets};
+    TabModel destination{&settings, &presets};
+    source.newTab();
+    destination.newTab();
+    QPointer<TerminalSession> moved{source.currentSession()};
+    auto *other = destination.currentSession();
+    QTRY_COMPARE_WITH_TIMEOUT(moved->state(), Session::State::Running, 5000);
+    QTRY_COMPARE_WITH_TIMEOUT(other->state(), Session::State::Running, 5000);
+    const auto processId = moved->processId();
+    QSignalSpy sourceClosed{&source, &TabModel::allClosed};
+    QSignalSpy destinationClosed{&destination, &TabModel::allClosed};
+    std::unique_ptr<PaneNode> pane{source.takePane(moved)};
+    QVERIFY(destination.adoptPane(pane.get(), other, Qt::BottomEdge));
+    QCOMPARE(destination.currentTab()->paneForSession(moved), pane.release());
+    QCOMPARE(source.count(), 0);
+    QCOMPARE(sourceClosed.size(), 1);
+    QCOMPARE(destination.count(), 1);
+    QCOMPARE(destination.currentTab()->paneCount(), 2);
+    QCOMPARE(destination.currentSession(), moved.data());
+    QCOMPARE(moved->processId(), processId);
+    QVERIFY(moved->send("printf 'READY%s\\n' '-transferred'\n"));
+    QTRY_VERIFY_WITH_TIMEOUT(moved->historyText().contains(QStringLiteral("READY-transferred")), 5000);
+    QVERIFY(moved->send("exit\n"));
+    QTRY_VERIFY_WITH_TIMEOUT(moved.isNull(), 5000);
+    QCOMPARE(destination.currentTab()->paneCount(), 1);
+    QCOMPARE(destination.currentSession(), other);
+    QCOMPARE(sourceClosed.size(), 1);
+    QCOMPARE(destinationClosed.size(), 0);
+    destination.closeAll(true);
+    QTRY_COMPARE_WITH_TIMEOUT(destinationClosed.size(), 1, 5000);
+}
+
+int main(int argc, char **argv)
+{
+    QTemporaryDir configuration{QDir{QDir::tempPath()}.canonicalPath() + QStringLiteral("/tabmodeltest-XXXXXX")};
+
+    if (!configuration.isValid()) {
+        return 1;
+    }
+
+    qputenv("XDG_CONFIG_HOME", QFile::encodeName(configuration.path()));
+    qputenv("XDG_DATA_HOME", QFile::encodeName(configuration.filePath(QStringLiteral("data"))));
+    qputenv("SHELL", "/bin/sh");
+    QGuiApplication application{argc, argv};
+    KLocalizedString::setApplicationDomain("kwi");
+    TabModelTest test;
+
+    return QTest::qExec(&test, argc, argv);
+}
+
+#include "tabmodeltest.moc"

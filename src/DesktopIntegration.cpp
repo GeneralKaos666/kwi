@@ -3,7 +3,7 @@
 
 #include "DesktopIntegration.h"
 #include "OutputSaveJob.h"
-#include "SessionModel.h"
+#include "TabModel.h"
 #include "TerminalSession.h"
 
 #include <KIO/CommandLauncherJob>
@@ -47,23 +47,25 @@ constexpr qsizetype maximumNotificationLength{8192};
 constexpr qint64 notificationIntervalMs{2000};
 }
 
-DesktopIntegration::DesktopIntegration(SessionModel *sessions, Mode mode, QObject *parent)
+DesktopIntegration::DesktopIntegration(TabModel *tabModel, Mode mode, QObject *parent)
     : QObject{parent}
-    , m_sessions{sessions}
+    , m_tabModel{tabModel}
     , m_sessionFocused{mode == Mode::Standalone}
 {
-    connect(sessions, &SessionModel::sessionAdded, this, &DesktopIntegration::watchSession);
+    connect(tabModel, &TabModel::sessionAdded, this, &DesktopIntegration::watchSession);
 
-    for (int i{0}; i < sessions->count(); ++i) {
-        watchSession(sessions->data(sessions->index(i), SessionModel::SessionRole).value<TerminalSession *>());
+    const auto snapshot = tabModel->sessionSnapshot();
+
+    for (const auto &session : snapshot) {
+        watchSession(session);
     }
 
-    connect(sessions, &SessionModel::sessionRemoved, this, &DesktopIntegration::dismissNotification);
-    connect(sessions, &SessionModel::sessionRemoved, this, [this](TerminalSession *session) {
+    connect(tabModel, &TabModel::sessionRemoved, this, &DesktopIntegration::dismissNotification);
+    connect(tabModel, &TabModel::sessionRemoved, this, [this](TerminalSession *session) {
         disconnect(session, nullptr, this, nullptr);
     });
 
-    connect(sessions, &SessionModel::currentIndexChanged, this, &DesktopIntegration::dismissCurrentNotification);
+    connect(tabModel, &TabModel::currentSessionChanged, this, &DesktopIntegration::dismissCurrentNotification);
 }
 
 void DesktopIntegration::watchSession(TerminalSession *session)
@@ -89,23 +91,28 @@ void DesktopIntegration::watchSession(TerminalSession *session)
     });
 }
 
-void DesktopIntegration::setWindow(QWindow *window)
+void DesktopIntegration::setWindow(QWindow *newWindow)
 {
     if (m_window) {
         m_window->removeEventFilter(this);
         disconnect(m_window, nullptr, this, nullptr);
     }
 
-    m_window = window;
+    m_window = newWindow;
     if (m_windowBlocked) {
         m_windowBlocked = false;
         Q_EMIT windowBlockedChanged();
     }
 
-    if (window) {
-        window->installEventFilter(this);
-        connect(window, &QWindow::activeChanged, this, &DesktopIntegration::dismissCurrentNotification);
+    if (newWindow) {
+        newWindow->installEventFilter(this);
+        connect(newWindow, &QWindow::activeChanged, this, &DesktopIntegration::dismissCurrentNotification);
     }
+}
+
+QWindow *DesktopIntegration::window() const
+{
+    return m_window;
 }
 
 bool DesktopIntegration::windowBlocked() const
@@ -170,7 +177,7 @@ void DesktopIntegration::setError(const QString &error)
 
 void DesktopIntegration::saveOutput(const QUrl &url, TerminalSession *session)
 {
-    if (!session || m_sessions->indexOf(session) < 0) {
+    if (!session || m_tabModel->indexOfSession(session) < 0) {
         setError(i18n("This terminal is no longer available."));
 
         return;
@@ -196,7 +203,7 @@ void DesktopIntegration::saveOutput(const QUrl &url, TerminalSession *session)
 
 void DesktopIntegration::openCurrentDirectory(TerminalSession *session)
 {
-    if (!session || m_sessions->indexOf(session) < 0) {
+    if (!session || m_tabModel->indexOfSession(session) < 0) {
         setError(i18n("This terminal is no longer available."));
 
         return;
@@ -250,9 +257,14 @@ void DesktopIntegration::launchHostCommand(const QString &program, const QString
     }
 }
 
+bool DesktopIntegration::canOpenUrl(const QUrl &url)
+{
+    return url.isValid() && !url.scheme().isEmpty() && url.toEncoded().size() <= maximumUrlLength;
+}
+
 void DesktopIntegration::openUrl(const QUrl &url)
 {
-    if (!url.isValid() || url.scheme().isEmpty() || url.toEncoded().size() > maximumUrlLength) {
+    if (!canOpenUrl(url)) {
         return;
     }
 
@@ -285,7 +297,7 @@ void DesktopIntegration::notifyBell(TerminalSession *session)
 
 void DesktopIntegration::notify(TerminalSession *session, const QString &event, const QString &title, const QString &text)
 {
-    if (!m_window || m_sessions->indexOf(session) < 0 || (m_sessionFocused && m_window->isActive() && m_sessions->currentSession() == session)) {
+    if (!m_window || m_tabModel->indexOfSession(session) < 0 || (m_sessionFocused && m_window->isActive() && m_tabModel->currentSession() == session)) {
         return;
     }
 
@@ -333,23 +345,23 @@ void DesktopIntegration::dismissNotification(TerminalSession *session)
 void DesktopIntegration::dismissCurrentNotification()
 {
     if (m_sessionFocused && m_window && m_window->isActive()) {
-        if (auto *session = m_sessions->currentSession()) {
+        if (auto *session = m_tabModel->currentSession()) {
             session->setAttention(false);
         }
 
-        dismissNotification(m_sessions->currentSession());
+        dismissNotification(m_tabModel->currentSession());
     }
 }
 
 void DesktopIntegration::activateSession(TerminalSession *session, const QString &activationToken)
 {
-    const int index{m_sessions->indexOf(session)};
+    const int index{m_tabModel->indexOfSession(session)};
 
     if (!m_window || index < 0) {
         return;
     }
 
-    m_sessions->setCurrentIndex(index);
+    m_tabModel->activateSession(session);
     m_window->setWindowStates(m_window->windowStates() & ~Qt::WindowMinimized);
     m_window->setVisible(true);
 

@@ -32,7 +32,7 @@ public:
 
     bool initialize();
     void drain(QByteArray &output);
-    [[nodiscard]] bool formatRow(GhosttyGridRef reference);
+    [[nodiscard]] bool formatRow(GhosttyFormatter formatter, GhosttyGridRef reference);
     [[nodiscard]] bool drained() const;
 };
 }

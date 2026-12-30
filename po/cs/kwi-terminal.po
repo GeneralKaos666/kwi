@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kwi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 15:09+0000\n"
+"POT-Creation-Date: 2026-12-27 21:11+0000\n"
 "PO-Revision-Date: 2026-11-19 03:36+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
@@ -17,25 +17,25 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Generator: Lokalize 26.08.3\n"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:88
+#: libs/kwi-terminal/src/declarative/Terminal.qml:96
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal: %1"
 msgstr "Terminál: %1"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:88
+#: libs/kwi-terminal/src/declarative/Terminal.qml:96
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal"
 msgstr "Terminál"
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:89
+#: libs/kwi-terminal/src/declarative/Terminal.qml:97
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal output and command input."
 msgstr "Výstup terminálu a zadávání příkazů."
 
-#: libs/kwi-terminal/src/declarative/Terminal.qml:137
+#: libs/kwi-terminal/src/declarative/Terminal.qml:145
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Terminal bell"
@@ -94,27 +94,27 @@ msgstr "Na hostitelském počítači se nepodařilo najít systémový shell."
 msgid "Could not find the terminal command on the host: %1"
 msgstr "Na hostitelském počítači se nepodařilo najít příkaz terminálu: %1"
 
-#: libs/kwi-terminal/src/process/HostProcess.cpp:354
+#: libs/kwi-terminal/src/process/HostProcess.cpp:357
 #, kde-format
 msgid "Could not start the host terminal command: %1"
 msgstr "Nepodařilo se spustit příkaz hostitelského terminálu: %1"
 
-#: libs/kwi-terminal/src/process/NativeProcess.cpp:142
+#: libs/kwi-terminal/src/process/NativeProcess.cpp:151
 #, kde-format
 msgid "Could not find executable: %1"
 msgstr "Nelze najít spustitelný soubor: %1"
 
-#: libs/kwi-terminal/src/process/NativeProcess.cpp:183
+#: libs/kwi-terminal/src/process/NativeProcess.cpp:193
 #, kde-format
 msgid "Could not run the terminal command: %1"
 msgstr "Nelze spustit příkaz v terminálu: %1"
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:68
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:90
 #, kde-format
 msgid "A terminal process is already running."
 msgstr "Proces terminálu již běží."
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:169
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:191
 #, kde-format
 msgid ""
 "The terminal input queue is full. Wait for the running program before "
@@ -123,60 +123,60 @@ msgstr ""
 "Vstupní fronta terminálu je plná. Před vložením dalšího textu počkejte, až "
 "se spustí program."
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:200
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:222
 #, kde-format
 msgid "Could not write to the terminal: %1"
 msgstr "Nelze zapisovat do terminálu: %1"
 
-#: libs/kwi-terminal/src/process/PtyProcess.cpp:281
+#: libs/kwi-terminal/src/process/PtyProcess.cpp:303
 #, kde-format
 msgid "Could not resize the terminal: %1"
 msgstr "Nelze změnit velikost terminálu: %1"
 
-#: libs/kwi-terminal/src/ProcessLaunch.cpp:41
+#: libs/kwi-terminal/src/ProcessLaunch.cpp:45
 #, kde-format
 msgid "A terminal's initial directory must be an absolute path."
 msgstr "Výchozí adresář terminálu musí být absolutní cesta."
 
-#: libs/kwi-terminal/src/ProcessLaunch.cpp:47
+#: libs/kwi-terminal/src/ProcessLaunch.cpp:51
 #, kde-format
 msgid "The command contains a null character."
 msgstr "Příkaz obsahuje nulový znak."
 
-#: libs/kwi-terminal/src/ProcessLaunch.cpp:59
-#: libs/kwi-terminal/src/ProcessLaunch.cpp:64
-#: libs/kwi-terminal/src/Session.cpp:223
+#: libs/kwi-terminal/src/ProcessLaunch.cpp:63
+#: libs/kwi-terminal/src/ProcessLaunch.cpp:68
+#: libs/kwi-terminal/src/Session.cpp:230
 #, kde-format
 msgid "The terminal environment contains an invalid assignment."
 msgstr "V prostředí terminálu se nachází neplatné přiřazení."
 
-#: libs/kwi-terminal/src/Session.cpp:30
+#: libs/kwi-terminal/src/Session.cpp:39
 #, kde-format
 msgid "Could not allocate terminal state."
 msgstr "Nepodařilo se přiřadit stav terminálu."
 
-#: libs/kwi-terminal/src/Session.cpp:32
+#: libs/kwi-terminal/src/Session.cpp:41
 #, kde-format
 msgid "Could not capture terminal render state."
 msgstr "Nepodařilo se zachytit stav vykreslení terminálu."
 
-#: libs/kwi-terminal/src/Session.cpp:42 libs/kwi-terminal/src/Session.cpp:264
+#: libs/kwi-terminal/src/Session.cpp:51 libs/kwi-terminal/src/Session.cpp:270
 #: libs/kwi-terminal/src/TerminalAccessible.cpp:146
 #, kde-format
 msgid "Terminal"
 msgstr "Terminál"
 
-#: libs/kwi-terminal/src/Session.cpp:388
+#: libs/kwi-terminal/src/Session.cpp:403
 #, kde-format
 msgid "Program '%1' crashed."
 msgstr "Program '%1' zhavaroval."
 
-#: libs/kwi-terminal/src/Session.cpp:671
+#: libs/kwi-terminal/src/Session.cpp:746
 #, kde-format
 msgid "Could not resize the terminal."
 msgstr "Nedařilo se změnit velikost terminálu."
 
-#: libs/kwi-terminal/src/Session.cpp:694
+#: libs/kwi-terminal/src/Session.cpp:769
 #, kde-format
 msgid "The terminal could not process output."
 msgstr "Terminál nemohl zpracovat výstup."
@@ -216,34 +216,34 @@ msgstr[2] "%1 shod"
 msgid "Could not search terminal history"
 msgstr "Nelze prohledat historii terminálu"
 
-#: libs/kwi-terminal/src/TitleFormat.cpp:22
+#: libs/kwi-terminal/src/TitleFormat.cpp:36
 #, kde-format
 msgid "Enter a title format."
 msgstr "Zadejte formát názvu."
 
-#: libs/kwi-terminal/src/TitleFormat.cpp:28
+#: libs/kwi-terminal/src/TitleFormat.cpp:42
 #, kde-format
 msgid "Title formats can contain at most 256 characters."
 msgstr "Formáty názvů mohou obsahovat maximálně 256 znaků."
 
-#: libs/kwi-terminal/src/TitleFormat.cpp:41
+#: libs/kwi-terminal/src/TitleFormat.cpp:59
 #, kde-format
 msgid "Title formats cannot contain control characters."
 msgstr "Formáty názvů nesmí obsahovat řídicí znaky."
 
-#: libs/kwi-terminal/src/TitleFormat.cpp:56
+#: libs/kwi-terminal/src/TitleFormat.cpp:74
 #, kde-format
 msgid "Close each placeholder with }. Use {{ and }} for literal braces."
 msgstr ""
 "Každý zástupný symbol uzavřete znakem }. Pro doslovné složené závorky "
 "použijte {{ a }}."
 
-#: libs/kwi-terminal/src/TitleFormat.cpp:93
+#: libs/kwi-terminal/src/TitleFormat.cpp:111
 #, kde-format
 msgid "Unknown title placeholder: {%1}"
 msgstr "Zástupný symbol pro neznámý název: {%1}"
 
-#: libs/kwi-terminal/src/TitleFormat.cpp:101
+#: libs/kwi-terminal/src/TitleFormat.cpp:119
 #, kde-format
 msgid "Use }} for a literal closing brace."
 msgstr "Pro doslovnou složenou závorku použijte }}."

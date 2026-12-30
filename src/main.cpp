@@ -18,13 +18,37 @@
 #include <QCommandLineParser>
 #include <QDir>
 #include <QLatin1Char>
+#include <QLatin1String>
 #include <QQuickWindow>
 #include <QString>
 #include <QStringList>
+#include <QUuid>
+#include <optional>
 #include <utility>
 
 namespace
 {
+[[nodiscard]] std::optional<Qt::Edge> splitEdge(const QString &direction)
+{
+    if (direction == QLatin1String("right")) {
+        return Qt::RightEdge;
+    }
+
+    if (direction == QLatin1String("below")) {
+        return Qt::BottomEdge;
+    }
+
+    if (direction == QLatin1String("left")) {
+        return Qt::LeftEdge;
+    }
+
+    if (direction == QLatin1String("above")) {
+        return Qt::TopEdge;
+    }
+
+    return std::nullopt;
+}
+
 [[nodiscard]] QString commandLineError(const QCommandLineParser &parser)
 {
     const auto command = parser.positionalArguments();
@@ -35,6 +59,31 @@ namespace
 
     if (parser.isSet(QStringLiteral("preset")) && parser.value(QStringLiteral("preset")).isEmpty()) {
         return i18n("--preset requires a preset name.");
+    }
+
+    const bool split{parser.isSet(QStringLiteral("split"))};
+    const bool target{parser.isSet(QStringLiteral("target"))};
+
+    if (split && !target) {
+        return i18n("--split requires --target.");
+    }
+
+    if (target && !split) {
+        return i18n("--target requires --split.");
+    }
+
+    if (split) {
+        if (!splitEdge(parser.value(QStringLiteral("split")))) {
+            return i18n("Unknown split direction: %1.", parser.value(QStringLiteral("split")));
+        }
+
+        if (QUuid::fromString(parser.value(QStringLiteral("target"))).isNull()) {
+            return i18n("--target requires a valid session ID.");
+        }
+
+        if (parser.isSet(QStringLiteral("new-tab")) || parser.isSet(QStringLiteral("fullscreen")) || parser.isSet(QStringLiteral("tab-title"))) {
+            return i18n("--split cannot be combined with --new-tab, --fullscreen, or --tab-title.");
+        }
     }
 
     return {};
@@ -62,6 +111,8 @@ namespace
     options.hold = parser.isSet(QStringLiteral("hold"));
     options.newTab = parser.isSet(QStringLiteral("new-tab"));
     options.fullscreen = parser.isSet(QStringLiteral("fullscreen"));
+    options.splitEdge = splitEdge(parser.value(QStringLiteral("split")));
+    options.targetId = QUuid::fromString(parser.value(QStringLiteral("target")));
 
     return options;
 }
@@ -102,6 +153,12 @@ int main(int argc, char **argv)
     parser.addOption({{QStringLiteral("hold"), QStringLiteral("noclose")}, i18n("Keep the terminal open after its command exits.")});
     parser.addOption({QStringLiteral("new-tab"), i18n("Open a tab in the most recently active window.")});
     parser.addOption({QStringLiteral("fullscreen"), i18n("Open the window in full screen.")});
+    parser.addOption({QStringLiteral("split"),
+                      i18n("Split the target pane (%1).", QStringLiteral("right, below, left, above")),
+                      i18nc("@info:shell command-line argument", "direction")});
+    parser.addOption({QStringLiteral("target"),
+                      i18n("Target the pane identified by %1.", QStringLiteral("KWI_SESSION_ID")),
+                      i18nc("@info:shell command-line argument", "id")});
     parser.addOption(
         {{QStringLiteral("T"), QStringLiteral("tab-title")}, i18n("Set the initial tab title."), i18nc("@info:shell command-line argument", "title")});
     parser.addOption({{QStringLiteral("e"), QStringLiteral("execute")}, i18n("Run the specified program.")});
@@ -139,7 +196,11 @@ int main(int argc, char **argv)
 
             const QString cwd{directory.isEmpty() ? QDir::homePath() : directory};
             auto options = launchOptions(parser, cwd);
-            options.newTab = options.newTab || settings.openNewInstancesInTabs();
+
+            if (!options.splitEdge) {
+                options.newTab = options.newTab || settings.openNewInstancesInTabs();
+            }
+
             service.setExitValue(windows.launch(options) ? 0 : 1);
         },
         Qt::DirectConnection);

@@ -25,4 +25,5 @@ qt_add_shaders(ghostty-qt-quick terminal_shaders
     BATCHABLE
     PREFIX /ghostty-qt-quick
     FILES shaders/terminal.vert shaders/terminal.frag
+          shaders/background.vert shaders/background.frag
 )
